@@ -1,0 +1,13 @@
+# Independent host for benchmark_single_object_calls_large_state_static_direct_method_calls_host.
+[package]
+name = "benchmark_single_object_calls_large_state_static_direct_method_calls_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "single_object_calls_large_state_static_direct_method_calls_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true

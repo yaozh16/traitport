@@ -1,0 +1,8 @@
+# Work and default iterations owned by this case.
+title = "Repeated calls with borrowed variable-length slices (1 to 256 elements)"
+iterations = 1000000
+
+# Presentation and measurement policy owned by this workload.
+order = 13
+workload = "Trait calls with slice arguments"
+variant = "variable length"

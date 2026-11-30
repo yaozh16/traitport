@@ -1,0 +1,8 @@
+# One iteration calls all four stages with a packed input.
+title = "Calls through four chained plugins with packed input"
+iterations = 1000000
+
+# Presentation and measurement policy owned by this workload.
+order = 8
+workload = "Trait calls through a 4-stage plugin chain"
+variant = "4 plugins,\npacked input"

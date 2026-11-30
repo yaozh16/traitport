@@ -1,0 +1,8 @@
+# Work and default iterations owned by this case.
+title = "Repeated nested calls through four plugins"
+iterations = 2000000
+
+# Presentation and measurement policy owned by this workload.
+order = 7
+workload = "Trait calls through a 4-stage plugin chain"
+variant = "4 plugins,\nscalar input"

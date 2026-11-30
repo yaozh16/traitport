@@ -1,0 +1,13 @@
+# Core Wasm plugin for slice_arguments/in_place_update.
+cargo-features = ["per-package-target"]
+
+[package]
+forced-target = "wasm32-unknown-unknown"
+name = "benchmark_slice_arguments_in_place_update_wasmtime_plugin_a"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "slice_arguments_in_place_update_wasmtime_plugin_a"
+crate-type = ["cdylib"]

@@ -1,0 +1,15 @@
+# Independent host for benchmark_host_callback_calls_single_abi_stable_host.
+[package]
+name = "benchmark_host_callback_calls_single_abi_stable_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "host_callback_calls_single_abi_stable_host"
+path = "src/main.rs"
+
+[dependencies]
+abi_stable.workspace = true
+libc.workspace = true
+api = { package = "benchmark_host_callback_calls_single_abi_stable_interface", path = "../interface" }

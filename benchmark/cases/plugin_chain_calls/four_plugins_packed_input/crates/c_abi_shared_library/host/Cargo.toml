@@ -1,0 +1,14 @@
+# Independent host for benchmark_plugin_chain_calls_four_plugins_packed_input_c_abi_shared_library_host.
+[package]
+name = "benchmark_plugin_chain_calls_four_plugins_packed_input_c_abi_shared_library_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "plugin_chain_calls_four_plugins_packed_input_c_abi_shared_library_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+api = { package = "benchmark_plugin_chain_calls_four_plugins_packed_input_c_abi_shared_library_interface", path = "../interface" }

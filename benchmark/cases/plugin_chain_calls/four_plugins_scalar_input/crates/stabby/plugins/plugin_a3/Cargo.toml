@@ -1,0 +1,14 @@
+# Independent plugin for benchmark_plugin_chain_calls_four_plugins_scalar_input_stabby_plugin_a3.
+[package]
+name = "benchmark_plugin_chain_calls_four_plugins_scalar_input_stabby_plugin_a3"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "plugin_chain_calls_four_plugins_scalar_input_stabby_plugin_a3"
+crate-type = ["cdylib"]
+
+[dependencies]
+api = { package = "benchmark_plugin_chain_calls_four_plugins_scalar_input_stabby_interface", path = "../../interface" }
+stabby.workspace = true

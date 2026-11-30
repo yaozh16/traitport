@@ -1,0 +1,8 @@
+# One operation updates and consumes a 32-element host buffer.
+title = "Update and consume a writable 32-element slice"
+iterations = 500000
+
+# Presentation and measurement policy owned by this workload.
+order = 14
+workload = "Trait calls with slice arguments"
+variant = "in-place update"

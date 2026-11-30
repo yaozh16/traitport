@@ -1,0 +1,8 @@
+# Work and default iterations owned by this case.
+title = "Repeated plugin-to-plugin calls through a single host callback"
+iterations = 2000000
+
+# Presentation and measurement policy owned by this workload.
+order = 10
+workload = "Trait calls through host callbacks"
+variant = "single callback"

@@ -1,0 +1,13 @@
+# Independent plugin for benchmark_plugin_chain_calls_one_plugin_recursive_instances_c_abi_shared_library_plugin_a.
+[package]
+name = "benchmark_plugin_chain_calls_one_plugin_recursive_instances_c_abi_shared_library_plugin_a"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "plugin_chain_calls_one_plugin_recursive_instances_c_abi_shared_library_plugin_a"
+crate-type = ["cdylib"]
+
+[dependencies]
+api = { package = "benchmark_plugin_chain_calls_one_plugin_recursive_instances_c_abi_shared_library_interface", path = "../../interface" }

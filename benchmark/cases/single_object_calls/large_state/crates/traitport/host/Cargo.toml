@@ -1,0 +1,14 @@
+# Independent host for benchmark_single_object_calls_large_state_traitport_host.
+[package]
+name = "benchmark_single_object_calls_large_state_traitport_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "single_object_calls_large_state_traitport_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+api = { package = "benchmark_single_object_calls_large_state_traitport_interface", path = "../interface" }

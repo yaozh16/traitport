@@ -1,0 +1,14 @@
+# Wasmtime host for single_object_calls/small_state.
+[package]
+name = "benchmark_single_object_calls_small_state_wasmtime_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "single_object_calls_small_state_wasmtime_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+wasmtime.workspace = true

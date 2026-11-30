@@ -1,0 +1,12 @@
+# Independent interface for benchmark_object_lifecycle_mixed_lifetime_replacement_traitport_interface.
+[package]
+name = "benchmark_object_lifecycle_mixed_lifetime_replacement_traitport_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "object_lifecycle_mixed_lifetime_replacement_traitport_interface"
+
+[dependencies]
+traitport.workspace = true

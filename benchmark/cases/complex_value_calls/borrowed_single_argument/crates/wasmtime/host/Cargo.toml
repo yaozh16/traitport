@@ -1,0 +1,14 @@
+# Wasmtime host for complex_value_calls/borrowed_single_argument.
+[package]
+name = "benchmark_complex_value_calls_borrowed_single_argument_wasmtime_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "complex_value_calls_borrowed_single_argument_wasmtime_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+wasmtime.workspace = true

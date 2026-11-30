@@ -1,0 +1,13 @@
+# Independent plugin for benchmark_plugin_chain_calls_four_plugins_packed_input_c_abi_shared_library_plugin_a1.
+[package]
+name = "benchmark_plugin_chain_calls_four_plugins_packed_input_c_abi_shared_library_plugin_a1"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "plugin_chain_calls_four_plugins_packed_input_c_abi_shared_library_plugin_a1"
+crate-type = ["cdylib"]
+
+[dependencies]
+api = { package = "benchmark_plugin_chain_calls_four_plugins_packed_input_c_abi_shared_library_interface", path = "../../interface" }

@@ -1,0 +1,19 @@
+# Binding and population construction precede the random-call timer.
+title = "Call large interfaces across a live object population"
+iterations = 1000000
+order = 22
+workload = "Interface method and object scaling"
+variant = "M={methods}, N={population}"
+operation = "One random method call on one live object. Preparation creates the population."
+
+[parameters.methods]
+default = 64
+minimum = 1
+position = 0
+help = "Interface methods: 1, 4, 16 or 64"
+
+[parameters.population]
+default = 65536
+minimum = 1
+position = 1
+help = "Number of separately owned live objects"

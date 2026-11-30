@@ -1,0 +1,15 @@
+# One operation replaces N objects and makes 2N method calls.
+title = "Replace groups of objects while long-lived objects remain active"
+iterations = 10000
+
+# Presentation and measurement policy owned by this workload.
+order = 2
+workload = "Replace groups of live objects"
+variant = "N={replacement_count}"
+operation = "Each operation destroys {replacement_count} objects, creates {replacement_count} objects and makes twice that many method calls. Each population contains eight groups."
+
+[parameters.replacement_count]
+default = 32
+minimum = 1
+position = 0
+help = "Objects retired and created per operation"

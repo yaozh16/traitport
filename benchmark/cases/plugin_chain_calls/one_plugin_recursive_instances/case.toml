@@ -1,0 +1,7 @@
+title = "Repeated recursive plugin calls (4 instances)"
+iterations = 1000000
+
+# Presentation and measurement policy owned by this workload.
+order = 9
+workload = "Trait calls through a 4-stage plugin chain"
+variant = "1 plugin,\nrecursive instances"

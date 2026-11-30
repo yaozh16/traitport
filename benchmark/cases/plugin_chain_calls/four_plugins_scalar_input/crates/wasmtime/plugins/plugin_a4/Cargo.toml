@@ -1,0 +1,13 @@
+# Independent plugin for benchmark_plugin_chain_calls_four_plugins_scalar_input_wasmtime_plugin_a4.
+cargo-features = ["per-package-target"]
+
+[package]
+forced-target = "wasm32-unknown-unknown"
+name = "benchmark_plugin_chain_calls_four_plugins_scalar_input_wasmtime_plugin_a4"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "plugin_chain_calls_four_plugins_scalar_input_wasmtime_plugin_a4"
+crate-type = ["cdylib"]

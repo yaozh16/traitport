@@ -1,0 +1,34 @@
+# Each case and implementation owns its Rust crates and output names.
+[workspace]
+members = [
+    "cases/*/*/crates/*/host",
+    "cases/*/*/crates/*/interface",
+    "cases/*/*/crates/*/plugins/*"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+wasmtime = { version = "*", default-features = false, features = ["runtime", "cranelift", "std"] }
+traitport = { path = "../crates/traitport" }
+dyn-loader = "0.8.0"
+stabby = { version = "72.1.16", features = ["libloading"] }
+fidius = "0.5.9"
+fidius-host = "0.5.9"
+serde = { version = "1", features = ["derive"] }
+serde-big-array = "0.5"
+abi_stable = { version = "0.11.3", default-features = false }
+# Stabby's checked loader and its callers must use the same Library type.
+libloading = "0.8.9"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

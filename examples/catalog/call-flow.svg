@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" role="img" aria-labelledby="title description">
+  <title id="title">Read plugin labels with a text visitor</title>
+  <desc id="description">The host passes a text visitor to visit_labels. The plugin calls back into the host once with Notebook and once with Pencil. The host copies each label into a vector.</desc>
+  <defs>
+    <marker id="call-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#205887"/>
+    </marker>
+    <marker id="callback-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#397265"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #162940 }
+      .role { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; fill: #415a71 }
+      .name { font-size: 21px; font-weight: 700 }
+      .detail { font-size: 15px; fill: #30485f }
+      .edge { font-size: 14px; font-weight: 600 }
+      .call { stroke: #205887; stroke-width: 2 }
+      .callback { stroke: #397265; stroke-width: 2 }
+      .shared { fill: none; stroke: #687f97; stroke-width: 1.5; stroke-dasharray: 4 4 }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="269" rx="16" fill="#f9fbfe" stroke="#d3dce6"/>
+  <rect x="32" y="32" width="262" height="146" rx="12" fill="#eaf3fc" stroke="#9ab9d7"/>
+  <text x="50" y="60" class="role">HOST EXECUTABLE</text>
+  <text x="50" y="92" class="name">catalog-host</text>
+  <text x="50" y="123" class="detail">Supplies a text visitor</text>
+  <text x="50" y="147" class="detail">Copies labels into a vector</text>
+  <rect x="666" y="32" width="262" height="146" rx="12" fill="#e9f5f0" stroke="#a3c8ba"/>
+  <text x="684" y="60" class="role">DYNAMIC LIBRARY</text>
+  <text x="684" y="92" class="name">catalog-plugin</text>
+  <text x="684" y="123" class="detail">Stationery owns both labels</text>
+  <text x="684" y="147" class="detail">Visits Notebook and Pencil</text>
+  <text x="480" y="87" class="edge" text-anchor="middle">visit_labels(visitor)</text>
+  <path class="call" d="M301 96 H659" marker-end="url(#call-arrow)"/>
+  <text x="480" y="135" class="edge" text-anchor="middle">visitor.visit(label) for each label</text>
+  <path class="callback" d="M659 144 H301" marker-end="url(#callback-arrow)"/>
+  <path class="shared" d="M163 178 V200 M797 178 V200"/>
+  <rect x="32" y="200" width="896" height="50" rx="10" fill="#f0f3f8" stroke="#becbda"/>
+  <text x="480" y="221" class="edge" text-anchor="middle">Catalog · catalog-api</text>
+  <text x="480" y="240" class="detail" text-anchor="middle">The host borrows each label until its callback returns.</text>
+</svg>

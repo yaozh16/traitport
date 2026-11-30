@@ -1,0 +1,8 @@
+# Work and default iterations owned by this case.
+title = "Repeated calls with borrowed 64-element fixed arrays"
+iterations = 1000000
+
+# Presentation and measurement policy owned by this workload.
+order = 20
+workload = "Trait calls with fixed array arguments"
+variant = "64 elements"

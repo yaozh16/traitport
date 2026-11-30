@@ -1,0 +1,20 @@
+# Independent interface for benchmark_host_callback_calls_single_fidius_interface.
+[package]
+name = "benchmark_host_callback_calls_single_fidius_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "host_callback_calls_single_fidius_interface"
+
+[dependencies]
+fidius.workspace = true
+fidius-host = { workspace = true, optional = true }
+
+[features]
+host = ["fidius/host", "dep:fidius-host"]
+
+# host_interface also emits a wasm-gated binding. This benchmark builds native libraries.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("wasm"))'] }

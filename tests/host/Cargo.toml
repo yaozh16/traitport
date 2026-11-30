@@ -1,0 +1,9 @@
+[package]
+name = "traitport-test-host"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dev-dependencies]
+traitport = { workspace = true, features = ["loader"] }
+traitport-test-plugin = { path = "../plugin", artifact = "cdylib" }

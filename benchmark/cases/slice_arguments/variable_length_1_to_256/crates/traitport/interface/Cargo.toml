@@ -1,0 +1,12 @@
+# Independent interface for benchmark_slice_arguments_variable_length_1_to_256_traitport_interface.
+[package]
+name = "benchmark_slice_arguments_variable_length_1_to_256_traitport_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "slice_arguments_variable_length_1_to_256_traitport_interface"
+
+[dependencies]
+traitport.workspace = true

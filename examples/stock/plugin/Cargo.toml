@@ -1,0 +1,13 @@
+[package]
+name = "stock-plugin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+traitport.workspace = true
+stock-api = { path = "../api" }

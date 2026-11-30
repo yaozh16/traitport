@@ -1,0 +1,39 @@
+//! Check actual field contents and independent result lifetimes before timing.
+use api::Report;
+
+pub fn verify(mut build: impl FnMut(u64) -> Report) {
+    let first = build(17);
+    let second = build(43);
+    check(&first, 17);
+    check(&second, 43);
+    drop(first);
+    check(&second, 43);
+    let third = build(79);
+    check(&second, 43);
+    drop(second);
+    check(&third, 79);
+}
+fn check(report: &Report, request: u64) {
+    assert_eq!(report.id, request);
+    let text = |len, seed: u64| {
+        (0..len)
+            .map(|i| b'a' + (seed.wrapping_add(i) % 26) as u8)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(report.title.as_bytes(), text(32, request));
+    assert_eq!(report.tags.len(), 4);
+    for i in 0..report.tags.len() {
+        let seed = request.rotate_left(17) ^ (i as u64 + 1).wrapping_mul(0x9e37_79b9_7f4a_7c15);
+        assert_eq!(report.tags[i].as_bytes(), text(8, seed));
+    }
+    assert_eq!(report.values.len(), 32);
+    for (i, &value) in report.values.iter().enumerate() {
+        assert_eq!(
+            value,
+            request
+                .wrapping_mul(7919)
+                .wrapping_add((i as u64).wrapping_mul(17))
+                .wrapping_add(31)
+        );
+    }
+}

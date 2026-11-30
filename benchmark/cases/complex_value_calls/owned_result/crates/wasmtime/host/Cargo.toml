@@ -1,0 +1,14 @@
+# Wasmtime host for complex_value_calls/owned_result.
+[package]
+name = "benchmark_complex_value_calls_owned_result_wasmtime_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "complex_value_calls_owned_result_wasmtime_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+wasmtime.workspace = true

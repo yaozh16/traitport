@@ -1,0 +1,7 @@
+# Work and default iterations owned by this case.
+title = "Repeated object creation, method call & destruction (owned String & Vec fields)"
+iterations = 2000000
+
+# Presentation and measurement policy owned by this workload.
+order = 1
+workload = "Create, call & drop trait-implementing structs"

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title description">
+  <title id="title">How a pricing command applies a rule</title>
+  <desc id="description">The terminal starts price-host with a starting price, a plugin path, and a setting. The host loads the selected library, creates a PriceRule, applies it, and prints the returned price.</desc>
+  <defs>
+    <marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#205887"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#397265"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #162940 }
+      .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; fill: #415a71 }
+      .node-title { font-size: 20px; font-weight: 700 }
+      .detail { font-size: 14px; fill: #30485f }
+      .edge-label { font-size: 12px; font-weight: 600 }
+      .flow { stroke: #205887; stroke-width: 2 }
+      .return { stroke: #397265; stroke-width: 2 }
+      .shared { stroke: #687f97; stroke-width: 1.5; stroke-dasharray: 4 4; fill: none }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="299" rx="16" fill="#f9fbfe" stroke="#d3dce6"/>
+  <rect x="24" y="40" width="158" height="142" rx="12" fill="#ffffff" stroke="#b5c5d6"/>
+  <text x="41" y="69" class="eyebrow" text-anchor="start">COMMAND LINE</text>
+  <text x="41" y="99" class="node-title" text-anchor="start">Terminal</text>
+  <text x="41" y="128" class="detail" text-anchor="start">Starts the program</text>
+  <rect x="370" y="40" width="192" height="142" rx="12" fill="#eaf3fc" stroke="#9ab9d7"/>
+  <text x="387" y="69" class="eyebrow" text-anchor="start">HOST EXECUTABLE</text>
+  <text x="387" y="99" class="node-title" text-anchor="start">price-host</text>
+  <text x="387" y="128" class="detail" text-anchor="start">Loads the rule file</text>
+  <text x="387" y="148" class="detail" text-anchor="start">Calls the rule</text>
+  <rect x="735" y="40" width="201" height="142" rx="12" fill="#e9f5f0" stroke="#a3c8ba"/>
+  <text x="752" y="69" class="eyebrow" text-anchor="start">DYNAMIC LIBRARY</text>
+  <text x="752" y="99" class="node-title" text-anchor="start">Pricing plugin</text>
+  <text x="752" y="128" class="detail" text-anchor="start">price-markup · add</text>
+  <text x="752" y="148" class="detail" text-anchor="start">price-cap · limit</text>
+
+  <path class="flow" d="M189 107 H363" marker-end="url(#flow-arrow)"/>
+  <text x="276" y="80" class="edge-label" text-anchor="middle">Starting price + rule path</text>
+  <text x="276" y="97" class="edge-label" text-anchor="middle">Rule setting</text>
+  <path class="return" d="M363 158 H189" marker-end="url(#return-arrow)"/>
+  <text x="276" y="148" class="edge-label" text-anchor="middle">Price on stdout</text>
+  <path class="flow" d="M569 107 H728" marker-end="url(#flow-arrow)"/>
+  <text x="648" y="80" class="edge-label" text-anchor="middle">create(setting)</text>
+  <text x="648" y="97" class="edge-label" text-anchor="middle">apply(price)</text>
+  <path class="return" d="M728 158 H569" marker-end="url(#return-arrow)"/>
+  <text x="648" y="148" class="edge-label" text-anchor="middle">Calculated price</text>
+
+  <path class="shared" d="M466 182 V216 M835 182 V216"/>
+  <rect x="370" y="216" width="566" height="62" rx="10" fill="#f0f3f8" stroke="#becbda"/>
+  <text x="653" y="240" class="node-title" text-anchor="middle">Shared Rust interface · PriceRule</text>
+  <text x="653" y="261" class="detail" text-anchor="middle">create(setting) → rule    ·    apply(price) → new price</text>
+</svg>

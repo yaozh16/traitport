@@ -1,0 +1,12 @@
+[package]
+name = "record-plugin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+traitport = { workspace = true }
+record-api = { path = "../api" }

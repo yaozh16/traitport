@@ -1,0 +1,13 @@
+[package]
+name = "record-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+traitport = { workspace = true, features = ["loader"] }
+record-api = { path = "../api" }
+
+[dev-dependencies]
+record-plugin = { path = "../plugin", artifact = "cdylib" }
+record-alternative = { path = "../alternative", artifact = "cdylib" }

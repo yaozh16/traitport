@@ -1,0 +1,9 @@
+# Work and default iterations owned by this case.
+title = "Load shared library & bind interface"
+iterations = 1
+
+# Presentation and measurement policy owned by this workload.
+order = 0
+workload = "Load plugin library & bind trait interface"
+fixed_iterations = true
+unavailable_implementations = ["static_direct_method_calls", "static_function_pointer_calls", "static_trait_object_calls"]

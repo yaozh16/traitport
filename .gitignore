@@ -1,0 +1,6 @@
+# 本地记录的benchmark优化等文件，不应该加入git
+/local/
+target/
+__pycache__/
+AGENTS.md
+.agents/

@@ -1,0 +1,13 @@
+# Independent interface for benchmark_complex_value_calls_owned_result_stabby_interface.
+[package]
+name = "benchmark_complex_value_calls_owned_result_stabby_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "complex_value_calls_owned_result_stabby_interface"
+
+[dependencies]
+stabby.workspace = true
+libloading.workspace = true

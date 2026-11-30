@@ -1,0 +1,16 @@
+# Independent host for benchmark_object_lifecycle_mixed_lifetime_replacement_fidius_host.
+[package]
+name = "benchmark_object_lifecycle_mixed_lifetime_replacement_fidius_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "object_lifecycle_mixed_lifetime_replacement_fidius_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+fidius.workspace = true
+api = { package = "benchmark_object_lifecycle_mixed_lifetime_replacement_fidius_interface", path = "../interface", features = ["host"] }
+

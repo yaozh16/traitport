@@ -1,0 +1,12 @@
+[package]
+name = "price-host"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+traitport = { workspace = true, features = ["loader"] }
+price-rule.workspace = true

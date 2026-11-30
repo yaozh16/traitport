@@ -1,0 +1,12 @@
+[package]
+name = "price-cap"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+traitport.workspace = true
+price-rule.workspace = true

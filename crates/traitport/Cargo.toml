@@ -1,0 +1,18 @@
+[package]
+name = "traitport"
+description = "Verified Rust plugin interfaces with native dispatch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["loader"]
+loader = ["dep:libloading"]
+linux-plugin-runtime = ["dep:libc"]
+
+[dependencies]
+traitport-macros = { path = "../traitport-macros", version = "0.1.0" }
+libloading = { version = "0.8.9", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { version = "0.2", default-features = false, optional = true }

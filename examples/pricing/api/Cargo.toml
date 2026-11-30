@@ -1,0 +1,8 @@
+[package]
+name = "price-rule"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+traitport.workspace = true

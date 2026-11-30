@@ -1,0 +1,14 @@
+# Independent host for benchmark_host_callback_calls_single_dyn_loader_host.
+[package]
+name = "benchmark_host_callback_calls_single_dyn_loader_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "host_callback_calls_single_dyn_loader_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+api = { package = "benchmark_host_callback_calls_single_dyn_loader_interface", path = "../interface" }

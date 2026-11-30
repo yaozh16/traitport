@@ -1,0 +1,8 @@
+# Work and default iterations owned by this case.
+title = "Repeated plugin-to-plugin calls through branching host callbacks"
+iterations = 1000000
+
+# Presentation and measurement policy owned by this workload.
+order = 11
+workload = "Trait calls through host callbacks"
+variant = "branching,\n2 or 4 callbacks"

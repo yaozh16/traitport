@@ -1,0 +1,160 @@
+<!-- What does TraitPort offer, how fast is it, and how do users start? -->
+
+<div align="center">
+
+# TraitPort
+
+**Independently replaceable Rust plugins with low-overhead native calls.**
+
+![Status](https://img.shields.io/badge/status-experimental-orange?style=flat-square)
+[![License](https://img.shields.io/badge/license-MulanPSL--2.0-blue?style=flat-square)](LICENSE)
+
+[Performance](#performance) · [Quick start](#quick-start) · [Usage guide](docs/guides/usage.md) · [Documentation](#documentation)
+
+</div>
+
+TraitPort lets a Rust application load independently built native plugins through
+an explicit binary interface. The application shares an interface crate with its
+plugins and selects implementations by library path.
+
+Use it when plugin code and private state must change without rebuilding the
+application. Replacement installs a compatible library and restarts the caller.
+The project is experimental. The runnable deployment examples target Linux.
+
+![TraitPort: the host loads and binds Plugin A through Trait A, Plugin A calls Plugin B through Trait B, and a plugin tree evolves through independent updates](assets/plugin-chain.gif)
+
+The host calls Plugin A through a shared trait. Plugin A can load Plugin B and
+call it through another trait, forming a system of native plugins. Update and
+ship each plugin independently while keeping its shared trait contract compatible.
+The host and other plugins do not need to be rebuilt or redistributed.
+
+## Why TraitPort
+
+- **Lower update costs:** Ship plugin updates without rebuilding or redistributing the host.
+- **Low runtime overhead:** Keep CPU and memory costs low for frequent plugin calls and large object collections.
+- **Safe object lifetimes:** Keep plugin objects and their code valid until their last use.
+
+## Performance
+
+<details open>
+<summary>Process CPU time</summary>
+
+[![TraitPort benchmark comparison of median CPU time per operation](docs/performance/comparison/cpu_core.svg)](docs/performance/comparison/cpu_core.svg)
+
+</details>
+
+<details>
+<summary>Wall-clock time</summary>
+
+[![TraitPort benchmark comparison of median wall-clock time per operation](docs/performance/comparison/cpu_wall.svg)](docs/performance/comparison/cpu_wall.svg)
+
+</details>
+
+<details>
+<summary>Peak RSS</summary>
+
+[![TraitPort benchmark comparison of median peak resident memory](docs/performance/comparison/mem_rss.svg)](docs/performance/comparison/mem_rss.svg)
+
+</details>
+
+<details>
+<summary>Total host and plugin binary size</summary>
+
+[![TraitPort benchmark comparison of total host and plugin binary size](docs/performance/comparison/storage_binary_size_total.svg)](docs/performance/comparison/storage_binary_size_total.svg)
+
+</details>
+
+See the [benchmark cases, commands and results](docs/performance/README.md).
+
+## Quick start
+
+Here is an example of using TraitPort to load a Rust plugin at runtime and call it through a shared trait:
+
+- **Shared interface** — A trait `PluginTraitA` declares the `create` factory and the `call` method.
+- **Plugin** — A shared library exports a struct `PluginA` implementing the trait.
+- **Host** — A host program loads the library and uses `PluginTraitAModule::bind` to bind its exported implementation of `PluginTraitA`. It then creates an object and calls `object.call(100)`.
+
+### Declare the interface
+
+In the shared crate `plugin-api`, declare a factory and an instance method.
+
+```rust
+#[traitport::interface(id = "example.plugin-a", version = 1)]
+pub trait PluginTraitA {
+    fn create(state: u64) -> Self;
+    fn call(&self, input: u64) -> u64;
+}
+```
+
+TraitPort generates `PluginTraitAModule` for this trait.
+
+### Export PluginA
+
+Build the `plugin-a` crate as a `cdylib`. Each object keeps the state supplied
+by the host and adds it to the input.
+
+```rust
+use plugin_api::{PluginTraitA, PluginTraitAModule};
+
+struct PluginA(u64);
+
+impl PluginTraitA for PluginA {
+    fn create(state: u64) -> Self {
+        Self(state)
+    }
+
+    fn call(&self, input: u64) -> u64 {
+        input.saturating_add(self.0)
+    }
+}
+
+traitport::export!(PluginTraitAModule => PluginA);
+```
+
+### Call the plugin from the host
+
+On Linux, load the shared library, bind the interface, and create an object.
+
+```rust
+use traitport::Library;
+use plugin_api::PluginTraitAModule;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Load a trusted plugin and its native dependencies.
+    let image = unsafe { Library::open("target/release/libplugin_a.so")? };
+    let module = PluginTraitAModule::bind(image.module())?;
+    let object = module.create(7);
+    assert_eq!(object.call(100), 107);
+    Ok(())
+}
+```
+
+For a runnable example with build and replacement commands, see the
+[usage guide](docs/guides/usage.md).
+
+## Documentation
+
+| Task | Document |
+| --- | --- |
+| Understand project terminology | [Concepts](docs/concept.md) |
+| Build, call and replace a plugin | [Usage](docs/guides/usage.md) |
+| Find an example by TraitPort capability | [Examples](examples/README.md) |
+| Select object storage and method bindings | [Storage](docs/guides/storage.md) |
+| Package a native Linux application | [Deployment](docs/guides/deployment.md) |
+| Understand trust, borrowing and destruction | [Safety](docs/safety/README.md) |
+| Understand the implementation | [Architecture](docs/architecture/README.md) |
+| Build and check changes | [Development](docs/development.md) |
+| Run and interpret benchmarks | [Performance](docs/performance/README.md) |
+
+## Credits
+
+TraitPort draws inspiration from these Rust crates.
+
+- [stabby](https://crates.io/crates/stabby)
+- [abi_stable](https://crates.io/crates/abi_stable)
+- [Fidius](https://crates.io/crates/fidius)
+- [dyn-loader](https://crates.io/crates/dyn-loader)
+
+## License
+
+Licensed under [MulanPSL-2.0](LICENSE).

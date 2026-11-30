@@ -1,0 +1,14 @@
+# Independent host for benchmark_fixed_array_arguments_length_7_stabby_host.
+[package]
+name = "benchmark_fixed_array_arguments_length_7_stabby_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "fixed_array_arguments_length_7_stabby_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+api = { package = "benchmark_fixed_array_arguments_length_7_stabby_interface", path = "../interface" }

@@ -1,0 +1,15 @@
+# Independent host for benchmark_host_callback_calls_single_traitport_host.
+[package]
+name = "benchmark_host_callback_calls_single_traitport_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "host_callback_calls_single_traitport_host"
+path = "src/main.rs"
+
+[dependencies]
+traitport.workspace = true
+libc.workspace = true
+api = { package = "benchmark_host_callback_calls_single_traitport_interface", path = "../interface" }

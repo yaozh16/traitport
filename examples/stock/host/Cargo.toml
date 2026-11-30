@@ -1,0 +1,10 @@
+[package]
+name = "stock-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+traitport = { workspace = true, features = ["loader"] }
+stock-api = { path = "../api" }

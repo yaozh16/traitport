@@ -1,0 +1,7 @@
+# Inspect one complete record per operation through two borrowed arguments.
+title = "Inspect borrowed multiple arguments"
+iterations = 100000
+order = 16
+workload = "Trait calls with complex values"
+variant = "borrowed multiple arguments"
+operation = "Inspect one record through two borrowed arguments"

@@ -1,0 +1,14 @@
+# Independent host for benchmark_slice_arguments_fixed_length_32_traitport_host.
+[package]
+name = "benchmark_slice_arguments_fixed_length_32_traitport_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "slice_arguments_fixed_length_32_traitport_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+api = { package = "benchmark_slice_arguments_fixed_length_32_traitport_interface", path = "../interface" }

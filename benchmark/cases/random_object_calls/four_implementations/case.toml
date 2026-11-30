@@ -1,0 +1,8 @@
+# Work and default iterations owned by this case.
+title = "Repeated calls on randomly selected objects from four implementations (65,536 objects)"
+iterations = 1000000
+
+# Presentation and measurement policy owned by this workload.
+order = 6
+workload = "Calls on random trait-implementing structs"
+variant = "4 impls."

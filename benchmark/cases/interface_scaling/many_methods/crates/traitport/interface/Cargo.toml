@@ -1,0 +1,12 @@
+# Independent interface for method and population scaling.
+[package]
+name = "benchmark_interface_scaling_many_methods_traitport_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "interface_scaling_many_methods_traitport_interface"
+
+[dependencies]
+traitport.workspace = true

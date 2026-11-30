@@ -1,0 +1,40 @@
+//! Time the native trait call with an unchanged borrowed record.
+mod timing;
+mod verification;
+mod workload;
+use std::hint::black_box;
+use timing::{Run, Stamp};
+fn main() {
+    let (run, directory) = Run::from_args();
+    let loading = Stamp::now();
+    let factory = unsafe {
+        api::load(
+            &directory
+                .join("libcomplex_value_calls_borrowed_single_argument_dyn_loader_plugin_a.so"),
+        )
+    };
+    let loading = loading.elapsed();
+    let preparing = Stamp::now();
+    let object = factory();
+    let records = verification::inputs();
+    let expected: Vec<_> = records.iter().map(workload::Record::digest).collect();
+    let inputs: Vec<_> = records.into_iter().map(api::Record::from).collect();
+    verification::verify_adapted(
+        &inputs,
+        &expected,
+        |input| object.inspect(black_box(input)),
+        |input| {
+            workload::Digest::record(
+                input.header.id,
+                input.header.title.as_bytes(),
+                input.payload.tags.iter().map(|tag| tag.as_bytes()),
+                &input.payload.values,
+            )
+        },
+    );
+    drop(expected);
+    let preparation = preparing.elapsed();
+    run.measure(loading, preparation, |count| {
+        workload::run(count, |index| object.inspect(black_box(&inputs[index])))
+    });
+}

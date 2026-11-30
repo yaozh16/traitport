@@ -1,0 +1,14 @@
+# Independent plugin for benchmark_slice_arguments_fixed_length_32_traitport_plugin_a.
+[package]
+name = "benchmark_slice_arguments_fixed_length_32_traitport_plugin_a"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "slice_arguments_fixed_length_32_traitport_plugin_a"
+crate-type = ["cdylib"]
+
+[dependencies]
+api = { package = "benchmark_slice_arguments_fixed_length_32_traitport_interface", path = "../../interface" }
+traitport.workspace = true

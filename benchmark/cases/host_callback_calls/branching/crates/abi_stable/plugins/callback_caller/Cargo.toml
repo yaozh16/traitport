@@ -1,0 +1,14 @@
+# Independent plugin for benchmark_host_callback_calls_branching_abi_stable_callback_caller.
+[package]
+name = "benchmark_host_callback_calls_branching_abi_stable_callback_caller"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "host_callback_calls_branching_abi_stable_callback_caller"
+crate-type = ["cdylib"]
+
+[dependencies]
+api = { package = "benchmark_host_callback_calls_single_abi_stable_interface", path = "../../../../../single/crates/abi_stable/interface" }
+abi_stable.workspace = true

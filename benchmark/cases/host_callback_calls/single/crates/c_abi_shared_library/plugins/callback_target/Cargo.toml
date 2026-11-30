@@ -1,0 +1,13 @@
+# Independent plugin for benchmark_host_callback_calls_single_c_abi_shared_library_callback_target.
+[package]
+name = "benchmark_host_callback_calls_single_c_abi_shared_library_callback_target"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "host_callback_calls_single_c_abi_shared_library_callback_target"
+crate-type = ["cdylib"]
+
+[dependencies]
+api = { package = "benchmark_host_callback_calls_single_c_abi_shared_library_interface", path = "../../interface" }

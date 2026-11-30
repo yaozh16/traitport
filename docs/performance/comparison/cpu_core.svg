@@ -1,0 +1,917 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2235" height="1175" viewBox="-0.5 -0.5 2235 1175" role="img" aria-labelledby="title desc">
+  <title id="title">TraitPort benchmark comparison</title>
+  <desc id="desc">Median CPU time per operation across static and dynamic implementations. The color scale shows the percentage difference from the C ABI baseline.</desc>
+  <g font-family="Arial, Liberation Sans, Nimbus Sans, sans-serif" fill="#161b22">
+    <rect x="0" y="0" width="310" height="120" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="155" y="56" text-anchor="middle" font-size="15" font-weight="bold">Workload</text>
+    <text x="155" y="74" text-anchor="middle" font-size="15" font-weight="bold">Median CPU (ns/op)</text>
+    <rect x="310" y="0" width="246" height="44" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="433" y="18" text-anchor="middle" font-size="15" font-weight="bold">Static linking</text>
+    <text x="433" y="36" text-anchor="middle" font-size="15" font-weight="bold">(same binary)</text>
+    <rect x="556" y="0" width="1426" height="44" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1269" y="18" text-anchor="middle" font-size="15" font-weight="bold">Host binary + (multiple)</text>
+    <text x="1269" y="36" text-anchor="middle" font-size="15" font-weight="bold">plugin binary (.so)</text>
+    <rect x="1982" y="0" width="252" height="44" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="2108" y="18" text-anchor="middle" font-size="15" font-weight="bold">Host binary + (multiple)</text>
+    <text x="2108" y="36" text-anchor="middle" font-size="15" font-weight="bold">plugin binary (.wasm)</text>
+    <rect x="310" y="44" width="82" height="76" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="351" y="69" text-anchor="middle" font-size="15" font-weight="bold">Direct</text>
+    <text x="351" y="87" text-anchor="middle" font-size="15" font-weight="bold">method</text>
+    <text x="351" y="105" text-anchor="middle" font-size="15" font-weight="bold">calls</text>
+    <rect x="392" y="44" width="82" height="76" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="433" y="60" text-anchor="middle" font-size="15" font-weight="bold">Rust</text>
+    <text x="433" y="78" text-anchor="middle" font-size="15" font-weight="bold">function</text>
+    <text x="433" y="96" text-anchor="middle" font-size="15" font-weight="bold">pointer</text>
+    <text x="433" y="114" text-anchor="middle" font-size="15" font-weight="bold">calls</text>
+    <rect x="474" y="44" width="82" height="76" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="515" y="69" text-anchor="middle" font-size="15" font-weight="bold">Rust trait</text>
+    <text x="515" y="87" text-anchor="middle" font-size="15" font-weight="bold">object</text>
+    <text x="515" y="105" text-anchor="middle" font-size="15" font-weight="bold">calls</text>
+    <rect x="556" y="44" width="166" height="76" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="639" y="78" text-anchor="middle" font-size="15" font-weight="bold">C ABI shared library</text>
+    <text x="639" y="96" text-anchor="middle" font-size="15" font-weight="bold">(baseline)</text>
+    <rect x="722" y="44" width="252" height="42" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="848" y="70" text-anchor="middle" font-size="15" font-weight="bold">TraitPort</text>
+    <rect x="722" y="86" width="122" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="783" y="108" text-anchor="middle" font-size="15" font-weight="bold">Time (ns/op)</text>
+    <rect x="844" y="86" width="130" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="909" y="108" text-anchor="middle" font-size="15" font-weight="bold">Δ (%)</text>
+    <rect x="974" y="44" width="252" height="42" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1100" y="70" text-anchor="middle" font-size="15" font-weight="bold">Stabby</text>
+    <rect x="974" y="86" width="122" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1035" y="108" text-anchor="middle" font-size="15" font-weight="bold">Time (ns/op)</text>
+    <rect x="1096" y="86" width="130" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1161" y="108" text-anchor="middle" font-size="15" font-weight="bold">Δ (%)</text>
+    <rect x="1226" y="44" width="252" height="42" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1352" y="70" text-anchor="middle" font-size="15" font-weight="bold">abi_stable</text>
+    <rect x="1226" y="86" width="122" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1287" y="108" text-anchor="middle" font-size="15" font-weight="bold">Time (ns/op)</text>
+    <rect x="1348" y="86" width="130" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1413" y="108" text-anchor="middle" font-size="15" font-weight="bold">Δ (%)</text>
+    <rect x="1478" y="44" width="252" height="42" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1604" y="70" text-anchor="middle" font-size="15" font-weight="bold">Fidius</text>
+    <rect x="1478" y="86" width="122" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1539" y="108" text-anchor="middle" font-size="15" font-weight="bold">Time (ns/op)</text>
+    <rect x="1600" y="86" width="130" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1665" y="108" text-anchor="middle" font-size="15" font-weight="bold">Δ (%)</text>
+    <rect x="1730" y="44" width="252" height="42" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1856" y="70" text-anchor="middle" font-size="15" font-weight="bold">dyn-loader</text>
+    <rect x="1730" y="86" width="122" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1791" y="108" text-anchor="middle" font-size="15" font-weight="bold">Time (ns/op)</text>
+    <rect x="1852" y="86" width="130" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="1917" y="108" text-anchor="middle" font-size="15" font-weight="bold">Δ (%)</text>
+    <rect x="1982" y="44" width="252" height="42" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="2108" y="70" text-anchor="middle" font-size="15" font-weight="bold">Wasmtime</text>
+    <rect x="1982" y="86" width="122" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="2043" y="108" text-anchor="middle" font-size="15" font-weight="bold">Time (ns/op)</text>
+    <rect x="2104" y="86" width="130" height="34" fill="#e7eef6" stroke="#acb8c4"/>
+    <text x="2169" y="108" text-anchor="middle" font-size="15" font-weight="bold">Δ (%)</text>
+    <rect x="0" y="120" width="310" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="138" text-anchor="start" font-size="15" font-weight="bold">Load plugin library &amp; bind trait</text>
+    <text x="9" y="156" text-anchor="start" font-size="15" font-weight="bold">interface</text>
+    <rect x="0" y="164" width="310" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="182" text-anchor="start" font-size="15" font-weight="bold">Create, call &amp; drop trait-implementing</text>
+    <text x="9" y="200" text-anchor="start" font-size="15" font-weight="bold">structs</text>
+    <rect x="0" y="208" width="160" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="226" text-anchor="start" font-size="15" font-weight="bold">Replace groups of live</text>
+    <text x="9" y="244" text-anchor="start" font-size="15" font-weight="bold">objects</text>
+    <rect x="160" y="208" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="235" text-anchor="start" font-size="15" font-weight="normal">N=32</text>
+    <rect x="0" y="252" width="160" height="88" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="292" text-anchor="start" font-size="15" font-weight="bold">Trait calls on one</text>
+    <text x="9" y="310" text-anchor="start" font-size="15" font-weight="bold">struct</text>
+    <rect x="160" y="252" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="279" text-anchor="start" font-size="15" font-weight="normal">smaller state</text>
+    <rect x="160" y="296" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="323" text-anchor="start" font-size="15" font-weight="normal">larger state</text>
+    <rect x="0" y="340" width="160" height="88" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="371" text-anchor="start" font-size="15" font-weight="bold">Calls on random</text>
+    <text x="9" y="389" text-anchor="start" font-size="15" font-weight="bold">trait-implementing</text>
+    <text x="9" y="407" text-anchor="start" font-size="15" font-weight="bold">structs</text>
+    <rect x="160" y="340" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="367" text-anchor="start" font-size="15" font-weight="normal">1 impl.</text>
+    <rect x="160" y="384" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="411" text-anchor="start" font-size="15" font-weight="normal">4 impls.</text>
+    <rect x="0" y="428" width="160" height="132" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="490" text-anchor="start" font-size="15" font-weight="bold">Trait calls through a</text>
+    <text x="9" y="508" text-anchor="start" font-size="15" font-weight="bold">4-stage plugin chain</text>
+    <rect x="160" y="428" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="446" text-anchor="start" font-size="15" font-weight="normal">4 plugins,</text>
+    <text x="169" y="464" text-anchor="start" font-size="15" font-weight="normal">scalar input</text>
+    <rect x="160" y="472" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="490" text-anchor="start" font-size="15" font-weight="normal">4 plugins,</text>
+    <text x="169" y="508" text-anchor="start" font-size="15" font-weight="normal">packed input</text>
+    <rect x="160" y="516" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="534" text-anchor="start" font-size="15" font-weight="normal">1 plugin,</text>
+    <text x="169" y="552" text-anchor="start" font-size="15" font-weight="normal">recursive instances</text>
+    <rect x="0" y="560" width="160" height="88" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="600" text-anchor="start" font-size="15" font-weight="bold">Trait calls through</text>
+    <text x="9" y="618" text-anchor="start" font-size="15" font-weight="bold">host callbacks</text>
+    <rect x="160" y="560" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="587" text-anchor="start" font-size="15" font-weight="normal">single callback</text>
+    <rect x="160" y="604" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="622" text-anchor="start" font-size="15" font-weight="normal">branching,</text>
+    <text x="169" y="640" text-anchor="start" font-size="15" font-weight="normal">2 or 4 callbacks</text>
+    <rect x="0" y="648" width="160" height="132" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="710" text-anchor="start" font-size="15" font-weight="bold">Trait calls with slice</text>
+    <text x="9" y="728" text-anchor="start" font-size="15" font-weight="bold">arguments</text>
+    <rect x="160" y="648" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="675" text-anchor="start" font-size="15" font-weight="normal">32 elements</text>
+    <rect x="160" y="692" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="719" text-anchor="start" font-size="15" font-weight="normal">variable length</text>
+    <rect x="160" y="736" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="763" text-anchor="start" font-size="15" font-weight="normal">in-place update</text>
+    <rect x="0" y="780" width="160" height="132" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="842" text-anchor="start" font-size="15" font-weight="bold">Trait calls with</text>
+    <text x="9" y="860" text-anchor="start" font-size="15" font-weight="bold">complex values</text>
+    <rect x="160" y="780" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="807" text-anchor="start" font-size="15" font-weight="normal">borrowed single argument</text>
+    <rect x="160" y="824" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="851" text-anchor="start" font-size="15" font-weight="normal">borrowed multiple arguments</text>
+    <rect x="160" y="868" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="895" text-anchor="start" font-size="15" font-weight="normal">owned result</text>
+    <rect x="0" y="912" width="160" height="132" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="974" text-anchor="start" font-size="15" font-weight="bold">Trait calls with fixed</text>
+    <text x="9" y="992" text-anchor="start" font-size="15" font-weight="bold">array arguments</text>
+    <rect x="160" y="912" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="939" text-anchor="start" font-size="15" font-weight="normal">7 elements</text>
+    <rect x="160" y="956" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="983" text-anchor="start" font-size="15" font-weight="normal">31 elements</text>
+    <rect x="160" y="1000" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="1027" text-anchor="start" font-size="15" font-weight="normal">64 elements</text>
+    <rect x="0" y="1044" width="160" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="9" y="1062" text-anchor="start" font-size="15" font-weight="bold">Interface method and</text>
+    <text x="9" y="1080" text-anchor="start" font-size="15" font-weight="bold">object scaling</text>
+    <rect x="160" y="1044" width="150" height="44" fill="#f4f7fa" stroke="#acb8c4"/>
+    <text x="169" y="1071" text-anchor="start" font-size="15" font-weight="normal">M=64, N=65536</text>
+    <rect x="310" y="120" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="392" y="120" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="474" y="120" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="556" y="120" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="150" lengthAdjust="spacingAndGlyphs">61,070.000 ± 1990.000</text>
+    <rect x="722" y="120" width="122" height="44" fill="#2cff00" stroke="#acb8c4"/>
+    <text x="836" y="147" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="106" lengthAdjust="spacingAndGlyphs"><tspan fill="#d32f2f">⚑</tspan> 43,270.000</text>
+    <rect x="844" y="120" width="130" height="44" fill="#2cff00" stroke="#acb8c4"/>
+    <text x="966" y="147" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-29.15 ± 2.78</text>
+    <rect x="974" y="120" width="122" height="44" fill="#ff6400" stroke="#acb8c4"/>
+    <text x="1088" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">72,490.000</text>
+    <rect x="1096" y="120" width="130" height="44" fill="#ff6400" stroke="#acb8c4"/>
+    <text x="1218" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+18.70 ± 6.25</text>
+    <rect x="1226" y="120" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1340" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">194,260.000</text>
+    <rect x="1348" y="120" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1470" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+218.09 ± 10.13</text>
+    <rect x="1478" y="120" width="122" height="44" fill="#ff5600" stroke="#acb8c4"/>
+    <text x="1592" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">73,870.000</text>
+    <rect x="1600" y="120" width="130" height="44" fill="#ff5600" stroke="#acb8c4"/>
+    <text x="1722" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+20.96 ± 4.42</text>
+    <rect x="1730" y="120" width="122" height="44" fill="#ffc200" stroke="#acb8c4"/>
+    <text x="1844" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">64,980.000</text>
+    <rect x="1852" y="120" width="130" height="44" fill="#ffc200" stroke="#acb8c4"/>
+    <text x="1974" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+6.40 ± 4.59</text>
+    <rect x="1982" y="120" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="106" lengthAdjust="spacingAndGlyphs">16,849,550.000</text>
+    <rect x="2104" y="120" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+27490.55 ± 927.50</text>
+    <rect x="310" y="164" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">49.334</text>
+    <rect x="392" y="164" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="191" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">48.889</text>
+    <rect x="474" y="164" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">58.621</text>
+    <rect x="556" y="164" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">59.680 ± 3.072</text>
+    <rect x="722" y="164" width="122" height="44" fill="#65ff00" stroke="#acb8c4"/>
+    <text x="836" y="191" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 48.651</text>
+    <rect x="844" y="164" width="130" height="44" fill="#65ff00" stroke="#acb8c4"/>
+    <text x="966" y="191" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-18.48 ± 4.03</text>
+    <rect x="974" y="164" width="122" height="44" fill="#ff3600" stroke="#acb8c4"/>
+    <text x="1088" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">75.733</text>
+    <rect x="1096" y="164" width="130" height="44" fill="#ff3600" stroke="#acb8c4"/>
+    <text x="1218" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+26.90 ± 6.50</text>
+    <rect x="1226" y="164" width="122" height="44" fill="#f3ff00" stroke="#acb8c4"/>
+    <text x="1340" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">58.980</text>
+    <rect x="1348" y="164" width="130" height="44" fill="#f3ff00" stroke="#acb8c4"/>
+    <text x="1470" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-1.17 ± 4.98</text>
+    <rect x="1478" y="164" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">137.314</text>
+    <rect x="1600" y="164" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+130.08 ± 12.36</text>
+    <rect x="1730" y="164" width="122" height="44" fill="#ff2600" stroke="#acb8c4"/>
+    <text x="1844" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">77.965</text>
+    <rect x="1852" y="164" width="130" height="44" fill="#ff2600" stroke="#acb8c4"/>
+    <text x="1974" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+30.64 ± 6.42</text>
+    <rect x="1982" y="164" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">120.311</text>
+    <rect x="2104" y="164" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+101.59 ± 9.94</text>
+    <rect x="310" y="208" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="235" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="66" lengthAdjust="spacingAndGlyphs">2,617.654</text>
+    <rect x="392" y="208" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="66" lengthAdjust="spacingAndGlyphs">2,619.142</text>
+    <rect x="474" y="208" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="66" lengthAdjust="spacingAndGlyphs">3,027.136</text>
+    <rect x="556" y="208" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="235" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="150" lengthAdjust="spacingAndGlyphs"><tspan fill="#d32f2f">⚑</tspan> 3,165.021 ± 9.520</text>
+    <rect x="722" y="208" width="122" height="44" fill="#fff500" stroke="#acb8c4"/>
+    <text x="836" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3,195.165</text>
+    <rect x="844" y="208" width="130" height="44" fill="#fff500" stroke="#acb8c4"/>
+    <text x="966" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.95 ± 0.39</text>
+    <rect x="974" y="208" width="122" height="44" fill="#ffa900" stroke="#acb8c4"/>
+    <text x="1088" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3,459.983</text>
+    <rect x="1096" y="208" width="130" height="44" fill="#ffa900" stroke="#acb8c4"/>
+    <text x="1218" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+9.32 ± 1.26</text>
+    <rect x="1226" y="208" width="122" height="44" fill="#ffe400" stroke="#acb8c4"/>
+    <text x="1340" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3,252.963</text>
+    <rect x="1348" y="208" width="130" height="44" fill="#ffe400" stroke="#acb8c4"/>
+    <text x="1470" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+2.78 ± 1.02</text>
+    <rect x="1478" y="208" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">7,089.344</text>
+    <rect x="1600" y="208" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+123.99 ± 1.13</text>
+    <rect x="1730" y="208" width="122" height="44" fill="#ff5a00" stroke="#acb8c4"/>
+    <text x="1844" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3,805.294</text>
+    <rect x="1852" y="208" width="130" height="44" fill="#ff5a00" stroke="#acb8c4"/>
+    <text x="1974" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+20.23 ± 2.01</text>
+    <rect x="1982" y="208" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5,231.255</text>
+    <rect x="2104" y="208" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+65.28 ± 0.69</text>
+    <rect x="310" y="252" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="279" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1.038</text>
+    <rect x="392" y="252" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1.155</text>
+    <rect x="474" y="252" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1.154</text>
+    <rect x="556" y="252" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="279" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1.730 ± 0.001</text>
+    <rect x="722" y="252" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="836" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1.731</text>
+    <rect x="844" y="252" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="966" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.04 ± 0.08</text>
+    <rect x="974" y="252" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1088" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1.730</text>
+    <rect x="1096" y="252" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1218" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.03 ± 0.11</text>
+    <rect x="1226" y="252" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1340" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1.730</text>
+    <rect x="1348" y="252" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1470" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.02 ± 0.05</text>
+    <rect x="1478" y="252" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">26.484</text>
+    <rect x="1600" y="252" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+1431.07 ± 10.27</text>
+    <rect x="1730" y="252" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1844" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1.730</text>
+    <rect x="1852" y="252" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1974" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.02 ± 0.10</text>
+    <rect x="1982" y="252" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">16.259</text>
+    <rect x="2104" y="252" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+839.95 ± 14.81</text>
+    <rect x="310" y="296" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.228</text>
+    <rect x="392" y="296" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.395</text>
+    <rect x="474" y="296" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="323" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.212</text>
+    <rect x="556" y="296" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.193 ± 0.002</text>
+    <rect x="722" y="296" width="122" height="44" fill="#fcff00" stroke="#acb8c4"/>
+    <text x="836" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.182</text>
+    <rect x="844" y="296" width="130" height="44" fill="#fcff00" stroke="#acb8c4"/>
+    <text x="966" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.33 ± 1.16</text>
+    <rect x="974" y="296" width="122" height="44" fill="#fffc00" stroke="#acb8c4"/>
+    <text x="1088" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.204</text>
+    <rect x="1096" y="296" width="130" height="44" fill="#fffc00" stroke="#acb8c4"/>
+    <text x="1218" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.33 ± 0.08</text>
+    <rect x="1226" y="296" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1340" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.192</text>
+    <rect x="1348" y="296" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1470" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.05 ± 0.08</text>
+    <rect x="1478" y="296" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">26.711</text>
+    <rect x="1600" y="296" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+736.48 ± 5.52</text>
+    <rect x="1730" y="296" width="122" height="44" fill="#f5ff00" stroke="#acb8c4"/>
+    <text x="1844" y="323" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 3.161</text>
+    <rect x="1852" y="296" width="130" height="44" fill="#f5ff00" stroke="#acb8c4"/>
+    <text x="1974" y="323" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-1.01 ± 1.16</text>
+    <rect x="1982" y="296" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">16.318</text>
+    <rect x="2104" y="296" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+411.03 ± 5.77</text>
+    <rect x="310" y="340" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="367" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5.731</text>
+    <rect x="392" y="340" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5.830</text>
+    <rect x="474" y="340" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">37.258</text>
+    <rect x="556" y="340" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.858 ± 0.769</text>
+    <rect x="722" y="340" width="122" height="44" fill="#00ff00" stroke="#acb8c4"/>
+    <text x="836" y="367" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 6.119</text>
+    <rect x="844" y="340" width="130" height="44" fill="#00ff00" stroke="#acb8c4"/>
+    <text x="966" y="367" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-58.82 ± 2.40</text>
+    <rect x="974" y="340" width="122" height="44" fill="#ffee00" stroke="#acb8c4"/>
+    <text x="1088" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">15.109</text>
+    <rect x="1096" y="340" width="130" height="44" fill="#ffee00" stroke="#acb8c4"/>
+    <text x="1218" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+1.69 ± 6.77</text>
+    <rect x="1226" y="340" width="122" height="44" fill="#ffe000" stroke="#acb8c4"/>
+    <text x="1340" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">15.330</text>
+    <rect x="1348" y="340" width="130" height="44" fill="#ffe000" stroke="#acb8c4"/>
+    <text x="1470" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+3.18 ± 4.53</text>
+    <rect x="1478" y="340" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">40.300</text>
+    <rect x="1600" y="340" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+171.23 ± 14.80</text>
+    <rect x="1730" y="340" width="122" height="44" fill="#fff300" stroke="#acb8c4"/>
+    <text x="1844" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">15.034</text>
+    <rect x="1852" y="340" width="130" height="44" fill="#fff300" stroke="#acb8c4"/>
+    <text x="1974" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+1.18 ± 7.20</text>
+    <rect x="1982" y="340" width="122" height="44" fill="#ff3200" stroke="#acb8c4"/>
+    <text x="2096" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">19.014</text>
+    <rect x="2104" y="340" width="130" height="44" fill="#ff3200" stroke="#acb8c4"/>
+    <text x="2226" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+27.97 ± 7.06</text>
+    <rect x="310" y="384" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">15.708</text>
+    <rect x="392" y="384" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="411" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">12.538</text>
+    <rect x="474" y="384" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">41.786</text>
+    <rect x="556" y="384" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">41.422 ± 0.936</text>
+    <rect x="722" y="384" width="122" height="44" fill="#00ff00" stroke="#acb8c4"/>
+    <text x="836" y="411" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 14.394</text>
+    <rect x="844" y="384" width="130" height="44" fill="#00ff00" stroke="#acb8c4"/>
+    <text x="966" y="411" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-65.25 ± 1.29</text>
+    <rect x="974" y="384" width="122" height="44" fill="#ffac00" stroke="#acb8c4"/>
+    <text x="1088" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">45.107</text>
+    <rect x="1096" y="384" width="130" height="44" fill="#ffac00" stroke="#acb8c4"/>
+    <text x="1218" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+8.90 ± 5.15</text>
+    <rect x="1226" y="384" width="122" height="44" fill="#ff7f00" stroke="#acb8c4"/>
+    <text x="1340" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">47.548</text>
+    <rect x="1348" y="384" width="130" height="44" fill="#ff7f00" stroke="#acb8c4"/>
+    <text x="1470" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+14.79 ± 3.78</text>
+    <rect x="1478" y="384" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">155.553</text>
+    <rect x="1600" y="384" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+275.53 ± 11.26</text>
+    <rect x="1730" y="384" width="122" height="44" fill="#ff7f00" stroke="#acb8c4"/>
+    <text x="1844" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">47.513</text>
+    <rect x="1852" y="384" width="130" height="44" fill="#ff7f00" stroke="#acb8c4"/>
+    <text x="1974" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+14.70 ± 3.00</text>
+    <rect x="1982" y="384" width="122" height="44" fill="#ff9f00" stroke="#acb8c4"/>
+    <text x="2096" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">45.757</text>
+    <rect x="2104" y="384" width="130" height="44" fill="#ff9f00" stroke="#acb8c4"/>
+    <text x="2226" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+10.47 ± 3.01</text>
+    <rect x="310" y="428" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="455" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5.879</text>
+    <rect x="392" y="428" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5.882</text>
+    <rect x="474" y="428" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">6.058</text>
+    <rect x="556" y="428" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">6.504 ± 0.420</text>
+    <rect x="722" y="428" width="122" height="44" fill="#a7ff00" stroke="#acb8c4"/>
+    <text x="836" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5.883</text>
+    <rect x="844" y="428" width="130" height="44" fill="#a7ff00" stroke="#acb8c4"/>
+    <text x="966" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-9.55 ± 5.52</text>
+    <rect x="974" y="428" width="122" height="44" fill="#d3ff00" stroke="#acb8c4"/>
+    <text x="1088" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">6.209</text>
+    <rect x="1096" y="428" width="130" height="44" fill="#d3ff00" stroke="#acb8c4"/>
+    <text x="1218" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-4.54 ± 5.80</text>
+    <rect x="1226" y="428" width="122" height="44" fill="#a7ff00" stroke="#acb8c4"/>
+    <text x="1340" y="455" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 5.882</text>
+    <rect x="1348" y="428" width="130" height="44" fill="#a7ff00" stroke="#acb8c4"/>
+    <text x="1470" y="455" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-9.57 ± 5.50</text>
+    <rect x="1478" y="428" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">131.872</text>
+    <rect x="1600" y="428" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+1927.55 ± 137.82</text>
+    <rect x="1730" y="428" width="122" height="44" fill="#b7ff00" stroke="#acb8c4"/>
+    <text x="1844" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">6.007</text>
+    <rect x="1852" y="428" width="130" height="44" fill="#b7ff00" stroke="#acb8c4"/>
+    <text x="1974" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-7.64 ± 5.67</text>
+    <rect x="1982" y="428" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">21.894</text>
+    <rect x="2104" y="428" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+236.62 ± 64.82</text>
+    <rect x="310" y="472" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="499" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">11.970</text>
+    <rect x="392" y="472" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">17.111</text>
+    <rect x="474" y="472" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">17.501</text>
+    <rect x="556" y="472" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">17.265 ± 0.081</text>
+    <rect x="722" y="472" width="122" height="44" fill="#f1ff00" stroke="#acb8c4"/>
+    <text x="836" y="499" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 17.017</text>
+    <rect x="844" y="472" width="130" height="44" fill="#f1ff00" stroke="#acb8c4"/>
+    <text x="966" y="499" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-1.44 ± 0.57</text>
+    <rect x="974" y="472" width="122" height="44" fill="#fdff00" stroke="#acb8c4"/>
+    <text x="1088" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">17.229</text>
+    <rect x="1096" y="472" width="130" height="44" fill="#fdff00" stroke="#acb8c4"/>
+    <text x="1218" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.21 ± 0.70</text>
+    <rect x="1226" y="472" width="122" height="44" fill="#fff900" stroke="#acb8c4"/>
+    <text x="1340" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">17.362</text>
+    <rect x="1348" y="472" width="130" height="44" fill="#fff900" stroke="#acb8c4"/>
+    <text x="1470" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.56 ± 0.59</text>
+    <rect x="1478" y="472" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">121.950</text>
+    <rect x="1600" y="472" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+606.34 ± 4.55</text>
+    <rect x="1730" y="472" width="122" height="44" fill="#fff400" stroke="#acb8c4"/>
+    <text x="1844" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">17.449</text>
+    <rect x="1852" y="472" width="130" height="44" fill="#fff400" stroke="#acb8c4"/>
+    <text x="1974" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+1.07 ± 0.47</text>
+    <rect x="1982" y="472" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">30.823</text>
+    <rect x="2104" y="472" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+78.53 ± 0.83</text>
+    <rect x="310" y="516" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="543" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">10.584</text>
+    <rect x="392" y="516" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">12.800</text>
+    <rect x="474" y="516" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">12.799</text>
+    <rect x="556" y="516" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">12.802 ± 0.006</text>
+    <rect x="722" y="516" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="836" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">12.802</text>
+    <rect x="844" y="516" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="966" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.00 ± 0.07</text>
+    <rect x="974" y="516" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1088" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">12.797</text>
+    <rect x="1096" y="516" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1218" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.03 ± 0.07</text>
+    <rect x="1226" y="516" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1340" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">12.803</text>
+    <rect x="1348" y="516" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1470" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.01 ± 0.08</text>
+    <rect x="1478" y="516" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">109.122</text>
+    <rect x="1600" y="516" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+752.41 ± 3.83</text>
+    <rect x="1730" y="516" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1844" y="543" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 12.795</text>
+    <rect x="1852" y="516" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1974" y="543" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.06 ± 0.06</text>
+    <rect x="1982" y="516" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">25.246</text>
+    <rect x="2104" y="516" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+97.21 ± 0.63</text>
+    <rect x="310" y="560" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="587" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">2.828</text>
+    <rect x="392" y="560" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.199</text>
+    <rect x="474" y="560" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">3.170</text>
+    <rect x="556" y="560" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5.484 ± 0.418</text>
+    <rect x="722" y="560" width="122" height="44" fill="#69ff00" stroke="#acb8c4"/>
+    <text x="836" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">4.503</text>
+    <rect x="844" y="560" width="130" height="44" fill="#69ff00" stroke="#acb8c4"/>
+    <text x="966" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-17.89 ± 6.85</text>
+    <rect x="974" y="560" width="122" height="44" fill="#ffbb00" stroke="#acb8c4"/>
+    <text x="1088" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5.879</text>
+    <rect x="1096" y="560" width="130" height="44" fill="#ffbb00" stroke="#acb8c4"/>
+    <text x="1218" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+7.22 ± 25.49</text>
+    <rect x="1226" y="560" width="122" height="44" fill="#ffc700" stroke="#acb8c4"/>
+    <text x="1340" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">5.803</text>
+    <rect x="1348" y="560" width="130" height="44" fill="#ffc700" stroke="#acb8c4"/>
+    <text x="1470" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+5.83 ± 12.52</text>
+    <rect x="1478" y="560" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">94.809</text>
+    <rect x="1600" y="560" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+1628.97 ± 144.68</text>
+    <rect x="1730" y="560" width="122" height="44" fill="#69ff00" stroke="#acb8c4"/>
+    <text x="1844" y="587" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 4.498</text>
+    <rect x="1852" y="560" width="130" height="44" fill="#69ff00" stroke="#acb8c4"/>
+    <text x="1974" y="587" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-17.97 ± 6.88</text>
+    <rect x="1982" y="560" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">35.754</text>
+    <rect x="2104" y="560" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+552.03 ± 55.23</text>
+    <rect x="310" y="604" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="631" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">18.442</text>
+    <rect x="392" y="604" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">19.265</text>
+    <rect x="474" y="604" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">19.538</text>
+    <rect x="556" y="604" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">21.272 ± 0.513</text>
+    <rect x="722" y="604" width="122" height="44" fill="#a4ff00" stroke="#acb8c4"/>
+    <text x="836" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">19.158</text>
+    <rect x="844" y="604" width="130" height="44" fill="#a4ff00" stroke="#acb8c4"/>
+    <text x="966" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-9.94 ± 4.50</text>
+    <rect x="974" y="604" width="122" height="44" fill="#acff00" stroke="#acb8c4"/>
+    <text x="1088" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">19.369</text>
+    <rect x="1096" y="604" width="130" height="44" fill="#acff00" stroke="#acb8c4"/>
+    <text x="1218" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-8.95 ± 2.69</text>
+    <rect x="1226" y="604" width="122" height="44" fill="#a1ff00" stroke="#acb8c4"/>
+    <text x="1340" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">19.095</text>
+    <rect x="1348" y="604" width="130" height="44" fill="#a1ff00" stroke="#acb8c4"/>
+    <text x="1470" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-10.24 ± 2.71</text>
+    <rect x="1478" y="604" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">241.706</text>
+    <rect x="1600" y="604" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+1036.24 ± 28.14</text>
+    <rect x="1730" y="604" width="122" height="44" fill="#a0ff00" stroke="#acb8c4"/>
+    <text x="1844" y="631" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 19.070</text>
+    <rect x="1852" y="604" width="130" height="44" fill="#a0ff00" stroke="#acb8c4"/>
+    <text x="1974" y="631" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-10.35 ± 2.26</text>
+    <rect x="1982" y="604" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">76.584</text>
+    <rect x="2104" y="604" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+260.02 ± 9.91</text>
+    <rect x="310" y="648" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="675" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">12.202</text>
+    <rect x="392" y="648" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">13.118</text>
+    <rect x="474" y="648" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">13.143</text>
+    <rect x="556" y="648" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">13.168 ± 0.037</text>
+    <rect x="722" y="648" width="122" height="44" fill="#fffc00" stroke="#acb8c4"/>
+    <text x="836" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">13.212</text>
+    <rect x="844" y="648" width="130" height="44" fill="#fffc00" stroke="#acb8c4"/>
+    <text x="966" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.33 ± 0.29</text>
+    <rect x="974" y="648" width="122" height="44" fill="#f8ff00" stroke="#acb8c4"/>
+    <text x="1088" y="675" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 13.079</text>
+    <rect x="1096" y="648" width="130" height="44" fill="#f8ff00" stroke="#acb8c4"/>
+    <text x="1218" y="675" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.68 ± 0.67</text>
+    <rect x="1226" y="648" width="122" height="44" fill="#f9ff00" stroke="#acb8c4"/>
+    <text x="1340" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">13.093</text>
+    <rect x="1348" y="648" width="130" height="44" fill="#f9ff00" stroke="#acb8c4"/>
+    <text x="1470" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.58 ± 0.55</text>
+    <rect x="1478" y="648" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">89.926</text>
+    <rect x="1600" y="648" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+582.89 ± 2.01</text>
+    <rect x="1730" y="648" width="122" height="44" fill="#fdff00" stroke="#acb8c4"/>
+    <text x="1844" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">13.144</text>
+    <rect x="1852" y="648" width="130" height="44" fill="#fdff00" stroke="#acb8c4"/>
+    <text x="1974" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.18 ± 0.28</text>
+    <rect x="1982" y="648" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">45.081</text>
+    <rect x="2104" y="648" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+242.34 ± 1.13</text>
+    <rect x="310" y="692" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="719" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">28.333</text>
+    <rect x="392" y="692" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">32.059</text>
+    <rect x="474" y="692" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">31.704</text>
+    <rect x="556" y="692" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">32.960 ± 0.014</text>
+    <rect x="722" y="692" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="836" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">32.940</text>
+    <rect x="844" y="692" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="966" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.06 ± 0.09</text>
+    <rect x="974" y="692" width="122" height="44" fill="#f7ff00" stroke="#acb8c4"/>
+    <text x="1088" y="719" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 32.692</text>
+    <rect x="1096" y="692" width="130" height="44" fill="#f7ff00" stroke="#acb8c4"/>
+    <text x="1218" y="719" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.81 ± 0.06</text>
+    <rect x="1226" y="692" width="122" height="44" fill="#f7ff00" stroke="#acb8c4"/>
+    <text x="1340" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">32.705</text>
+    <rect x="1348" y="692" width="130" height="44" fill="#f7ff00" stroke="#acb8c4"/>
+    <text x="1470" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.77 ± 0.08</text>
+    <rect x="1478" y="692" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">292.628</text>
+    <rect x="1600" y="692" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+787.84 ± 7.38</text>
+    <rect x="1730" y="692" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1844" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">32.941</text>
+    <rect x="1852" y="692" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1974" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.06 ± 0.10</text>
+    <rect x="1982" y="692" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">130.604</text>
+    <rect x="2104" y="692" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+296.25 ± 0.27</text>
+    <rect x="310" y="736" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="763" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">22.136</text>
+    <rect x="392" y="736" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">22.189</text>
+    <rect x="474" y="736" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">22.153</text>
+    <rect x="556" y="736" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="763" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 22.153 ± 0.014</text>
+    <rect x="722" y="736" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="836" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">22.156</text>
+    <rect x="844" y="736" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="966" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.01 ± 0.10</text>
+    <rect x="974" y="736" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1088" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">22.160</text>
+    <rect x="1096" y="736" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1218" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.03 ± 0.12</text>
+    <rect x="1226" y="736" width="122" height="44" fill="#fffe00" stroke="#acb8c4"/>
+    <text x="1340" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">22.174</text>
+    <rect x="1348" y="736" width="130" height="44" fill="#fffe00" stroke="#acb8c4"/>
+    <text x="1470" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.10 ± 0.13</text>
+    <rect x="1478" y="736" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">203.576</text>
+    <rect x="1600" y="736" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+818.96 ± 21.78</text>
+    <rect x="1730" y="736" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1844" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">22.162</text>
+    <rect x="1852" y="736" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1974" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.04 ± 0.07</text>
+    <rect x="1982" y="736" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">71.852</text>
+    <rect x="2104" y="736" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+224.35 ± 0.57</text>
+    <rect x="310" y="780" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">68.972</text>
+    <rect x="392" y="780" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">67.200</text>
+    <rect x="474" y="780" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="807" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.801</text>
+    <rect x="556" y="780" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.141 ± 0.034</text>
+    <rect x="722" y="780" width="122" height="44" fill="#ffe400" stroke="#acb8c4"/>
+    <text x="836" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">67.950</text>
+    <rect x="844" y="780" width="130" height="44" fill="#ffe400" stroke="#acb8c4"/>
+    <text x="966" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+2.73 ± 0.08</text>
+    <rect x="974" y="780" width="122" height="44" fill="#fff400" stroke="#acb8c4"/>
+    <text x="1088" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.892</text>
+    <rect x="1096" y="780" width="130" height="44" fill="#fff400" stroke="#acb8c4"/>
+    <text x="1218" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+1.13 ± 0.31</text>
+    <rect x="1226" y="780" width="122" height="44" fill="#feff00" stroke="#acb8c4"/>
+    <text x="1340" y="807" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 66.046</text>
+    <rect x="1348" y="780" width="130" height="44" fill="#feff00" stroke="#acb8c4"/>
+    <text x="1470" y="807" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.14 ± 0.13</text>
+    <rect x="1478" y="780" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">316.684</text>
+    <rect x="1600" y="780" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+378.80 ± 2.57</text>
+    <rect x="1730" y="780" width="122" height="44" fill="#fff500" stroke="#acb8c4"/>
+    <text x="1844" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.777</text>
+    <rect x="1852" y="780" width="130" height="44" fill="#fff500" stroke="#acb8c4"/>
+    <text x="1974" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.96 ± 0.12</text>
+    <rect x="1982" y="780" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">110.815</text>
+    <rect x="2104" y="780" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+67.54 ± 0.42</text>
+    <rect x="310" y="824" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">68.972</text>
+    <rect x="392" y="824" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.513</text>
+    <rect x="474" y="824" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="851" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.320</text>
+    <rect x="556" y="824" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.137 ± 0.061</text>
+    <rect x="722" y="824" width="122" height="44" fill="#ffe800" stroke="#acb8c4"/>
+    <text x="836" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">67.649</text>
+    <rect x="844" y="824" width="130" height="44" fill="#ffe800" stroke="#acb8c4"/>
+    <text x="966" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+2.29 ± 0.17</text>
+    <rect x="974" y="824" width="122" height="44" fill="#fff400" stroke="#acb8c4"/>
+    <text x="1088" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.873</text>
+    <rect x="1096" y="824" width="130" height="44" fill="#fff400" stroke="#acb8c4"/>
+    <text x="1218" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+1.11 ± 0.14</text>
+    <rect x="1226" y="824" width="122" height="44" fill="#feff00" stroke="#acb8c4"/>
+    <text x="1340" y="851" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 66.063</text>
+    <rect x="1348" y="824" width="130" height="44" fill="#feff00" stroke="#acb8c4"/>
+    <text x="1470" y="851" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.11 ± 0.14</text>
+    <rect x="1478" y="824" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">317.768</text>
+    <rect x="1600" y="824" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+380.47 ± 0.92</text>
+    <rect x="1730" y="824" width="122" height="44" fill="#fffd00" stroke="#acb8c4"/>
+    <text x="1844" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">66.303</text>
+    <rect x="1852" y="824" width="130" height="44" fill="#fffd00" stroke="#acb8c4"/>
+    <text x="1974" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.25 ± 0.15</text>
+    <rect x="1982" y="824" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">113.540</text>
+    <rect x="2104" y="824" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+71.67 ± 0.47</text>
+    <rect x="310" y="868" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">236.885</text>
+    <rect x="392" y="868" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">229.287</text>
+    <rect x="474" y="868" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="895" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">228.757</text>
+    <rect x="556" y="868" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">244.239 ± 2.605</text>
+    <rect x="722" y="868" width="122" height="44" fill="#7dff00" stroke="#acb8c4"/>
+    <text x="836" y="895" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 207.655</text>
+    <rect x="844" y="868" width="130" height="44" fill="#7dff00" stroke="#acb8c4"/>
+    <text x="966" y="895" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">-14.98 ± 1.47</text>
+    <rect x="974" y="868" width="122" height="44" fill="#ffda00" stroke="#acb8c4"/>
+    <text x="1088" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">253.415</text>
+    <rect x="1096" y="868" width="130" height="44" fill="#ffda00" stroke="#acb8c4"/>
+    <text x="1218" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+3.76 ± 1.12</text>
+    <rect x="1226" y="868" width="122" height="44" fill="#fff500" stroke="#acb8c4"/>
+    <text x="1340" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">246.761</text>
+    <rect x="1348" y="868" width="130" height="44" fill="#fff500" stroke="#acb8c4"/>
+    <text x="1470" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+1.03 ± 1.15</text>
+    <rect x="1478" y="868" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">453.295</text>
+    <rect x="1600" y="868" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+85.60 ± 2.09</text>
+    <rect x="1730" y="868" width="122" height="44" fill="#deff00" stroke="#acb8c4"/>
+    <text x="1844" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">235.992</text>
+    <rect x="1852" y="868" width="130" height="44" fill="#deff00" stroke="#acb8c4"/>
+    <text x="1974" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-3.38 ± 2.53</text>
+    <rect x="1982" y="868" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">611.369</text>
+    <rect x="2104" y="868" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+150.32 ± 2.62</text>
+    <rect x="310" y="912" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="939" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">9.610</text>
+    <rect x="392" y="912" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">10.200</text>
+    <rect x="474" y="912" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">10.345</text>
+    <rect x="556" y="912" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">10.248 ± 0.005</text>
+    <rect x="722" y="912" width="122" height="44" fill="#fff700" stroke="#acb8c4"/>
+    <text x="836" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">10.333</text>
+    <rect x="844" y="912" width="130" height="44" fill="#fff700" stroke="#acb8c4"/>
+    <text x="966" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.82 ± 0.23</text>
+    <rect x="974" y="912" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1088" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">10.248</text>
+    <rect x="1096" y="912" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1218" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00 ± 0.09</text>
+    <rect x="1226" y="912" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1340" y="939" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 10.245</text>
+    <rect x="1348" y="912" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1470" y="939" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.03 ± 0.09</text>
+    <rect x="1478" y="912" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">33.930</text>
+    <rect x="1600" y="912" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+231.09 ± 2.38</text>
+    <rect x="1730" y="912" width="122" height="44" fill="#fff500" stroke="#acb8c4"/>
+    <text x="1844" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">10.348</text>
+    <rect x="1852" y="912" width="130" height="44" fill="#fff500" stroke="#acb8c4"/>
+    <text x="1974" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.98 ± 0.06</text>
+    <rect x="1982" y="912" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">28.283</text>
+    <rect x="2104" y="912" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+175.98 ± 0.76</text>
+    <rect x="310" y="956" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="983" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.573</text>
+    <rect x="392" y="956" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">15.519</text>
+    <rect x="474" y="956" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">15.600</text>
+    <rect x="556" y="956" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.629 ± 0.043</text>
+    <rect x="722" y="956" width="122" height="44" fill="#fffa00" stroke="#acb8c4"/>
+    <text x="836" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.696</text>
+    <rect x="844" y="956" width="130" height="44" fill="#fffa00" stroke="#acb8c4"/>
+    <text x="966" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.46 ± 0.29</text>
+    <rect x="974" y="956" width="122" height="44" fill="#fffe00" stroke="#acb8c4"/>
+    <text x="1088" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.640</text>
+    <rect x="1096" y="956" width="130" height="44" fill="#fffe00" stroke="#acb8c4"/>
+    <text x="1218" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.08 ± 0.29</text>
+    <rect x="1226" y="956" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1340" y="983" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 14.621</text>
+    <rect x="1348" y="956" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1470" y="983" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-0.05 ± 0.22</text>
+    <rect x="1478" y="956" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">132.132</text>
+    <rect x="1600" y="956" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+803.24 ± 2.24</text>
+    <rect x="1730" y="956" width="122" height="44" fill="#fff800" stroke="#acb8c4"/>
+    <text x="1844" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.736</text>
+    <rect x="1852" y="956" width="130" height="44" fill="#fff800" stroke="#acb8c4"/>
+    <text x="1974" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.74 ± 0.28</text>
+    <rect x="1982" y="956" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">44.712</text>
+    <rect x="2104" y="956" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+205.65 ± 1.03</text>
+    <rect x="310" y="1000" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="1027" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.246</text>
+    <rect x="392" y="1000" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.472</text>
+    <rect x="474" y="1000" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.545</text>
+    <rect x="556" y="1000" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="714" y="1027" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 14.488 ± 0.032</text>
+    <rect x="722" y="1000" width="122" height="44" fill="#fffc00" stroke="#acb8c4"/>
+    <text x="836" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.534</text>
+    <rect x="844" y="1000" width="130" height="44" fill="#fffc00" stroke="#acb8c4"/>
+    <text x="966" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.31 ± 0.25</text>
+    <rect x="974" y="1000" width="122" height="44" fill="#fffb00" stroke="#acb8c4"/>
+    <text x="1088" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.546</text>
+    <rect x="1096" y="1000" width="130" height="44" fill="#fffb00" stroke="#acb8c4"/>
+    <text x="1218" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.40 ± 0.26</text>
+    <rect x="1226" y="1000" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1340" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.497</text>
+    <rect x="1348" y="1000" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
+    <text x="1470" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.06 ± 0.45</text>
+    <rect x="1478" y="1000" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1592" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">236.492</text>
+    <rect x="1600" y="1000" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="1722" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+1532.32 ± 4.22</text>
+    <rect x="1730" y="1000" width="122" height="44" fill="#fffa00" stroke="#acb8c4"/>
+    <text x="1844" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">14.561</text>
+    <rect x="1852" y="1000" width="130" height="44" fill="#fffa00" stroke="#acb8c4"/>
+    <text x="1974" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.50 ± 0.30</text>
+    <rect x="1982" y="1000" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2096" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">71.820</text>
+    <rect x="2104" y="1000" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
+    <text x="2226" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000" textLength="114" lengthAdjust="spacingAndGlyphs">+395.72 ± 1.58</text>
+    <rect x="310" y="1044" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="384" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="392" y="1044" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="466" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="474" y="1044" width="82" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="548" y="1071" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">28.456</text>
+    <rect x="556" y="1044" width="166" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="714" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="722" y="1044" width="122" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="836" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">37.082</text>
+    <rect x="844" y="1044" width="130" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="966" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="974" y="1044" width="122" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="1088" y="1071" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 29.362</text>
+    <rect x="1096" y="1044" width="130" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="1218" y="1071" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="1226" y="1044" width="122" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="1340" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="1348" y="1044" width="130" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="1470" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="1478" y="1044" width="122" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="1592" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="1600" y="1044" width="130" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="1722" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="1730" y="1044" width="122" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="1844" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="1852" y="1044" width="130" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="1974" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="1982" y="1044" width="122" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="2096" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="2104" y="1044" width="130" height="44" fill="#ffffff" stroke="#acb8c4"/>
+    <text x="2226" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
+    <rect x="724" y="46" width="248" height="1040" fill="none" stroke="#0066cc" stroke-width="4"/>
+    <g id="color-scale" text-anchor="middle" font-size="16">
+      <defs>
+        <linearGradient id="comparison-gradient">
+          <stop offset="0" stop-color="#00ff00"/>
+          <stop offset="0.024995" stop-color="#01ff00"/>
+          <stop offset="0.04999" stop-color="#03ff00"/>
+          <stop offset="0.074985" stop-color="#06ff00"/>
+          <stop offset="0.09998" stop-color="#0aff00"/>
+          <stop offset="0.124975" stop-color="#10ff00"/>
+          <stop offset="0.14997" stop-color="#17ff00"/>
+          <stop offset="0.174965" stop-color="#1fff00"/>
+          <stop offset="0.19996" stop-color="#29ff00"/>
+          <stop offset="0.224955" stop-color="#34ff00"/>
+          <stop offset="0.24995" stop-color="#40ff00"/>
+          <stop offset="0.25" stop-color="#40ff00"/>
+          <stop offset="0.274945" stop-color="#4dff00"/>
+          <stop offset="0.29994" stop-color="#5cff00"/>
+          <stop offset="0.324935" stop-color="#6cff00"/>
+          <stop offset="0.34993" stop-color="#7dff00"/>
+          <stop offset="0.374925" stop-color="#8fff00"/>
+          <stop offset="0.39992" stop-color="#a3ff00"/>
+          <stop offset="0.424915" stop-color="#b8ff00"/>
+          <stop offset="0.44991" stop-color="#cfff00"/>
+          <stop offset="0.474905" stop-color="#e6ff00"/>
+          <stop offset="0.4999" stop-color="#ffff00"/>
+          <stop offset="0.5" stop-color="#ffff00"/>
+          <stop offset="0.5001" stop-color="#ffff00"/>
+          <stop offset="0.525095" stop-color="#ffe600"/>
+          <stop offset="0.55009" stop-color="#ffcf00"/>
+          <stop offset="0.575085" stop-color="#ffb800"/>
+          <stop offset="0.60008" stop-color="#ffa300"/>
+          <stop offset="0.625075" stop-color="#ff8f00"/>
+          <stop offset="0.65007" stop-color="#ff7d00"/>
+          <stop offset="0.675065" stop-color="#ff6c00"/>
+          <stop offset="0.70006" stop-color="#ff5c00"/>
+          <stop offset="0.725055" stop-color="#ff4d00"/>
+          <stop offset="0.75" stop-color="#ff4000"/>
+          <stop offset="0.75005" stop-color="#ff4000"/>
+          <stop offset="0.775045" stop-color="#ff3400"/>
+          <stop offset="0.80004" stop-color="#ff2900"/>
+          <stop offset="0.825035" stop-color="#ff1f00"/>
+          <stop offset="0.85003" stop-color="#ff1700"/>
+          <stop offset="0.875025" stop-color="#ff1000"/>
+          <stop offset="0.90002" stop-color="#ff0a00"/>
+          <stop offset="0.925015" stop-color="#ff0600"/>
+          <stop offset="0.95001" stop-color="#ff0300"/>
+          <stop offset="0.975005" stop-color="#ff0100"/>
+          <stop offset="1" stop-color="#ff0000"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="1088" width="2234" height="86" fill="#f4f7fa" stroke="#acb8c4"/>
+      <text x="1117" y="1112" font-weight="bold">CPU time difference vs. C ABI baseline</text>
+      <rect x="817" y="1122" width="600" height="15" fill="url(#comparison-gradient)" stroke="#57606a"/>
+      <line x1="817" x2="817" y1="1137" y2="1143" stroke="#57606a"/>
+      <text x="817" y="1162">−50%</text>
+      <line x1="967" x2="967" y1="1137" y2="1143" stroke="#57606a"/>
+      <text x="967" y="1162">−25%</text>
+      <line x1="1117" x2="1117" y1="1137" y2="1143" stroke="#57606a"/>
+      <text x="1117" y="1162">0%</text>
+      <line x1="1267" x2="1267" y1="1137" y2="1143" stroke="#57606a"/>
+      <text x="1267" y="1162">+25%</text>
+      <line x1="1417" x2="1417" y1="1137" y2="1143" stroke="#57606a"/>
+      <text x="1417" y="1162">+50%</text>
+    </g>
+  </g>
+</svg>

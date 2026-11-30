@@ -1,0 +1,14 @@
+# Wasmtime host for slice_arguments/in_place_update.
+[package]
+name = "benchmark_slice_arguments_in_place_update_wasmtime_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "slice_arguments_in_place_update_wasmtime_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+wasmtime.workspace = true

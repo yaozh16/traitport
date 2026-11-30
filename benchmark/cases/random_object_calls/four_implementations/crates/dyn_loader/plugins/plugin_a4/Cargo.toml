@@ -1,0 +1,13 @@
+# Independent plugin for benchmark_random_object_calls_four_implementations_dyn_loader_plugin_a4.
+[package]
+name = "benchmark_random_object_calls_four_implementations_dyn_loader_plugin_a4"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "random_object_calls_four_implementations_dyn_loader_plugin_a4"
+crate-type = ["cdylib"]
+
+[dependencies]
+api = { package = "benchmark_random_object_calls_four_implementations_dyn_loader_interface", path = "../../interface" }

@@ -1,0 +1,10 @@
+[unstable]
+checksum-freshness = true
+bindeps = true
+
+[build]
+fingerprint = "content"
+
+[env]
+# Fidius's PyO3 build dependency otherwise tracks the entire PATH to discover Python.
+PYO3_PYTHON = "python3"

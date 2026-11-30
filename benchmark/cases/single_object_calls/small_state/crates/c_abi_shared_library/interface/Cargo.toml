@@ -1,0 +1,12 @@
+# Independent interface for benchmark_single_object_calls_small_state_c_abi_shared_library_interface.
+[package]
+name = "benchmark_single_object_calls_small_state_c_abi_shared_library_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "single_object_calls_small_state_c_abi_shared_library_interface"
+
+[dependencies]
+libloading.workspace = true

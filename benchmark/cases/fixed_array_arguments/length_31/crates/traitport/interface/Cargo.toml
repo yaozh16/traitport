@@ -1,0 +1,12 @@
+# Independent interface for benchmark_fixed_array_arguments_length_31_traitport_interface.
+[package]
+name = "benchmark_fixed_array_arguments_length_31_traitport_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "fixed_array_arguments_length_31_traitport_interface"
+
+[dependencies]
+traitport.workspace = true

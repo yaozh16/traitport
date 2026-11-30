@@ -1,0 +1,12 @@
+# Independent interface for benchmark_random_object_calls_one_implementation_dyn_loader_interface.
+[package]
+name = "benchmark_random_object_calls_one_implementation_dyn_loader_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "random_object_calls_one_implementation_dyn_loader_interface"
+
+[dependencies]
+dyn-loader.workspace = true

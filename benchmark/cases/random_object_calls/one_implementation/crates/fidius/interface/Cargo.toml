@@ -1,0 +1,16 @@
+# Independent interface for benchmark_random_object_calls_one_implementation_fidius_interface.
+[package]
+name = "benchmark_random_object_calls_one_implementation_fidius_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "random_object_calls_one_implementation_fidius_interface"
+
+[dependencies]
+fidius.workspace = true
+fidius-host = { workspace = true, optional = true }
+
+[features]
+host = ["fidius/host", "dep:fidius-host"]

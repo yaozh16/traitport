@@ -1,0 +1,14 @@
+# Independent plugin for benchmark_random_object_calls_four_implementations_traitport_plugin_a2.
+[package]
+name = "benchmark_random_object_calls_four_implementations_traitport_plugin_a2"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "random_object_calls_four_implementations_traitport_plugin_a2"
+crate-type = ["cdylib"]
+
+[dependencies]
+api = { package = "benchmark_random_object_calls_four_implementations_traitport_interface", path = "../../interface" }
+traitport.workspace = true
