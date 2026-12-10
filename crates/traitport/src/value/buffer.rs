@@ -11,6 +11,17 @@ pub struct CallBuffer {
     release: unsafe extern "C" fn(*mut u8, usize),
 }
 impl CallBuffer {
+    /// Keep encoding and allocation outside native reply adapters.
+    ///
+    /// # Safety
+    /// Output must point to aligned, uninitialized CallBuffer storage.
+    #[inline(never)]
+    pub(super) unsafe fn send_encoded<T: super::AbiValue>(value: T, output: *mut ()) -> u64 {
+        let buffer = Self::new(Self::encode_bytes(&value));
+        unsafe { output.cast::<Self>().write(buffer) };
+        0
+    }
+
     /// Encode one complete reply before handing its bytes to the originating image's release callback.
     #[inline]
     pub fn encode_bytes<T: super::AbiValue>(value: &T) -> Vec<u8> {

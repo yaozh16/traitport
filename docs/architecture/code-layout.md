@@ -18,8 +18,8 @@ TraitPort/
 │   │   │   │   └── string/ [x]    # Three-word string storage
 │   │   │   │       ├── storage.rs [x] # Tagged inline bytes, heap ownership, growth returning the append address and native descriptor
 │   │   │   │       └── constants.rs [x] # Inline capacity and heap-length flag
-│   │   │   ├── value/automatic/ [x] # Native contracts, per-method C entries and shared binding storage with an array fallback on targets without atomics
-│   │   │   ├── value/buffer.rs [x] # Encoded reply ownership through Box::into_raw and provider state destruction
+│   │   │   ├── value/automatic/ [x] # Native contracts, per-method C entries, shared bindings with an array fallback on targets without atomics, and reply mode dispatch
+│   │   │   ├── value/buffer.rs [x] # Encoded reply ownership through Box::into_raw, an out-of-line reply writer and provider state destruction
 │   │   │   ├── value/ [x]        # Value and numeric slice encodings, sized reply buffers and plugin-owned byte and string payloads, fixed-width and word-sized requests, UTF-8 and record views, direct single views, method entries, scalar returns and borrowed reply views
 │   │   │   ├── storage.rs [x]     # One-word state, plugin-owned heap fallback and optional destruction entry
 │   │   │   ├── storage/pool.rs [x] # Provider heap blocks with external or in-slot vacancy lists

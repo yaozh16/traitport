@@ -168,10 +168,6 @@ pub unsafe fn send_reply<R: AbiValue>(value: R, output: *mut (), mode: ReplyMode
             unsafe { output.cast::<R>().write(value) };
             0
         }
-        ReplyMode::Encoded => {
-            let buffer = CallBuffer::new(CallBuffer::encode_bytes(&value));
-            unsafe { output.cast::<CallBuffer>().write(buffer) };
-            0
-        }
+        ReplyMode::Encoded => unsafe { CallBuffer::send_encoded(value, output) },
     }
 }
