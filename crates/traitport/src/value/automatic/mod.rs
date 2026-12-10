@@ -1,8 +1,10 @@
 //! Negotiate direct calls once, without interpreting unverified Rust layouts.
+mod binding;
 mod scalar;
 use super::{AbiValue, CallBuffer};
 use crate::abi::Slice;
 use alloc::string::String;
+pub use binding::{BoundValue, ValueBinding, ValueBindings};
 use core::marker::PhantomData;
 pub use scalar::{encode_scalar, ScalarCall, ScalarTable};
 
@@ -56,17 +58,16 @@ pub enum ReplyMode {
     Word,
 }
 
-/// An erased native entry. Generated callers restore the method's C signature
-/// after matching its argument count, representations and ownership contracts.
-/// Each argument occupies one address parameter between the state and reply.
-/// The restored signature takes state, the ordered argument addresses, output
-/// storage and ReplyMode, and returns u64. A zero-argument method omits argument
-/// addresses. Borrowed records use their original addresses. Text and slices
-/// use addresses of C pointer-length views. Owned inputs point to ManuallyDrop
-/// storage in the caller and are consumed by one read in the provider.
-/// The adapter executes the business method once in every reply mode.
+/// An erased native entry restored only after complete native negotiation.
+/// Version 3 passes argument addresses and always accepts output storage and
+/// ReplyMode. Version 4 passes recognized primitives and pointer-length views
+/// by value, while records and other owned values retain address transfer.
+/// Version 4's descriptor also identifies the reply prototype: scalar codecs
+/// return a canonical u64 directly, while other results accept output and mode.
+/// Each adapter invokes the business method exactly once. Moved inputs are
+/// consumed exactly once in the provider after their native contract matches.
 pub type NativeCall = unsafe extern "C" fn();
-/// Canonical arguments with the same independently selected reply contract as NativeCall.
+/// Canonical arguments with output storage and an independently selected reply mode.
 pub type EncodedCall = unsafe extern "C" fn(*mut (), Slice<'_, u8>, *mut (), ReplyMode) -> u64;
 
 /// Native argument and result capabilities for one method in declaration order.
@@ -80,7 +81,7 @@ pub struct AutomaticMethod {
     pub encoded: EncodedCall,
 }
 
-/// The value interface's `automatic@3` directory entry.
+/// Common table layout for the `automatic@3` and `automatic@4` directory entries.
 /// The ScalarTable prefix contains the fixed ValueTable. Binding checks that
 /// table's canonical description before inspecting this method slice, then
 /// matches each native contract before restoring the generated C function type.

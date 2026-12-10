@@ -13,3 +13,6 @@ mod shapes;
 mod sharing;
 #[path = "automatic_values/transport.rs"]
 mod transport;
+
+#[path = "automatic_values/dispatch.rs"]
+mod dispatch;

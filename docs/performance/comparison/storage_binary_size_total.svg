@@ -153,9 +153,9 @@
     <rect x="556" y="120" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="120" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="147" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="147" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="120" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="147" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="147" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="120" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="147" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="1096" y="120" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -185,9 +185,9 @@
     <rect x="556" y="164" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="191" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
     <rect x="722" y="164" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="191" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
+    <text x="836" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,664</text>
     <rect x="844" y="164" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="191" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="191" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.01</text>
     <rect x="974" y="164" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="191" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
     <rect x="1096" y="164" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -217,9 +217,9 @@
     <rect x="556" y="208" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="235" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
     <rect x="722" y="208" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="235" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
+    <text x="836" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,664</text>
     <rect x="844" y="208" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="235" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="235" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.01</text>
     <rect x="974" y="208" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="235" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
     <rect x="1096" y="208" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -249,9 +249,9 @@
     <rect x="556" y="252" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="252" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="279" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="279" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="252" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="279" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="279" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="252" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="279" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="1096" y="252" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -281,9 +281,9 @@
     <rect x="556" y="296" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="323" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
     <rect x="722" y="296" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="323" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
+    <text x="836" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,664</text>
     <rect x="844" y="296" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="323" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="323" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.01</text>
     <rect x="974" y="296" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="323" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
     <rect x="1096" y="296" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -313,9 +313,9 @@
     <rect x="556" y="340" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="340" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="367" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="367" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="340" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="367" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="367" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="340" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="367" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="1096" y="340" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -345,9 +345,9 @@
     <rect x="556" y="384" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="411" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
     <rect x="722" y="384" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="411" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
+    <text x="836" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1,663,704</text>
     <rect x="844" y="384" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="411" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="411" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
     <rect x="974" y="384" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="411" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
     <rect x="1096" y="384" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -377,9 +377,9 @@
     <rect x="556" y="428" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="455" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
     <rect x="722" y="428" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="455" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
+    <text x="836" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1,663,704</text>
     <rect x="844" y="428" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="455" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="455" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
     <rect x="974" y="428" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="455" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
     <rect x="1096" y="428" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -409,9 +409,9 @@
     <rect x="556" y="472" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="499" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
     <rect x="722" y="472" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="499" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
+    <text x="836" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">1,663,704</text>
     <rect x="844" y="472" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="499" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="499" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
     <rect x="974" y="472" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="499" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 1,663,648</text>
     <rect x="1096" y="472" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -441,9 +441,9 @@
     <rect x="556" y="516" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="543" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
     <rect x="722" y="516" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="543" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
+    <text x="836" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,664</text>
     <rect x="844" y="516" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="543" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="543" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.01</text>
     <rect x="974" y="516" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="543" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
     <rect x="1096" y="516" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -473,9 +473,9 @@
     <rect x="556" y="560" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="587" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 998,288</text>
     <rect x="722" y="560" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="587" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 998,288</text>
+    <text x="836" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">998,344</text>
     <rect x="844" y="560" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="587" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="587" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.01</text>
     <rect x="974" y="560" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="587" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 998,288</text>
     <rect x="1096" y="560" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -505,9 +505,9 @@
     <rect x="556" y="604" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="631" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 998,288</text>
     <rect x="722" y="604" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="836" y="631" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 998,288</text>
+    <text x="836" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">998,344</text>
     <rect x="844" y="604" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
-    <text x="966" y="631" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.00</text>
+    <text x="966" y="631" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+0.01</text>
     <rect x="974" y="604" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="631" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 998,288</text>
     <rect x="1096" y="604" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -537,9 +537,9 @@
     <rect x="556" y="648" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="648" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="675" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="675" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="648" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="675" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="675" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="648" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="675" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="1096" y="648" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -569,9 +569,9 @@
     <rect x="556" y="692" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="692" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="719" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="719" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="692" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="719" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="719" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="692" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="719" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="1096" y="692" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -601,9 +601,9 @@
     <rect x="556" y="736" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="736" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="763" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="763" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="736" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="763" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="763" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="736" width="122" height="44" fill="#ffa500" stroke="#acb8c4"/>
     <text x="1088" y="763" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,144</text>
     <rect x="1096" y="736" width="130" height="44" fill="#ffa500" stroke="#acb8c4"/>
@@ -633,9 +633,9 @@
     <rect x="556" y="780" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="807" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,632</text>
     <rect x="722" y="780" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
-    <text x="836" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,144</text>
+    <text x="836" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,200</text>
     <rect x="844" y="780" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
-    <text x="966" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+82.50</text>
+    <text x="966" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+82.51</text>
     <rect x="974" y="780" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="807" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">400,704</text>
     <rect x="1096" y="780" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -665,9 +665,9 @@
     <rect x="556" y="824" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="851" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,632</text>
     <rect x="722" y="824" width="122" height="44" fill="#ff0000" stroke="#acb8c4"/>
-    <text x="836" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,144</text>
+    <text x="836" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,200</text>
     <rect x="844" y="824" width="130" height="44" fill="#ff0000" stroke="#acb8c4"/>
-    <text x="966" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+82.50</text>
+    <text x="966" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+82.51</text>
     <rect x="974" y="824" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="851" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">400,704</text>
     <rect x="1096" y="824" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -696,9 +696,9 @@
     <text x="548" y="895" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">332,928</text>
     <rect x="556" y="868" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="895" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 665,608</text>
-    <rect x="722" y="868" width="122" height="44" fill="#ffa500" stroke="#acb8c4"/>
-    <text x="836" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,144</text>
-    <rect x="844" y="868" width="130" height="44" fill="#ffa500" stroke="#acb8c4"/>
+    <rect x="722" y="868" width="122" height="44" fill="#ffa400" stroke="#acb8c4"/>
+    <text x="836" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,200</text>
+    <rect x="844" y="868" width="130" height="44" fill="#ffa400" stroke="#acb8c4"/>
     <text x="966" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">+9.85</text>
     <rect x="974" y="868" width="122" height="44" fill="#ffa500" stroke="#acb8c4"/>
     <text x="1088" y="895" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,144</text>
@@ -729,9 +729,9 @@
     <rect x="556" y="912" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="912" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="939" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="939" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="912" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="939" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="939" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="912" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="939" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="1096" y="912" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -761,9 +761,9 @@
     <rect x="556" y="956" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="956" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="983" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="983" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="956" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="983" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="983" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="956" width="122" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="1088" y="983" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="1096" y="956" width="130" height="44" fill="#ffff00" stroke="#acb8c4"/>
@@ -793,9 +793,9 @@
     <rect x="556" y="1000" width="166" height="44" fill="#ffff00" stroke="#acb8c4"/>
     <text x="714" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">665,608</text>
     <rect x="722" y="1000" width="122" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="836" y="1027" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,704</text>
+    <text x="836" y="1027" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000"><tspan fill="#d32f2f">⚑</tspan> 400,760</text>
     <rect x="844" y="1000" width="130" height="44" fill="#0bff00" stroke="#acb8c4"/>
-    <text x="966" y="1027" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.80</text>
+    <text x="966" y="1027" text-anchor="end" font-size="15" font-weight="bold" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-39.79</text>
     <rect x="974" y="1000" width="122" height="44" fill="#ffa500" stroke="#acb8c4"/>
     <text x="1088" y="1027" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">731,144</text>
     <rect x="1096" y="1000" width="130" height="44" fill="#ffa500" stroke="#acb8c4"/>
@@ -825,7 +825,7 @@
     <rect x="556" y="1044" width="166" height="44" fill="#ffffff" stroke="#acb8c4"/>
     <text x="714" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
     <rect x="722" y="1044" width="122" height="44" fill="#ffffff" stroke="#acb8c4"/>
-    <text x="836" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">927,752</text>
+    <text x="836" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">862,272</text>
     <rect x="844" y="1044" width="130" height="44" fill="#ffffff" stroke="#acb8c4"/>
     <text x="966" y="1071" text-anchor="end" font-size="15" font-weight="normal" font-family="Consolas, DejaVu Sans Mono, monospace" fill="#000000">-</text>
     <rect x="974" y="1044" width="122" height="44" fill="#ffffff" stroke="#acb8c4"/>

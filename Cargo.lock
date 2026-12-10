@@ -32,46 +32,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
-name = "traitport"
-version = "0.1.0"
-dependencies = [
- "traitport-macros",
- "libc",
- "libloading",
-]
-
-[[package]]
-name = "traitport-macros"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn",
-]
-
-[[package]]
-name = "traitport-pages"
-version = "0.1.0"
-dependencies = [
- "libc",
-]
-
-[[package]]
-name = "traitport-test-host"
-version = "0.1.0"
-dependencies = [
- "traitport",
- "traitport-test-plugin",
-]
-
-[[package]]
-name = "traitport-test-plugin"
-version = "0.1.0"
-dependencies = [
- "traitport",
-]
-
-[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -91,24 +51,24 @@ dependencies = [
 name = "price-cap"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "price-rule",
+ "traitport",
 ]
 
 [[package]]
 name = "price-host"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "price-rule",
+ "traitport",
 ]
 
 [[package]]
 name = "price-markup"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "price-rule",
+ "traitport",
 ]
 
 [[package]]
@@ -140,8 +100,8 @@ dependencies = [
 name = "record-alternative"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "record-api",
+ "traitport",
 ]
 
 [[package]]
@@ -155,18 +115,18 @@ dependencies = [
 name = "record-host"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "record-alternative",
  "record-api",
  "record-plugin",
+ "traitport",
 ]
 
 [[package]]
 name = "record-plugin"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "record-api",
+ "traitport",
 ]
 
 [[package]]
@@ -180,16 +140,16 @@ dependencies = [
 name = "samples-host"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "samples-api",
+ "traitport",
 ]
 
 [[package]]
 name = "samples-plugin"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "samples-api",
+ "traitport",
 ]
 
 [[package]]
@@ -203,16 +163,16 @@ dependencies = [
 name = "stock-host"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "stock-api",
+ "traitport",
 ]
 
 [[package]]
 name = "stock-plugin"
 version = "0.1.0"
 dependencies = [
- "traitport",
  "stock-api",
+ "traitport",
 ]
 
 [[package]]
@@ -224,6 +184,46 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "traitport"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading",
+ "traitport-macros",
+]
+
+[[package]]
+name = "traitport-macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "traitport-pages"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "traitport-test-host"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+ "traitport-test-plugin",
+]
+
+[[package]]
+name = "traitport-test-plugin"
+version = "0.1.0"
+dependencies = [
+ "traitport",
 ]
 
 [[package]]

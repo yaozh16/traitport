@@ -47,15 +47,29 @@ chosen for that implementation. A bound method retains the entry and object
 borrow across calls. Descriptor comparison and symbol resolution happen during
 binding rather than on each call.
 
-For automatic value interfaces with multiple methods, each successful binding
-owns one immutable array of negotiated method entries. The module and its objects
-share that host allocation through `Arc`. Creating an object retains a reference
-instead of copying every method entry. An object can outlive its module binding,
-while its `ValueOwner` continues to borrow the loaded image. The last reference
-releases the host array. Each plugin state still uses its own destruction entry.
-Interfaces with at most one method keep the entry inline, selected during macro
-expansion. This choice does not depend on argument lengths or result contents.
-Targets without pointer-sized atomic operations retain inline binding arrays.
+Automatic value interfaces share one immutable host allocation containing the
+validated factory, method entries and codec fallback. Every object holds its
+state pointer and a shared binding reference. On pointer-atomic targets this is
+a two-word handle backed by `Arc`. An object can outlive its module binding while
+its binding continues to borrow the image. Destruction runs in the provider
+before releasing the binding. Targets without pointer atomics copy the binding
+metadata instead and retain the same lifetime and thread restrictions.
+
+The `automatic@4` transport passes recognized scalar arguments and string or
+slice views by value. Other native values use their verified addresses. A scalar
+codec can return its word directly. The native descriptor identifies both the
+argument representations and the reply prototype before the host restores a
+function pointer. Other results retain the native or encoded output protocol.
+
+Methods with the same complete signature share a host dispatcher. Encoded
+fallback remains in a separate function so its allocation work does not enlarge
+the native call's stack frame. Single-method groups keep their native call inline.
+Receiver mutability, types, result and codec policy participate in grouping.
+
+A new host can read an `automatic@3` table through its encoded argument entry,
+retaining its negotiated result representation. New plugins also export the
+scalar-codec and original value entries for older hosts. This compatibility path
+does not reinterpret a version 3 native pointer as a version 4 function.
 
 Storage ownership depends on the selected form:
 

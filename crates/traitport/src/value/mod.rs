@@ -8,8 +8,9 @@ mod text;
 mod word;
 use alloc::{string::String, vec::Vec};
 pub use automatic::{
-    encode_scalar, native_field, send_reply, AutomaticMethod, AutomaticTable, MethodBinding,
-    MethodBindings, NativeType, ReplyMode, ScalarCall, ScalarTable,
+    encode_scalar, native_field, send_reply, AutomaticMethod, AutomaticTable, BoundValue,
+    MethodBinding, MethodBindings, NativeType, ReplyMode, ScalarCall, ScalarTable, ValueBinding,
+    ValueBindings,
 };
 pub use buffer::payload::{
     PayloadBinding, PayloadBuffer, PayloadCodec, PayloadKind, PayloadTable, StringPayloadBinding,

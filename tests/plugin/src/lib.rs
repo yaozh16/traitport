@@ -85,30 +85,31 @@ impl Seeded for CounterState {
 #[unsafe(no_mangle)]
 pub extern "C" fn traitport_root_v1() -> traitport::Root {
     use traitport::__private::Export;
-    static EXPORTS: [Export; 22] = Export::flatten(&[
-        &[
-            CounterModule::export::<CounterState>(),
-            CounterModule::export_buffered::<CounterState>(),
-            CounterModule::export_packed::<CounterState>(),
-            CounterModule::export_heap::<CounterState>(),
-            CounterModule::export_transient::<CounterState>(),
-            MeterModule::export::<Local>(),
-            MeterModule::export_buffered::<Local>(),
-            MeterModule::export_packed::<Local>(),
-            MeterModule::export_heap::<Local>(),
-            MeterModule::export_transient::<Local>(),
-            SeededModule::export::<CounterState>(),
-            SeededModule::export_buffered::<CounterState>(),
-            SeededModule::export_packed::<CounterState>(),
-            SeededModule::export_heap::<CounterState>(),
-            SeededModule::export_transient::<CounterState>(),
-            arrays::ArraysModule::export::<arrays::State>(),
-            arrays::ArraysModule::export_buffered::<arrays::State>(),
-            arrays::ArraysModule::export_packed::<arrays::State>(),
-            arrays::ArraysModule::export_heap::<arrays::State>(),
-            arrays::ArraysModule::export_transient::<arrays::State>(),
-        ],
-        values::DocumentsModule::exports::<values::Store>(),
-    ]);
+    static EXPORTS: [Export; 20 + values::DocumentsModule::exports::<values::Store>().len()] =
+        Export::flatten(&[
+            &[
+                CounterModule::export::<CounterState>(),
+                CounterModule::export_buffered::<CounterState>(),
+                CounterModule::export_packed::<CounterState>(),
+                CounterModule::export_heap::<CounterState>(),
+                CounterModule::export_transient::<CounterState>(),
+                MeterModule::export::<Local>(),
+                MeterModule::export_buffered::<Local>(),
+                MeterModule::export_packed::<Local>(),
+                MeterModule::export_heap::<Local>(),
+                MeterModule::export_transient::<Local>(),
+                SeededModule::export::<CounterState>(),
+                SeededModule::export_buffered::<CounterState>(),
+                SeededModule::export_packed::<CounterState>(),
+                SeededModule::export_heap::<CounterState>(),
+                SeededModule::export_transient::<CounterState>(),
+                arrays::ArraysModule::export::<arrays::State>(),
+                arrays::ArraysModule::export_buffered::<arrays::State>(),
+                arrays::ArraysModule::export_packed::<arrays::State>(),
+                arrays::ArraysModule::export_heap::<arrays::State>(),
+                arrays::ArraysModule::export_transient::<arrays::State>(),
+            ],
+            values::DocumentsModule::exports::<values::Store>(),
+        ]);
     traitport::Root::new(&EXPORTS)
 }

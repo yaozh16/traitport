@@ -50,7 +50,9 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
     let mut forwards = Vec::new();
     let mut automatic = automatic::Methods::default();
     let method_count = item.items.len();
-    let automatic_key = format!("{key}|automatic@3");
+    let automatic_key = format!("{key}|automatic@4");
+    let addressed_key = format!("{key}|automatic@3");
+    let mut dispatchers = automatic::dispatch::Dispatchers::default();
     let mut reply_views = view::ReplyViews::new(&item);
     let mut text_methods = text::TextMethods::default();
     let mut records = record::RecordMethods::default();
@@ -154,24 +156,18 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
         let request = request::encode(args.iter());
         let call = quote! {
             #request
-            let reply = unsafe { (self.owner.table.call)(self.owner.pointer, #index, ::traitport::__private::Slice::new(&bytes)) };
+            let reply = unsafe { (self.owner.binding.table.call)(self.owner.pointer, #index, ::traitport::__private::Slice::new(&bytes)) };
         };
         let native_call = automatic.add(index, &proxy_signature, &args, &result, name, &module);
-        proxies.push(quote! {
-            #[inline(always)]
-            #proxy_signature {
-                #native_call
-                if let (::core::option::Option::Some((width, _)), ::core::option::Option::Some(call)) =
-                    (<#result as ::traitport::AbiValue>::SCALAR_RETURN, self.call_scalar)
-                {
-                    #request
-                    let word = unsafe { call(self.owner.pointer, #index, ::traitport::__private::Slice::new(&bytes)) };
-                    return <#result as ::traitport::AbiValue>::decode(&mut &word.to_le_bytes()[..width]);
-                }
-                #call
-                <#result as ::traitport::AbiValue>::decode(&mut reply.as_slice())
-            }
-        });
+        proxies.push(dispatchers.add(
+            index,
+            &proxy_signature,
+            &args,
+            &result,
+            &module,
+            &object,
+            native_call,
+        ));
         let names = args.iter().map(|arg| &arg.name);
         let object_borrow = if receiver.mutability.is_some() {
             quote!(&mut self.object)
@@ -212,7 +208,7 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
             .push(quote!(#index => { #invoke ::traitport::__private::encode_scalar(&result) }));
     }
     let automatic_items = automatic.generate(&module, name, &automatic_key);
-    let binding_storage = automatic.storage_type();
+    let shared_dispatch = dispatchers.generate();
     let payloads = payload_methods.generate(name, vis, &key, &forwards);
     let views = reply_views.generate(&object);
     let text = text_methods.generate(name, vis, &key);
@@ -225,17 +221,14 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
         #payloads
         #automatic_items
         #vis struct #module<'lib> {
-            table: &'lib ::traitport::__private::ValueTable,
-            automatic: #binding_storage,
-            call_scalar: ::core::option::Option<::traitport::__private::ScalarCall>,
+            binding: ::traitport::__private::ValueBindings<'lib, #method_count>,
         }
         #vis struct #object<'lib> {
-            owner: ::traitport::__private::ValueOwner<'lib>,
-            automatic: #binding_storage,
-            call_scalar: ::core::option::Option<::traitport::__private::ScalarCall>,
+            owner: ::traitport::__private::BoundValue<'lib, #method_count>,
         }
         impl #name for #object<'_> { #(#proxies)* }
         impl<'lib> #module<'lib> {
+            #shared_dispatch
             fn descriptor() -> ::traitport::__private::String {
                 let mut schema = ::traitport::__private::String::from(#key);
                 #(#descriptors)*
@@ -243,13 +236,14 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
             }
             pub fn bind(module: ::traitport::Module<'lib>) -> ::core::result::Result<Self, ::traitport::BindError> {
                 if let ::core::result::Result::Ok(pointer) = module.resolve(#automatic_key) {
-                    return Self::from_automatic(unsafe { &*pointer.cast::<::traitport::__private::AutomaticTable>() });
+                    return Self::from_automatic(unsafe { &*pointer.cast::<::traitport::__private::AutomaticTable>() }, true);
+                }
+                if let ::core::result::Result::Ok(pointer) = module.resolve(#addressed_key) {
+                    return Self::from_automatic(unsafe { &*pointer.cast::<::traitport::__private::AutomaticTable>() }, false);
                 }
                 if let ::core::result::Result::Ok(pointer) = module.resolve(#scalar_key) {
                     let table = unsafe { &*pointer.cast::<::traitport::__private::ScalarTable>() };
-                    let mut binding = Self::from_table(&table.base)?;
-                    binding.call_scalar = ::core::option::Option::Some(table.call_scalar);
-                    return ::core::result::Result::Ok(binding);
+                    return Self::from_scalar(table);
                 }
                 let pointer = module.resolve(#key)?;
                 // The transport table is fixed. Compare recursive data and method
@@ -259,7 +253,15 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
             }
             fn from_table(table: &'lib ::traitport::__private::ValueTable) -> ::core::result::Result<Self, ::traitport::BindError> {
                 Self::check_table(table)?;
-                ::core::result::Result::Ok(Self { table, automatic: ::core::convert::From::from([::core::option::Option::None; #method_count]), call_scalar: ::core::option::Option::None })
+                ::core::result::Result::Ok(Self { binding: ::core::convert::From::from(::traitport::__private::ValueBinding {
+                    table, automatic: [::core::option::Option::None; #method_count], call_scalar: ::core::option::Option::None,
+                }) })
+            }
+            fn from_scalar(table: &'lib ::traitport::__private::ScalarTable) -> ::core::result::Result<Self, ::traitport::BindError> {
+                Self::check_table(&table.base)?;
+                ::core::result::Result::Ok(Self { binding: ::core::convert::From::from(::traitport::__private::ValueBinding {
+                    table: &table.base, automatic: [::core::option::Option::None; #method_count], call_scalar: ::core::option::Option::Some(table.call_scalar),
+                }) })
             }
             fn check_table(table: &'lib ::traitport::__private::ValueTable) -> ::core::result::Result<(), ::traitport::BindError> {
                 let description = (table.describe)();
@@ -271,10 +273,7 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
             pub fn create(&self) -> #object<'lib> {
                 // Objects own a share of the negotiated methods. They may outlive
                 // this module binding while retaining the original image borrow.
-                #object { owner: ::traitport::__private::ValueOwner {
-                    pointer: (self.table.create)(), table: self.table,
-                    lifetime: ::core::marker::PhantomData,
-                }, automatic: ::core::clone::Clone::clone(&self.automatic), call_scalar: self.call_scalar }
+                #object { owner: unsafe { ::traitport::__private::BoundValue::new(::core::clone::Clone::clone(&self.binding)) } }
             }
             /// Publish only the original encoded transport for legacy consumers.
             pub const fn export_legacy<T: #name + ::core::default::Default + 'static>() -> ::traitport::__private::Export {
@@ -287,7 +286,7 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
                 unsafe { ::traitport::__private::Export::new(#scalar_key, (table as *const ::traitport::__private::ScalarTable).cast()) }
             }
             const fn scalar_table<T: #name + ::core::default::Default + 'static>() -> ::traitport::__private::ScalarTable {
-                unsafe extern "C" fn call<T: #name>(pointer: *mut (), method: usize, bytes: ::traitport::__private::Slice<'_, u8>) -> u64 {
+                unsafe extern "C" fn call<T: #name>(pointer: *mut (), method: ::core::primitive::usize, bytes: ::traitport::__private::Slice<'_, ::core::primitive::u8>) -> ::core::primitive::u64 {
                     let mut input = bytes.as_slice();
                     match method { #(#scalar_arms)* _ => unreachable!("invalid generated method index") }
                 }
@@ -303,7 +302,7 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
                 unsafe extern "C" fn destroy<T>(pointer: *mut ()) {
                     unsafe { ::core::mem::drop(::traitport::__private::Box::from_raw(pointer as *mut T)) };
                 }
-                unsafe extern "C" fn call<T: #name>(pointer: *mut (), method: usize, bytes: ::traitport::__private::Slice<'_, u8>) -> ::traitport::__private::CallBuffer {
+                unsafe extern "C" fn call<T: #name>(pointer: *mut (), method: ::core::primitive::usize, bytes: ::traitport::__private::Slice<'_, ::core::primitive::u8>) -> ::traitport::__private::CallBuffer {
                     let mut input = bytes.as_slice();
                     let output;
                     match method { #(#arms)* _ => unreachable!("invalid generated method index") }
