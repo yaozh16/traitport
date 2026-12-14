@@ -1,8 +1,7 @@
-//! Fixed report dimensions for this producer.
-pub const TITLE_LEN: usize = 32;
-pub const TAG_COUNT: usize = 4;
-pub const TAG_LEN: usize = 8;
-pub const VALUE_COUNT: usize = 32;
+//! Report dimensions for one 64-request cycle.
+pub const TEXT_LENGTHS: [usize; 4] = [8, 16, 32, 128];
+pub const TAG_COUNTS: [usize; 4] = [1, 2, 4, 8];
+pub const VALUE_COUNTS: [usize; 4] = [4, 16, 32, 128];
 
 // Derive a separate character sequence for each tag.
 pub const TAG_SEED_ROTATION: u32 = 17;

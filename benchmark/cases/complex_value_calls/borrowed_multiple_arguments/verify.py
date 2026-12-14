@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check compiled hosts against an independent record digest and loop reference."""
 import argparse
+from itertools import product
 from pathlib import Path
 import subprocess
 
@@ -13,14 +14,24 @@ IMPLEMENTATIONS = (
 MASK = (1 << 64) - 1
 
 
+TEXT_LENGTHS = (8, 16, 32, 128)
+SIZES = [
+    (TEXT_LENGTHS[a], [TEXT_LENGTHS[(a + b + c + t) % 4] for t in range((1, 2, 4, 8)[b])],
+     (4, 16, 32, 128)[c])
+    for c, b, a in product(range(4), repeat=3)
+]
+
+
 def rotate(value, bits):
     return ((value << bits) | (value >> (64 - bits))) & MASK
 
 
 def record_digest(index):
-    title = bytes(97 + (index + k) % 26 for k in range(32))
-    tags = [bytes(97 + (index + 3 * t + k) % 26 for k in range(8)) for t in range(4)]
-    values = [index * 7919 + j * 17 + 31 for j in range(32)]
+    title_len, tag_lengths, value_count = SIZES[index]
+    title = bytes(97 + (index + k) % 26 for k in range(title_len))
+    tags = [bytes(97 + (index + 3 * t + k) % 26 for k in range(length))
+            for t, length in enumerate(tag_lengths)]
+    values = [index * 7919 + j * 17 + 31 for j in range(value_count)]
     fields = [index + 17, len(title), *title, len(tags)]
     for tag in tags:
         fields.extend([len(tag), *tag])

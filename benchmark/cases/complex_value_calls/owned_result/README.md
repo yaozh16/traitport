@@ -6,10 +6,11 @@ includes result construction, framework adaptation, transport, host consumption
 and destruction. Loading, binding, producer construction and warm-up are outside
 the measured loop.
 
-The report contains an ID, a 32-byte ASCII title, four 8-byte ASCII tags and 32
-`u64` values. Request `i + 17` determines all contents. Each framework owns its
-report definition, constructor, host consumer,
-verification and timer in its own crates. Native interface crates define only
+The report contains an ID, an ASCII title, ASCII tags and `u64` values.
+Request `i + 17` selects the [mixed sizes](../README.md#mixed-record-sizes)
+for operation `i` and determines all field contents. Each framework owns its
+report definition, constructor, host consumer, verification and timer in its
+own crates. Native interface crates define only
 the result representation and framework API. Every field contributes
 to the digest, including string and sequence lengths. The host incorporates each
 digest into the run checksum before dropping the report.
@@ -25,7 +26,7 @@ values. Before each addition it rotates left by five bits. The run checksum
 rotates left by seven bits and XORs each digest.
 
 One operation is one complete report lifecycle, reported in ns/op. The default
-is 100,000 operations. This measures the complete output task, including result
+is 100,032 operations. This measures the complete output task, including result
 generation, container operations and dispatch. Use scalar call cases to compare
 dispatch with less business work.
 
@@ -46,10 +47,10 @@ The native stable-container implementations build directly into their result
 containers. They do not first build an ordinary Rust report and convert it,
 which would add avoidable allocation and copying.
 
-On 64-bit targets, TraitPort strings store up to 16 bytes inline. Each 8-byte tag
-uses that storage. The title, tag vector and value vector use three independent
-heap allocations. Inline storage preserves each field's ownership and permits
-later growth.
+On 64-bit targets, TraitPort strings store up to 16 bytes inline. Half of
+the titles and half of the tags fit inline over each complete cycle. The
+32-byte and 128-byte strings exercise heap storage. Allocation counts vary
+with the report and the framework.
 
 Each host consumes its concrete result type. No common result trait changes
 the exported framework contract. Providers construct their own native result
@@ -79,8 +80,7 @@ timing. The measurement then warms up the same construction and destruction path
 Build and compare all implementations with the standard runner:
 
 ```sh
-python3 benchmark/run/main.py \
-  --cases complex_value_calls/owned_result
+python3 benchmark/run/main.py
 ```
 
 After building, run the independent arithmetic oracle:
@@ -89,6 +89,6 @@ After building, run the independent arithmetic oracle:
 python3 benchmark/cases/complex_value_calls/owned_result/verify.py
 ```
 
-The oracle checks 1, 2, 9, 65 and 257 operations for each of the ten implementations.
+The oracle checks 1, 2, 9, 63, 64, 65 and 257 operations for each of the ten implementations.
 CPU and wall measurements use the existing eight-column sample protocol. Peak
 RSS includes setup and ownership checks as well as measured calls.

@@ -1,4 +1,4 @@
-//! Static control with the same allocations, results and consumption.
+//! Static control with the same report contents and consumption.
 mod consumer;
 mod timing;
 mod verification;

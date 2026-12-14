@@ -1,7 +1,7 @@
 //! Host encoder for the length-prefixed Wasm input contract.
-use super::workload::{Record, TAG_COUNT, TAG_LENGTH, TITLE_LENGTH, VALUE_COUNT};
+use super::workload::{Record, TAG_COUNTS, TEXT_LENGTHS, VALUE_COUNTS};
 pub const CAPACITY: usize =
-    8 + 8 + TITLE_LENGTH + 8 + TAG_COUNT * (8 + TAG_LENGTH) + 8 + VALUE_COUNT * 8;
+    8 + 8 + TEXT_LENGTHS[3] + 8 + TAG_COUNTS[3] * (8 + TEXT_LENGTHS[3]) + 8 + VALUE_COUNTS[3] * 8;
 
 struct Writer<'a> {
     bytes: &'a mut [u8],

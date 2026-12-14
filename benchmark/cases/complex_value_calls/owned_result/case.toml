@@ -1,8 +1,9 @@
 # Full result generation, consumption and destruction per operation.
 title = "Build, consume and release an owned complex result"
-iterations = 100000
+iterations = 100032
 
 # Presentation and measurement policy owned by this workload.
 order = 17
 workload = "Trait calls with complex values"
 variant = "owned result"
+operation = "Build, consume and release one report from the 64 mixed-size combinations"

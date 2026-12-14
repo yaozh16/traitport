@@ -1,8 +1,8 @@
 //! Guest-local input bounds and field digest.
-pub const TITLE_LENGTH: usize = 32;
-pub const TAG_COUNT: usize = 4;
-pub const TAG_LENGTH: usize = 8;
-pub const VALUE_COUNT: usize = 32;
+pub const TITLE_LENGTH: usize = 128;
+pub const TAG_COUNT: usize = 8;
+pub const TAG_LENGTH: usize = 128;
+pub const VALUE_COUNT: usize = 128;
 
 pub struct Digest(u64);
 impl Digest {

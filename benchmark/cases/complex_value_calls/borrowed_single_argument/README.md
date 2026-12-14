@@ -6,15 +6,16 @@ title, every tag and every
 numeric value. One operation includes argument adaptation, transport, field
 inspection, scalar result consumption and temporary resource release.
 
-The host prepares 64 records before timing. Each `Record` contains a
+The host prepares 64 records using the [mixed sizes](../README.md#mixed-record-sizes)
+before timing. Each `Record` contains a
 `Header { id, title }` and a `Payload { tags, values }`. Record `r` contains:
 
 | Field | Content |
 | --- | --- |
 | `header.id` | `r + 17` |
-| `header.title` | 32 ASCII bytes, byte `k` is `a + (r + k) % 26` |
-| `payload.tags` | Four strings of eight bytes, tag `t` byte `k` is `a + (r + 3*t + k) % 26` |
-| `payload.values` | 32 words, element `j` is `r*7919 + j*17 + 31` |
+| `header.title` | ASCII byte `k` is `a + (r + k) % 26` |
+| `payload.tags` | Tag `t` byte `k` is `a + (r + 3*t + k) % 26` |
+| `payload.values` | Element `j` is `r*7919 + j*17 + 31` |
 
 Iteration `i` borrows record `i % 64`. Starting at zero, the digest applies
 `h = h.rotate_left(5).wrapping_add(x)` to the ID, title length and bytes,

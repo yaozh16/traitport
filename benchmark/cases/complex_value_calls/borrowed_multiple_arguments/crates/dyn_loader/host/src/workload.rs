@@ -2,10 +2,9 @@
 use std::hint::black_box;
 
 pub const INPUT_COUNT: usize = 64;
-pub const TITLE_LENGTH: usize = 32;
-pub const TAG_COUNT: usize = 4;
-pub const TAG_LENGTH: usize = 8;
-pub const VALUE_COUNT: usize = 32;
+pub const TEXT_LENGTHS: [usize; 4] = [8, 16, 32, 128];
+pub const TAG_COUNTS: [usize; 4] = [1, 2, 4, 8];
+pub const VALUE_COUNTS: [usize; 4] = [4, 16, 32, 128];
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Header {
@@ -24,6 +23,12 @@ pub struct Record {
 }
 impl Record {
     pub fn new(index: u64) -> Self {
+        // Three base-4 digits enumerate all 64 combinations.
+        let row = index as usize % 64;
+        let title = row % 4;
+        let tags = row / 4 % 4;
+        let values = row / 16;
+        let tag_start = title + tags + values;
         let text = |offset: u64, length: usize| {
             (0..length)
                 .map(|i| char::from(b'a' + ((index + offset + i as u64) % 26) as u8))
@@ -32,13 +37,13 @@ impl Record {
         Self {
             header: Header {
                 id: index + 17,
-                title: text(0, TITLE_LENGTH),
+                title: text(0, TEXT_LENGTHS[title]),
             },
             payload: Payload {
-                tags: (0..TAG_COUNT)
-                    .map(|t| text(t as u64 * 3, TAG_LENGTH))
+                tags: (0..TAG_COUNTS[tags])
+                    .map(|t| text(t as u64 * 3, TEXT_LENGTHS[(tag_start + t) % 4]))
                     .collect(),
-                values: (0..VALUE_COUNT)
+                values: (0..VALUE_COUNTS[values])
                     .map(|j| index * 7919 + j as u64 * 17 + 31)
                     .collect(),
             },

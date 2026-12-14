@@ -10,6 +10,31 @@ values and a numeric vector. Every implementation consumes every field.
 | [borrowed_multiple_arguments](borrowed_multiple_arguments/README.md) | Borrow the same record's header and payload as two arguments, inspect all fields and return the same digest |
 | [owned_result](owned_result/README.md) | Build an owned result from a scalar request, consume all fields in the host and release the result |
 
+## Mixed record sizes
+
+All three cases use the same 64-operation size cycle. Each combination of
+title length, tag count and value count occurs once. The default 100,032
+operations cover 1,563 complete cycles.
+
+| Dimension | Sizes in index order |
+| --- | --- |
+| Title and individual tag lengths (ASCII bytes) | 8, 16, 32, 128 |
+| Tags per record | 1, 2, 4, 8 |
+| `u64` values per record | 4, 16, 32, 128 |
+
+For zero-based operation `i`, let `a`, `b` and `c` be the three least
+significant base-4 digits of `i`, starting with the units digit. They select
+the title length, tag count and value count respectively. Tag `t` uses length
+index `(a + b + c + t) % 4`. This rotates the first tag's length even for
+records containing only one tag. Each cycle contains 16 titles and 60 tags
+of each length.
+
+The reported time averages complete operations across this mix. Longer
+records contribute more bytes to the digest. Results from the former
+fixed-size workload are not directly comparable.
+
+## Measurement boundaries
+
 Framework representations may differ. Native borrow views, stable owned
 containers and encoded values retain their respective adaptation costs.
 Serialization, copies and temporary releases required by each call remain

@@ -1,7 +1,7 @@
 # Inspect one complete record per operation through one borrowed argument.
 title = "Inspect borrowed single argument"
-iterations = 100000
+iterations = 100032
 order = 15
 workload = "Trait calls with complex values"
 variant = "borrowed single argument"
-operation = "Inspect one record through one borrowed argument"
+operation = "Inspect one record from the mixed-size corpus through one borrowed argument"
