@@ -48,16 +48,16 @@ TraitPort/
 │   │       ├── value/automatic.rs [x] # Versioned native adapters and method negotiation
 │   │       ├── value/automatic/ [x] # Native call signatures and shared host dispatch
 │   │       │   ├── wire.rs [x] # Stable native argument representations
-│   │       │   └── dispatch.rs [x] # Signature groups with native argument order and encoded fallbacks
+│   │       │   └── dispatch.rs [x] # Shared dispatch for borrowed inputs and matching signatures, with separate codec fallbacks
 │   │       ├── value/derive/owned.rs [x] # Stable record layout and ownership derivation
-│   │       ├── generate.rs [x]    # Ordinary objects, shared-table collections, borrowed mixed-origin bindings and owning bindings that record origins for destruction
+│   │       ├── generate.rs [x]    # Ordinary objects, bound slice calls, shared-table collections, borrowed mixed-origin bindings and owning bindings that record origins for destruction
 │   │       ├── generate/operations.rs [x] # Application-defined operations on the original provider state
 │   │       ├── generate/batch.rs [x] # Ordered scalar method batches on one provider object
 │   │       ├── generate/fold.rs [x] # Ordered folds of an event slice into a scalar accumulator
 │   │       ├── generate/u64_state.rs [x] # Read-only receiver bindings and method entries paired with provider-encoded state
 │   │       ├── generate/scoped.rs [x] # Factories and objects borrowing a callback or host storage region
 │   │       ├── buffered.rs [x]    # Buffered, tagged and cyclic binding generation
-│   │       ├── heap.rs [x]        # Heap bindings, shared method entries for arrays and aligned loads on AArch64 Linux
+│   │       ├── heap.rs [x]        # Heap bindings, paired state and method entries for arrays and aligned loads on AArch64 Linux
 │   │       ├── packed.rs [x]      # Plugin-owned collection generation
 │   │       └── transient.rs [x]   # Create/call/drop operation generation
 │   └── traitport-pages/ [x]         # Linux allocator for aligned large mappings

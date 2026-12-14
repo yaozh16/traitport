@@ -457,13 +457,13 @@ assert_eq!(apply(1, 100), 112);
 
 The returned callable borrows the array and takes the index before the original
 arguments. Binding checks each object's origin and returns `None` if an object
-belongs to another module. It captures one method entry and one state pointer
-per object. Each call selects a state by index. A valid index is in
-`0..rules.len()`. A regular `cargo build --release` uses this path.
+belongs to another module. The callable stores each state pointer next to a
+copy of the method entry. A call selects both with one index in `0..rules.len()`.
+The captured array uses two pointer-sized words per object on 64-bit Linux
+and requires no heap allocation.
 
-For a registered callback, move the bound callable into its closure. This keeps
-the bound entry and state pointers together. Borrow the closure for the duration
-of the registration with `U64Callbacks`.
+For a registered callback, move the bound callable into its closure. Borrow
+the closure for the duration of the registration with `U64Callbacks`.
 
 ```rust
 use traitport::U64Callbacks;

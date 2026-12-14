@@ -184,7 +184,8 @@ pub fn generate(contract: &Contract) -> TokenStream {
         });
         if method.receiver == Receiver::Shared && !array_name_taken {
             module_calls.push(quote! {
-                /// Bind one shared method entry for a fixed array of objects from this module.
+                /// Bind a shared method for a fixed array of objects from this module.
+                /// The closure stores a state pointer and a method entry per object.
                 /// Returns `None` if any object belongs to another table.
                 /// The resulting function takes an array index and panics if it is out of bounds.
                 #[inline]
@@ -195,10 +196,13 @@ pub fn generate(contract: &Contract) -> TokenStream {
                         return None;
                     }
 
-                    // Capture one entry and the state pointers without allocating.
+                    // Keep both operands adjacent so a callback can load them as a pair.
                     let invoke = self.table.#slot;
-                    let states = objects.each_ref().map(|object| object.state);
-                    Some(move |index, #(#ids: #rust_types),*| unsafe { invoke(states[index], #(#encoded),*) })
+                    let entries = objects.each_ref().map(|object| (object.state, invoke));
+                    Some(move |index: usize, #(#ids: #rust_types),*| {
+                        let (state, call) = entries[index];
+                        unsafe { call(state, #(#encoded),*) }
+                    })
                 }
             });
         }

@@ -241,6 +241,16 @@ pub fn interface(contract: Contract) -> TokenStream {
             }
         });
         let module_arguments = argument_types.clone();
+        // Resolve the receiver address once when binding a shared slice call.
+        // The returned closure can still inline into the caller's loop.
+        let bind_inline = if args
+            .iter()
+            .any(|(_, value)| matches!(value, Value::Slice(_)))
+        {
+            quote!(#[inline(never)])
+        } else {
+            quote!(#[inline])
+        };
         let module_wire = bound_args.clone();
         let module_parameters = wire_names
             .iter()
@@ -254,7 +264,7 @@ pub fn interface(contract: Contract) -> TokenStream {
         module_calls.push(quote! {
             /// Bind a method using this module's table, after checking the object's origin.
             /// Returns None if the object uses another implementation's table.
-            #[inline]
+            #bind_inline
             pub fn #bind_method<'a>(&'a self, object: #object_borrow #object<'lib>)
                 -> ::core::option::Option<impl ::core::ops::#callable(#(#module_arguments),*) -> #ret + 'a>
             {

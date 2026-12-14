@@ -56,12 +56,12 @@ TraitPort/
     ├── concept.md [x]                 # Terminology definitions
     ├── guides/
     │   ├── usage.md [x]                # Build, call and replace plugins, use inline or heap owned data and scoped callbacks
-    │   ├── storage.md [x]              # Select storage and bind methods for an object, a same-module array or a plugin roster.
+    │   ├── storage.md [x]              # Storage, method binding and capture size for same-module arrays
     │   └── deployment.md [x]           # Package Linux images and configure alignment, runtime and allocator policies.
     ├── safety/
     │   └── README.md [x]               # Trust, borrowing and destruction invariants
     ├── architecture/
-    │   ├── README.md [x]               # Interface generation, loading and dispatch
+    │   ├── README.md [x]               # Interface generation, loading and dispatch for direct and value calls
     │   ├── arch.svg [x]                # Host, plugin and generated interface relationships
     │   ├── code-layout.md [x]          # Source tree, module responsibilities and benchmark layout
     │   └── doc-layout.md [x]           # Documentation tree and file purposes

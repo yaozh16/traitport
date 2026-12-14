@@ -44,8 +44,10 @@ the same binding path. Its unsafe caller supplies the image lifetime guarantee.
 An ordinary object's method reads its table entry and calls a plugin adapter.
 That adapter accesses the concrete state through the storage representation
 chosen for that implementation. A bound method retains the entry and object
-borrow across calls. Descriptor comparison and symbol resolution happen during
-binding rather than on each call.
+borrow across calls. For methods that take a shared slice, the module's binding
+function returns the resolved state address and method entry to the caller.
+The compiler can inline the returned closure into the loop. The host compares
+descriptors and resolves symbols once during binding.
 
 Automatic value interfaces share one immutable host allocation containing the
 validated factory, method entries and codec fallback. Every object holds its
@@ -63,8 +65,12 @@ function pointer. Other results retain the native or encoded output protocol.
 
 Methods with the same complete signature share a host dispatcher. Encoded
 fallback remains in a separate function so its allocation work does not enlarge
-the native call's stack frame. Single-method groups keep their native call inline.
-Receiver mutability, types, result and codec policy participate in grouping.
+the native call's stack frame. When a value method has at least one argument
+and all arguments are borrowed, it uses an out-of-line dispatcher even when
+its signature is unique. This keeps
+the native entry check in the dispatcher and allows a tail call to the provider.
+Other single-method groups keep the native call inline. Receiver mutability,
+types, result and codec policy participate in grouping.
 
 A new host can read an `automatic@3` table through its encoded argument entry,
 retaining its negotiated result representation. New plugins also export the

@@ -17,7 +17,7 @@ struct Group {
     fast: TokenStream,
     encoded: TokenStream,
     arguments: Vec<Ident>,
-    uses: usize,
+    inline: bool,
 }
 
 impl Dispatchers {
@@ -39,7 +39,13 @@ impl Dispatchers {
         // result, and codec policy. Distinct signatures never share a dispatcher.
         let key = quote!(#normalized #(#descriptors)* #(#encoders)*).to_string();
         let arguments: Vec<_> = args.iter().map(|arg| arg.name.clone()).collect();
-        let group = self.groups.entry(key).or_insert_with(|| {
+        // Repeated signatures share a call site so selection can use one indexed load.
+        let group = self.groups.entry(key).and_modify(|group| group.inline = false).or_insert_with(|| {
+            // Keep the transport branch out of loops that pass only borrowed inputs.
+            // The dispatcher can tail-call the native entry with the same arguments.
+            let borrowed = !args.is_empty() && sig.inputs.iter().skip(1).all(|input| {
+                matches!(input, FnArg::Typed(arg) if matches!(*arg.ty, Type::Reference(_)))
+            });
             let name = format_ident!("__traitport_dispatch_{}", index);
             let slow = format_ident!("__traitport_fallback_{}", index);
             let mut signature = sig.clone();
@@ -66,9 +72,8 @@ impl Dispatchers {
                 let reply = unsafe { (__traitport_binding.table.call)(__traitport_state, __traitport_method, ::traitport::__private::Slice::new(&bytes)) };
                 <#result as ::traitport::AbiValue>::decode(&mut reply.as_slice())
             };
-            Group { name, slow, signature, fast, encoded, arguments: arguments.clone(), uses: 0 }
+            Group { name, slow, signature, fast, encoded, arguments: arguments.clone(), inline: !borrowed }
         });
-        group.uses += 1;
         let name = &group.name;
         quote! {
             #[inline(always)]
@@ -88,14 +93,12 @@ impl Dispatchers {
                 fast,
                 encoded,
                 arguments,
-                uses,
+                inline,
                 ..
             } = group;
             let mut fallback = signature.clone();
             fallback.ident = slow.clone();
-            // A single method needs no shared call site. Multiple matching methods
-            // share one entry so their selection can collapse to an indexed call.
-            let inline = if uses == 1 {
+            let inline = if inline {
                 quote!(#[inline(always)])
             } else {
                 quote!(#[inline(never)])
