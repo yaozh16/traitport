@@ -17,7 +17,7 @@ cargo check -p traitport --no-default-features --locked
 ```
 
 The workspace contains the core library, macro crate, Linux page allocator,
-pricing examples and test plugin. Disabling default features checks use of the
+test host and test plugin. Disabling default features checks use of the
 library with `core` and `alloc`.
 
 The standalone Markdown files in `crates/traitport/tests` are executable compile-fail
@@ -29,6 +29,19 @@ for fixture in crates/traitport/tests/*_compile_fail.md; do
   rustdoc --edition=2021 --test "$fixture" \
     --extern traitport=target/release/libtraitport.rlib \
     -L dependency=target/release/deps
+done
+```
+
+## Check the example workspaces
+
+Each [example](../examples/README.md) has its own workspace and lockfile.
+Run the following loop from the repository root to build all hosts and plugins
+and run the example tests, including the Records plugin tests.
+
+```sh
+for manifest in examples/*/Cargo.toml; do
+    cargo build --locked --manifest-path "$manifest" || exit 1
+    cargo test --workspace --locked --manifest-path "$manifest" || exit 1
 done
 ```
 

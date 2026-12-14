@@ -1,0 +1,3 @@
+# Build the two plugin libraries as test dependencies on nightly Cargo.
+[unstable]
+bindeps = true

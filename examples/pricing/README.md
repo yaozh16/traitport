@@ -68,10 +68,11 @@ let new_price = rule.apply(price);
 
 ## Try both rules
 
-From the repository root on Linux, build the host and both plugins.
+On Linux, run these commands from the repository root.
 
 ```sh
-cargo build --locked --target-dir target -p price-host -p price-markup -p price-cap
+cd examples/pricing
+cargo build --locked
 ```
 
 The first command adds 7 to 100 and prints `107`. The second caps 107 at 102 and prints `102`.

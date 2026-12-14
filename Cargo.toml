@@ -1,22 +1,6 @@
 [workspace]
-members = [
-   "crates/traitport",
-   "crates/traitport-macros",
-   "crates/traitport-pages",
-   "examples/pricing/*",
-   "examples/records/*",
-   "examples/samples/*",
-   "examples/catalog/*",
-   "examples/stock/*",
-   "tests/host",
-   "tests/plugin"
-]
-default-members = [
-   "crates/traitport",
-   "crates/traitport-macros",
-   "tests/host"
-]
-exclude = ["benchmark"]
+members = ["crates/*", "tests/*"]
+exclude = ["examples", "benchmark"]
 resolver = "2"
 
 [workspace.package]
@@ -26,7 +10,6 @@ license = "MulanPSL-2.0"
 
 [workspace.dependencies]
 traitport = { path = "crates/traitport", default-features = false }
-price-rule = { path = "examples/pricing/api" }
 
 [profile.release]
 lto = "thin"

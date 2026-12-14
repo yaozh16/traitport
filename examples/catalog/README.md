@@ -73,10 +73,11 @@ println!("{}", labels.join(", "));
 
 ## Try it on Linux
 
-From the repository root, build the host and plugin and run them from Cargo's output directory.
+On Linux, run these commands from the repository root.
 
 ```sh
-cargo build -p catalog-host -p catalog-plugin
+cd examples/catalog
+cargo build --locked
 target/debug/catalog-host target/debug/libcatalog_plugin.so
 ```
 

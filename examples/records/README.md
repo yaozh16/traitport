@@ -167,10 +167,11 @@ fn run(processor: &mut dyn RecordProcessor) {
 
 ## Try both plugins
 
-From the repository root on Linux, build the host and both plugins. Run the same host with each compiled library.
+On Linux, run these commands from the repository root.
 
 ```sh
-cargo build --locked --target-dir target -p record-host -p record-plugin -p record-alternative
+cd examples/records
+cargo build --locked
 target/debug/record-host target/debug/librecord_plugin.so
 target/debug/record-host target/debug/librecord_alternative.so
 ```

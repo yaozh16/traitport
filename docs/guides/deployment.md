@@ -15,12 +15,12 @@ packaging, plugin runtime size and large-allocation policy independently.
 From the repository root:
 
 ```sh
-cargo build --release --locked --target-dir target \
+cargo build --release --locked --manifest-path examples/pricing/Cargo.toml \
   -p price-host -p price-markup -p price-cap
 mkdir -p local/pricing
-cp target/release/price-host local/pricing/price-host
-cp target/release/libprice_markup.so local/pricing/markup.so
-cp target/release/libprice_cap.so local/pricing/cap.so
+cp examples/pricing/target/release/price-host local/pricing/price-host
+cp examples/pricing/target/release/libprice_markup.so local/pricing/markup.so
+cp examples/pricing/target/release/libprice_cap.so local/pricing/cap.so
 local/pricing/price-host 100 local/pricing/markup.so 7 local/pricing/cap.so 102
 ```
 
@@ -53,7 +53,7 @@ With the pricing packages built, install the paired files:
 
 ```sh
 cc -O2 -fPIE -pie tools/launcher.c -ldl -o local/pricing/price-host
-cp target/release/libprice_host.so local/pricing/price-host.so
+cp examples/pricing/target/release/libprice_host.so local/pricing/price-host.so
 local/pricing/price-host 100 local/pricing/markup.so 7
 ```
 

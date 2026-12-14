@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Replace a plugin in a fresh staging directory and restart the unchanged host.
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cargo build --release --locked --target-dir target -p price-host -p price-markup
 host_files=("$stage/price-host")
 if [[ "${1:-}" == "--shared-host" ]]; then
-    cc -O2 -fPIE -pie tools/launcher.c -ldl -o "$stage/price-host"
+    cc -O2 -fPIE -pie ../../tools/launcher.c -ldl -o "$stage/price-host"
     # Startup errors must return status 1, before any application entry is called.
     status=0
     "$stage/price-host" > "$stage/missing-image.txt" 2>&1 || status=$?

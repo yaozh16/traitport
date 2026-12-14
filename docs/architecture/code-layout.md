@@ -1,5 +1,6 @@
 ```text
 TraitPort/
+├── Cargo.toml [x]                 # Library crates and native integration tests
 ├── rust-toolchain.toml [x]        # Rustup toolchain for repository and benchmark builds
 ├── .cargo/config.toml [x]         # Share Cargo content fingerprints across workspaces
 ├── crates/
@@ -60,6 +61,7 @@ TraitPort/
 │   │       ├── packed.rs [x]      # Plugin-owned collection generation
 │   │       └── transient.rs [x]   # Create/call/drop operation generation
 │   └── traitport-pages/ [x]         # Linux allocator for aligned large mappings
+├── examples/*/Cargo.toml [x]      # Independent example workspaces with local API, host and plugins
 ├── examples/pricing/ [x]          # Shared interface, two plugins and a loading host
 ├── examples/records/ [x]          # Shared record types, two stateful plugins and a host that calls each instance twice
 ├── examples/samples/ [x]          # Plugin that calibrates a host-owned slice in place

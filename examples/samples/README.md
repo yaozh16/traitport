@@ -70,10 +70,11 @@ println!("After: {readings:?}");
 
 ## Try it on Linux
 
-From the repository root, build the host and plugin and run them from Cargo's output directory.
+On Linux, run these commands from the repository root.
 
 ```sh
-cargo build -p samples-host -p samples-plugin
+cd examples/samples
+cargo build --locked
 target/debug/samples-host target/debug/libsamples_plugin.so
 ```
 

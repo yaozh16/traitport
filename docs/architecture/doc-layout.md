@@ -3,7 +3,7 @@ TraitPort/
 ├── README.md [x]                       # Project overview, usage examples and performance summary
 ├── LICENSE [x]                         # License terms
 ├── examples/
-│   ├── README.md [x]                   # Runnable examples by TraitPort feature
+│   ├── README.md [x]                   # Independent example workspaces by TraitPort feature
 │   ├── pricing/README.md [x]           # Load pricing plugins that implement the same trait
 │   ├── records/README.md [x]           # Pass sample records and reports and retain state across calls
 │   ├── samples/README.md [x]           # Let a plugin modify a slice borrowed from the host in place
@@ -65,7 +65,7 @@ TraitPort/
     │   ├── arch.svg [x]                # Host, plugin and generated interface relationships
     │   ├── code-layout.md [x]          # Source tree, module responsibilities and benchmark layout
     │   └── doc-layout.md [x]           # Documentation tree and file purposes
-    ├── development.md [x]              # Build and verification procedures
+    ├── development.md [x]              # Build and test the library and example workspaces
     └── performance/
         ├── README.md [x]              # Benchmark cases, common runner options, result interpretation and comparison charts
         └── comparison/

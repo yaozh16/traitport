@@ -1,0 +1,15 @@
+[workspace]
+members = ["api", "cap", "host", "markup"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+traitport = { path = "../../crates/traitport", default-features = false }
+price-rule = { path = "api" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

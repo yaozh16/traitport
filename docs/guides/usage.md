@@ -103,9 +103,9 @@ for plugin threads and external callbacks, as described in the
 Build and run the existing host:
 
 ```sh
-cargo build --release --locked --target-dir target \
+cargo build --release --locked --manifest-path examples/pricing/Cargo.toml \
   -p price-host -p price-markup
-target/release/price-host 100 target/release/libprice_markup.so 7
+examples/pricing/target/release/price-host 100 examples/pricing/target/release/libprice_markup.so 7
 ```
 
 The host accepts `PRICE [PLUGIN SETTING]...`. It passes the setting to the
@@ -119,13 +119,13 @@ a new host process:
 
 ```sh
 mkdir -p local/pricing
-cp target/release/libprice_markup.so local/pricing/rule.so
-target/release/price-host 100 local/pricing/rule.so 7
+cp examples/pricing/target/release/libprice_markup.so local/pricing/rule.so
+examples/pricing/target/release/price-host 100 local/pricing/rule.so 7
 
-cargo build --release --locked --target-dir target -p price-cap
-cp target/release/libprice_cap.so local/pricing/rule.next
+cargo build --release --locked --manifest-path examples/pricing/Cargo.toml -p price-cap
+cp examples/pricing/target/release/libprice_cap.so local/pricing/rule.next
 mv local/pricing/rule.next local/pricing/rule.so
-target/release/price-host 100 local/pricing/rule.so 7
+examples/pricing/target/release/price-host 100 local/pricing/rule.so 7
 ```
 
 The first invocation adds a markup. The second caps the price using the newly

@@ -3,29 +3,6 @@
 version = 4
 
 [[package]]
-name = "catalog-api"
-version = "0.1.0"
-dependencies = [
- "traitport",
-]
-
-[[package]]
-name = "catalog-host"
-version = "0.1.0"
-dependencies = [
- "catalog-api",
- "traitport",
-]
-
-[[package]]
-name = "catalog-plugin"
-version = "0.1.0"
-dependencies = [
- "catalog-api",
- "traitport",
-]
-
-[[package]]
 name = "cfg-if"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -48,37 +25,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "price-cap"
-version = "0.1.0"
-dependencies = [
- "price-rule",
- "traitport",
-]
-
-[[package]]
-name = "price-host"
-version = "0.1.0"
-dependencies = [
- "price-rule",
- "traitport",
-]
-
-[[package]]
-name = "price-markup"
-version = "0.1.0"
-dependencies = [
- "price-rule",
- "traitport",
-]
-
-[[package]]
-name = "price-rule"
-version = "0.1.0"
-dependencies = [
- "traitport",
-]
-
-[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -94,85 +40,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
-]
-
-[[package]]
-name = "record-alternative"
-version = "0.1.0"
-dependencies = [
- "record-api",
- "traitport",
-]
-
-[[package]]
-name = "record-api"
-version = "0.1.0"
-dependencies = [
- "traitport",
-]
-
-[[package]]
-name = "record-host"
-version = "0.1.0"
-dependencies = [
- "record-alternative",
- "record-api",
- "record-plugin",
- "traitport",
-]
-
-[[package]]
-name = "record-plugin"
-version = "0.1.0"
-dependencies = [
- "record-api",
- "traitport",
-]
-
-[[package]]
-name = "samples-api"
-version = "0.1.0"
-dependencies = [
- "traitport",
-]
-
-[[package]]
-name = "samples-host"
-version = "0.1.0"
-dependencies = [
- "samples-api",
- "traitport",
-]
-
-[[package]]
-name = "samples-plugin"
-version = "0.1.0"
-dependencies = [
- "samples-api",
- "traitport",
-]
-
-[[package]]
-name = "stock-api"
-version = "0.1.0"
-dependencies = [
- "traitport",
-]
-
-[[package]]
-name = "stock-host"
-version = "0.1.0"
-dependencies = [
- "stock-api",
- "traitport",
-]
-
-[[package]]
-name = "stock-plugin"
-version = "0.1.0"
-dependencies = [
- "stock-api",
- "traitport",
 ]
 
 [[package]]

@@ -74,10 +74,11 @@ println!("Item B: {}", stock.quantity(item_b));
 
 ## Try it on Linux
 
-From the repository root, build the host and plugin and run them from Cargo's output directory.
+On Linux, run these commands from the repository root.
 
 ```sh
-cargo build -p stock-host -p stock-plugin
+cd examples/stock
+cargo build --locked
 target/debug/stock-host target/debug/libstock_plugin.so
 ```
 
