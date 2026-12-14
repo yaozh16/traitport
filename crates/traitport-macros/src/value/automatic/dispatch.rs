@@ -28,7 +28,7 @@ impl Dispatchers {
         args: &[Argument],
         result: &Type,
         module: &Ident,
-        object: &Ident,
+        method_count: usize,
         fast: TokenStream,
     ) -> TokenStream {
         let mut normalized = sig.clone();
@@ -44,24 +44,26 @@ impl Dispatchers {
             let slow = format_ident!("__traitport_fallback_{}", index);
             let mut signature = sig.clone();
             signature.ident = name.clone();
-            let mutable = sig.receiver().unwrap().mutability;
-            signature.inputs[0] = FnArg::Typed(syn::parse_quote!(__traitport_object: &#mutable #object<'_>));
-            signature.inputs.insert(1, syn::parse_quote!(__traitport_method: ::core::primitive::usize));
+            // Keep the state and user arguments in native call order. Only the
+            // host needs the trailing binding and index to select an entry.
+            signature.unsafety = Some(syn::parse_quote!(unsafe));
+            signature.inputs[0] = FnArg::Typed(syn::parse_quote!(__traitport_state: *mut ()));
+            signature.inputs.push(syn::parse_quote!(__traitport_binding: &::traitport::__private::ValueBinding<'_, #method_count>));
+            signature.inputs.push(syn::parse_quote!(__traitport_method: ::core::primitive::usize));
             let request = request::encode(args.iter());
             let encoded = quote! {
                 #request
-                let owner = &__traitport_object.owner;
-                if let ::core::option::Option::Some(binding) = owner.binding.automatic[__traitport_method] {
+                if let ::core::option::Option::Some(binding) = __traitport_binding.automatic[__traitport_method] {
                     return unsafe { binding.receive::<#result>(|output, mode| {
-                        (binding.encoded)(owner.pointer, ::traitport::__private::Slice::new(&bytes), output, mode)
+                        (binding.encoded)(__traitport_state, ::traitport::__private::Slice::new(&bytes), output, mode)
                     }) };
                 }
                 if let (::core::option::Option::Some((width, _)), ::core::option::Option::Some(call)) =
-                    (<#result as ::traitport::AbiValue>::SCALAR_RETURN, owner.binding.call_scalar) {
-                    let word = unsafe { call(owner.pointer, __traitport_method, ::traitport::__private::Slice::new(&bytes)) };
+                    (<#result as ::traitport::AbiValue>::SCALAR_RETURN, __traitport_binding.call_scalar) {
+                    let word = unsafe { call(__traitport_state, __traitport_method, ::traitport::__private::Slice::new(&bytes)) };
                     return <#result as ::traitport::AbiValue>::decode(&mut &word.to_le_bytes()[..width]);
                 }
-                let reply = unsafe { (owner.binding.table.call)(owner.pointer, __traitport_method, ::traitport::__private::Slice::new(&bytes)) };
+                let reply = unsafe { (__traitport_binding.table.call)(__traitport_state, __traitport_method, ::traitport::__private::Slice::new(&bytes)) };
                 <#result as ::traitport::AbiValue>::decode(&mut reply.as_slice())
             };
             Group { name, slow, signature, fast, encoded, arguments: arguments.clone(), uses: 0 }
@@ -70,7 +72,11 @@ impl Dispatchers {
         let name = &group.name;
         quote! {
             #[inline(always)]
-            #sig { #module::#name(self, #index, #(#arguments),*) }
+            #sig {
+                // The receiver borrow protects this state for the entire call.
+                // The index belongs to this signature in the same binding.
+                unsafe { #module::#name(self.owner.pointer, #(#arguments,)* &self.owner.binding, #index) }
+            }
         }
     }
 
@@ -98,9 +104,10 @@ impl Dispatchers {
                 #inline
                 #signature {
                     #fast
-                    Self::#slow(__traitport_object, __traitport_method, #(#arguments),*)
+                    unsafe { Self::#slow(__traitport_state, #(#arguments,)* __traitport_binding, __traitport_method) }
                 }
                 #[inline(never)]
+                #[cold]
                 #fallback { #encoded }
             }
         });

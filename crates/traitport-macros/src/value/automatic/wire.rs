@@ -136,23 +136,22 @@ impl Wire {
             ..
         } = self;
         quote! {
-            if let ::core::option::Option::Some(binding) = __traitport_object.owner.binding.automatic[__traitport_method] {
-                if let ::core::option::Option::Some(call) = binding.native {
-                    #(#prepare)*
-                    // The native descriptor includes argument representations and the
-                    // reply signature. Restore only that negotiated C function type.
-                    if let ::core::option::Option::Some((width, _)) = <#result as ::traitport::AbiValue>::SCALAR_RETURN {
-                        let call = unsafe { ::core::mem::transmute::<unsafe extern "C" fn(),
-                            unsafe extern "C" fn(*mut (), #(#types,)*) -> ::core::primitive::u64>(call) };
-                        let word = unsafe { call(__traitport_object.owner.pointer, #(#values),*) };
-                        return <#result as ::traitport::AbiValue>::decode(&mut &word.to_le_bytes()[..width]);
-                    }
+            if let ::core::option::Option::Some(call) = __traitport_binding.native[__traitport_method] {
+                #(#prepare)*
+                // The native descriptor includes argument representations and the
+                // reply signature. Restore only that negotiated C function type.
+                if let ::core::option::Option::Some((width, _)) = <#result as ::traitport::AbiValue>::SCALAR_RETURN {
                     let call = unsafe { ::core::mem::transmute::<unsafe extern "C" fn(),
-                        unsafe extern "C" fn(*mut (), #(#types,)* *mut (), ::traitport::__private::ReplyMode) -> ::core::primitive::u64>(call) };
-                    return unsafe { binding.receive::<#result>(|output, mode| {
-                        call(__traitport_object.owner.pointer, #(#values,)* output, mode)
-                    }) };
+                        unsafe extern "C" fn(*mut (), #(#types,)*) -> ::core::primitive::u64>(call) };
+                    let word = unsafe { call(__traitport_state, #(#values),*) };
+                    return <#result as ::traitport::AbiValue>::decode(&mut &word.to_le_bytes()[..width]);
                 }
+                let call = unsafe { ::core::mem::transmute::<unsafe extern "C" fn(),
+                    unsafe extern "C" fn(*mut (), #(#types,)* *mut (), ::traitport::__private::ReplyMode) -> ::core::primitive::u64>(call) };
+                let binding = __traitport_binding.automatic[__traitport_method].unwrap();
+                return unsafe { binding.receive::<#result>(|output, mode| {
+                    call(__traitport_state, #(#values,)* output, mode)
+                }) };
             }
         }
     }

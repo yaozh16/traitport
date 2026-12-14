@@ -165,7 +165,7 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
             &args,
             &result,
             &module,
-            &object,
+            method_count,
             native_call,
         ));
         let names = args.iter().map(|arg| &arg.name);
@@ -254,13 +254,19 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
             fn from_table(table: &'lib ::traitport::__private::ValueTable) -> ::core::result::Result<Self, ::traitport::BindError> {
                 Self::check_table(table)?;
                 ::core::result::Result::Ok(Self { binding: ::core::convert::From::from(::traitport::__private::ValueBinding {
-                    table, automatic: [::core::option::Option::None; #method_count], call_scalar: ::core::option::Option::None,
+                    table,
+                    native: [::core::option::Option::None; #method_count],
+                    automatic: [::core::option::Option::None; #method_count],
+                    call_scalar: ::core::option::Option::None,
                 }) })
             }
             fn from_scalar(table: &'lib ::traitport::__private::ScalarTable) -> ::core::result::Result<Self, ::traitport::BindError> {
                 Self::check_table(&table.base)?;
                 ::core::result::Result::Ok(Self { binding: ::core::convert::From::from(::traitport::__private::ValueBinding {
-                    table: &table.base, automatic: [::core::option::Option::None; #method_count], call_scalar: ::core::option::Option::Some(table.call_scalar),
+                    table: &table.base,
+                    native: [::core::option::Option::None; #method_count],
+                    automatic: [::core::option::Option::None; #method_count],
+                    call_scalar: ::core::option::Option::Some(table.call_scalar),
                 }) })
             }
             fn check_table(table: &'lib ::traitport::__private::ValueTable) -> ::core::result::Result<(), ::traitport::BindError> {

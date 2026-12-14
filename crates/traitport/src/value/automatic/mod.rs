@@ -93,7 +93,6 @@ pub struct AutomaticTable {
 
 #[derive(Clone, Copy)]
 pub struct MethodBinding {
-    pub native: Option<NativeCall>,
     pub encoded: EncodedCall,
     reply: ReplyMode,
 }
@@ -107,8 +106,12 @@ pub type MethodBindings<const N: usize> = [Option<MethodBinding>; N];
 
 impl AutomaticMethod {
     /// Match argument and result contracts independently before any native cast.
-    pub fn bind<R: AbiValue>(&self, arguments: Option<String>) -> MethodBinding {
-        let native = arguments.and_then(|expected| {
+    pub fn bind<R: AbiValue>(
+        &self,
+        arguments: Option<String>,
+        native: &mut Option<NativeCall>,
+    ) -> MethodBinding {
+        *native = arguments.and_then(|expected| {
             let actual = (self.arguments)();
             if actual.as_slice() == expected.as_bytes() {
                 self.native
@@ -129,7 +132,6 @@ impl AutomaticMethod {
             ReplyMode::Encoded
         };
         MethodBinding {
-            native,
             encoded: self.encoded,
             reply,
         }

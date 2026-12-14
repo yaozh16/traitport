@@ -19,7 +19,7 @@ TraitPort/
 │   │   │   │       ├── storage.rs [x] # Tagged inline bytes, heap ownership, growth returning the append address and native descriptor
 │   │   │   │       └── constants.rs [x] # Inline capacity and heap-length flag
 │   │   │   ├── value/automatic/ [x] # Native transport negotiation, shared bindings and provider state ownership
-│   │   │   │   └── binding.rs [x] # Compact object handles and immutable interface bindings
+│   │   │   │   └── binding.rs [x] # Compact object handles and separate native entry and fallback tables
 │   │   │   ├── value/buffer.rs [x] # Encoded reply ownership through Box::into_raw, an out-of-line reply writer and provider state destruction
 │   │   │   ├── value/ [x]        # Value and numeric slice encodings, sized reply buffers and plugin-owned byte and string payloads, fixed-width and word-sized requests, UTF-8 and record views, direct single views, method entries, scalar returns and borrowed reply views
 │   │   │   ├── storage.rs [x]     # One-word state, plugin-owned heap fallback and optional destruction entry
@@ -47,7 +47,7 @@ TraitPort/
 │   │       ├── value/automatic.rs [x] # Versioned native adapters and method negotiation
 │   │       ├── value/automatic/ [x] # Native call signatures and shared host dispatch
 │   │       │   ├── wire.rs [x] # Stable native argument representations
-│   │       │   └── dispatch.rs [x] # Signature groups and separate native and encoded call paths
+│   │       │   └── dispatch.rs [x] # Signature groups with native argument order and encoded fallbacks
 │   │       ├── value/derive/owned.rs [x] # Stable record layout and ownership derivation
 │   │       ├── generate.rs [x]    # Ordinary objects, shared-table collections, borrowed mixed-origin bindings and owning bindings that record origins for destruction
 │   │       ├── generate/operations.rs [x] # Application-defined operations on the original provider state

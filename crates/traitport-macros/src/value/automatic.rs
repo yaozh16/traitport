@@ -111,7 +111,7 @@ impl Methods {
             }
         });
         self.bindings.push(quote! {
-            methods.get(#index).map(|entry| entry.bind::<#result>(if direct { Self::#describe() } else { None }))
+            methods.get(#index).map(|entry| entry.bind::<#result>(if direct { Self::#describe() } else { None }, &mut native[#index]))
         });
         wire.call(result)
     }
@@ -123,6 +123,7 @@ impl Methods {
             entries,
             bindings,
         } = self;
+        let count = bindings.len();
         quote! {
             impl<'lib> #module<'lib> {
                 #(#descriptors)*
@@ -132,10 +133,13 @@ impl Methods {
                     let methods = (table.methods)().as_slice();
                     // Version 3 uses its existing encoded argument entry. Only version
                     // 4's complete native descriptor authorizes the new C prototypes.
+                    let mut native = [::core::option::Option::None; #count];
+                    let automatic = [#(#bindings),*];
                     ::core::result::Result::Ok(Self {
                         binding: ::core::convert::From::from(::traitport::__private::ValueBinding {
                             table: &table.base.base,
-                            automatic: [#(#bindings),*],
+                            native,
+                            automatic,
                             call_scalar: ::core::option::Option::Some(table.base.call_scalar),
                         }),
                     })

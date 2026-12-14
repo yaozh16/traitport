@@ -4,8 +4,11 @@ use crate::value::ValueTable;
 use core::marker::PhantomData;
 
 /// Host metadata shared by every object created from one negotiated interface.
+#[repr(C)]
 #[derive(Clone)]
 pub struct ValueBinding<'lib, const N: usize> {
+    // Scalar calls need only a single indexed load on the native path.
+    pub native: [Option<super::NativeCall>; N],
     pub table: &'lib ValueTable,
     pub automatic: [Option<MethodBinding>; N],
     pub call_scalar: Option<ScalarCall>,
@@ -18,6 +21,7 @@ pub type ValueBindings<'lib, const N: usize> = alloc::sync::Arc<ValueBinding<'li
 pub type ValueBindings<'lib, const N: usize> = ValueBinding<'lib, N>;
 
 /// The pointer keeps opaque objects local to their thread. The binding borrows the image.
+#[repr(C)]
 pub struct BoundValue<'lib, const N: usize> {
     pub pointer: *mut (),
     pub binding: ValueBindings<'lib, N>,
