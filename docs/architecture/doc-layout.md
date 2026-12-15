@@ -43,7 +43,7 @@ TraitPort/
 │       │   ├── fixed_length_32/README.md [x] # Workload and timing boundaries
 │       │   └── variable_length_1_to_256/README.md [x] # Workload and timing boundaries
 │       ├── complex_value_calls/
-│       │   ├── README.md [x] # Complex input and owned result comparison contracts
+│       │   ├── README.md [x] # Complex value contracts and isolated Linux plugin measurements
 │       │   ├── borrowed_single_argument/README.md [x] # Single borrowed record contract, representations and timing
 │       │   ├── borrowed_multiple_arguments/README.md [x] # Two borrowed field groups, equal workload and timing
 │       │   └── owned_result/README.md [x] # Result formulas, ownership, container storage, consumption and release
@@ -57,7 +57,7 @@ TraitPort/
     ├── guides/
     │   ├── usage.md [x]                # Build, call and replace plugins, use inline or heap owned data and scoped callbacks
     │   ├── storage.md [x]              # Storage, method binding and capture size for same-module arrays
-    │   └── deployment.md [x]           # Package Linux images and configure alignment, runtime and allocator policies.
+    │   └── deployment.md [x]           # Package Linux images, build standalone plugins and configure allocation policies.
     ├── safety/
     │   └── README.md [x]               # Trust, borrowing and destruction invariants
     ├── architecture/

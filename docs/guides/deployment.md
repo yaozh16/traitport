@@ -96,11 +96,20 @@ extern crate alloc;
 traitport::linux_plugin_runtime!();
 ```
 
-Build the plugin independently and require its native imports to resolve:
+Build the plugin independently with nightly Cargo and the `rust-src`
+component. Rebuild `core` and `alloc` with the plugin's abort policy.
+Precompiled libraries can otherwise introduce an unresolved
+`rust_eh_personality` reference. The linker flag catches unresolved symbols
+before the host loads the plugin.
 
 ```sh
-cargo rustc --release -- -C link-arg=-Wl,-z,defs
+target=$(rustc -vV | sed -n 's/^host: //p')
+RUSTFLAGS="-C link-arg=-Wl,-z,defs" cargo build --release \
+    --target "$target" -Zbuild-std=core,alloc
 ```
+
+The [complex value cases](../../benchmark/cases/complex_value_calls/README.md#measure-the-linux-plugin-runtime-separately)
+show how to measure both plugin runtimes with the same host.
 
 The runtime uses `malloc` for ordinary alignment, `posix_memalign` for larger
 alignment and `free` for release. Plugin dependencies must support `no_std`.

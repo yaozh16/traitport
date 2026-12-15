@@ -7,7 +7,7 @@ fn text(buffer: &mut [u8], seed: u64, length: usize) -> &str {
     for (i, byte) in bytes.iter_mut().enumerate() {
         *byte = b'a' + (seed.wrapping_add(i as u64) % 26) as u8;
     }
-    std::str::from_utf8(bytes).unwrap()
+    core::str::from_utf8(bytes).unwrap()
 }
 pub fn build(request: u64) -> Report {
     // Three base-4 digits enumerate all 64 combinations.

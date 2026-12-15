@@ -54,3 +54,42 @@ objects. The C ABI shared library is the dynamic reference.
 
 Each framework owns its workload, types and timing code within its crates.
 The variants and frameworks do not import common benchmark Rust source.
+
+## Measure the Linux plugin runtime separately
+
+The standard runner builds every TraitPort plugin with `std`. On Linux, the
+three complex-value plugins can also use TraitPort's libc allocator and
+aborting panic handler. This changes the plugin runtime while preserving the
+host, interface, workload and ownership checks. Keep these measurements
+separate from the standard comparison.
+
+Run from the repository root with the pinned nightly and its `rust-src`
+component. Build the plugins separately so Cargo does not enable the host's
+loader in the plugin dependency graph. The separate target directory keeps
+the standard plugins intact.
+
+```sh
+cd benchmark
+cargo build --release --locked
+target=$(rustc -vV | sed -n 's/^host: //p')
+RUSTFLAGS="-C link-arg=-Wl,-z,defs" cargo build --release --locked \
+    --target "$target" --target-dir target/linux-plugin \
+    -Zbuild-std=core,alloc --no-default-features --features linux-plugin-runtime \
+    -p 'benchmark_complex_value_calls_*_traitport_plugin_a'
+```
+
+Run the same host with each plugin directory. The last two output columns
+are peak RSS in KiB and the checksum. Compare checksums within each pair and
+use repeated samples for timing and memory comparisons.
+
+```sh
+for host in target/release/complex_value_calls_*_traitport_host
+do
+    echo "$host"
+    "$host" target/release 100032
+    "$host" "target/linux-plugin/$target/release" 100032
+done
+```
+
+See [Linux plugin deployment](../../../docs/guides/deployment.md#build-a-plugin-with-the-linux-no_std-runtime)
+for runtime requirements.

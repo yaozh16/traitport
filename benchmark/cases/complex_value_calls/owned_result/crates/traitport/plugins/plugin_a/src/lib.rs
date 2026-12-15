@@ -1,4 +1,9 @@
 //! Produce a newly owned report for each request.
+#![cfg_attr(all(feature = "linux-plugin-runtime", not(feature = "std")), no_std)]
+
+#[cfg(all(feature = "linux-plugin-runtime", not(feature = "std")))]
+traitport::linux_plugin_runtime!();
+
 mod business;
 mod constants;
 #[derive(Default)]

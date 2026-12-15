@@ -103,7 +103,7 @@ TraitPort/
     │   │   ├── in_place_update/ [x] # Update and consume host buffers with independent implementation-local modules
     │   │   ├── fixed_length_32/ [x] # Borrow a slice of 32 elements
     │   │   └── variable_length_1_to_256/ [x] # Borrow a prefix slice of 1 to 256 elements
-    │   ├── complex_value_calls/ [x] # Borrow complex input and consume independently owned results
+    │   ├── complex_value_calls/ [x] # Borrowed records and owned reports with optional standalone Linux TraitPort plugins
     │   │   ├── borrowed_single_argument/ [x] # Inspect one borrowed record containing header and payload fields
     │   │   ├── borrowed_multiple_arguments/ [x] # Inspect the same fields through separate borrowed header and payload arguments
     │   │   └── owned_result/ [x] # Build, consume and release owned results with separate title/tag seeds and implementation-local modules
