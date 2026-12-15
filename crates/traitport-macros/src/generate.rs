@@ -21,6 +21,7 @@ impl Value {
             Self::StateRegion => quote!(::traitport::StateRegion<'capture>),
             Self::PairCallback => quote!(::traitport::U64PairCallback<'capture>),
             Self::TextVisitor => quote!(::traitport::TextVisitor<'_>),
+            Self::ByteVisitor => quote!(::traitport::ByteVisitor<'_>),
         }
     }
 

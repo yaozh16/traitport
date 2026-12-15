@@ -1,0 +1,14 @@
+[package]
+name = "benchmark_business_operations_stream_deadline_traitport_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "business_operations_stream_deadline_traitport_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+api = {package="benchmark_business_operations_stream_deadline_traitport_interface",path="../interface"}
+traitport.workspace = true

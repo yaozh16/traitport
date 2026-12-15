@@ -1,0 +1,11 @@
+[package]
+name = "benchmark_business_operations_scan_stop_traitport_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "business_operations_scan_stop_traitport_interface"
+
+[dependencies]
+traitport.workspace = true

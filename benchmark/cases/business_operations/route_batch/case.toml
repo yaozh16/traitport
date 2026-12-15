@@ -1,0 +1,6 @@
+title = "Indexed fan-out"
+iterations = 150000
+order = 36
+workload = "Business operations"
+variant = "Indexed fan-out"
+operation = "Read four overlapping index lists against one borrowed batch, returning an ordered digest per route. No queueing."

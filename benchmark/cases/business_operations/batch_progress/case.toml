@@ -1,0 +1,6 @@
+title = "Successful batch progress"
+iterations = 300000
+order = 50
+workload = "Business operations"
+variant = "Successful batch progress"
+operation = "Consume up to four synchronous batch completions. Notify a mutable host callback only after success and stop on failure. Exclude async wait and inference."

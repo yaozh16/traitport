@@ -1,0 +1,7 @@
+title = "Assemble pair"
+iterations = 1
+order = 46
+workload = "Business operations"
+variant = "Assemble pair"
+operation = "From a fresh process select 2,1 by ID, load only selected implementations and complete the first ordered request. Exclude process creation."
+fixed_iterations = true

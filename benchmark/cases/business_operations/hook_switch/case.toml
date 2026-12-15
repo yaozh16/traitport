@@ -1,0 +1,6 @@
+title = "Hook decision"
+iterations = 1000000
+order = 37
+workload = "Business operations"
+variant = "Hook decision"
+operation = "Apply a pre-hook. One in eight calls is denied, one rewritten and the rest pass unchanged. Consume the decision in the host."

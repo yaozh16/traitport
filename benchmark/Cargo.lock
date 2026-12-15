@@ -105,6 +105,1320 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
+name = "benchmark_business_operations_assemble_pair_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_dyn_loader_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_traitport_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_dyn_loader_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_traitport_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_policy_map_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_policy_map_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_policy_map_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_policy_map_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_route_batch_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_route_batch_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_route_batch_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_route_batch_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_scan_all_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_all_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_all_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_all_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_all_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_stop_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_stop_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_stop_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_stop_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_reset_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_reset_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_reset_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_reset_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_dyn_loader_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_dyn_loader_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_dyn_loader_interface"
+version = "0.1.0"
+dependencies = [
+ "dyn-loader",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_dyn_loader_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_dyn_loader_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_traitport_interface",
+ "traitport",
+]
+
+[[package]]
 name = "benchmark_complex_value_calls_borrowed_multiple_arguments_abi_stable_host"
 version = "0.1.0"
 dependencies = [

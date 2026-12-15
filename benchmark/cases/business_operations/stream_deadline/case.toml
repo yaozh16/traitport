@@ -1,0 +1,6 @@
+title = "First and idle timeout decision"
+iterations = 2000000
+order = 52
+workload = "Business operations"
+variant = "First and idle timeout decision"
+operation = "Classify scripted transport events against first-byte and idle deadlines using a virtual elapsed time. Distinguish timeout, transport error, end and data. No timer or network waits."

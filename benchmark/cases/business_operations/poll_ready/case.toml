@@ -1,0 +1,6 @@
+title = "Borrowed readiness descriptor"
+iterations = 20000
+order = 51
+workload = "Business operations"
+variant = "Borrowed readiness descriptor"
+operation = "Poll a plugin-owned Unix socket with zero timeout, alternating idle and ready. Include one byte write and drain on ready iterations. Keep the instance alive throughout."

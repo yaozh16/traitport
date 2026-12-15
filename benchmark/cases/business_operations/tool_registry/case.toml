@@ -1,0 +1,6 @@
+title = "Tool registration"
+iterations = 20000
+order = 43
+workload = "Business operations"
+variant = "Tool registration"
+operation = "Read 32 spec/executor pairs, validate IDs and build a fresh host name index. Inject duplicate names and mismatched IDs. Discovery I/O excluded."

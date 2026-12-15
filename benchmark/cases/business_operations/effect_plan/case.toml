@@ -1,0 +1,6 @@
+title = "Batch scheduling decision"
+iterations = 300000
+order = 49
+workload = "Business operations"
+variant = "Batch scheduling decision"
+operation = "Classify eight calls by effect, marking failed builds in their original slots and deciding whether to serialize the batch. No task execution."

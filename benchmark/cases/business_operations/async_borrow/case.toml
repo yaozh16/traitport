@@ -1,0 +1,6 @@
+title = "Borrow across suspension"
+iterations = 200000
+order = 44
+workload = "Business operations"
+variant = "Borrow across suspension"
+operation = "Borrow request and context for one boxed future. Wake once, poll again, and consume the result. Single-thread executor, no network."

@@ -307,3 +307,32 @@ fn heap_module_bindings_keep_independently_loaded_origins_separate() {
     }
     std::fs::remove_dir_all(directory).unwrap();
 }
+
+#[interface(id = "test.binary-scan", version = 1)]
+trait BinaryScan {
+    fn create() -> Self;
+    fn scan(&self, rows: traitport::ByteVisitor<'_>) -> usize;
+}
+
+#[interface(id = "test.binary-scan", version = 1)]
+trait WrongVisitor {
+    fn create() -> Self;
+    fn scan(&self, rows: traitport::TextVisitor<'_>) -> usize;
+}
+
+#[test]
+fn binary_scan_honors_early_stop_and_rejects_text_visitors() {
+    let library = fixture();
+    assert!(WrongVisitorModule::bind(library.module()).is_err());
+    let scan = BinaryScanModule::bind(library.module()).unwrap().create();
+    let expected = [vec![], vec![0, 255], vec![42]];
+    for limit in 1..=4 {
+        let mut rows = Vec::new();
+        let count = scan.scan(traitport::ByteVisitor::new(&mut |row| {
+            rows.push(row.to_vec());
+            rows.len() < limit
+        }));
+        assert_eq!(count, limit.min(3));
+        assert_eq!(rows, expected[..count]);
+    }
+}

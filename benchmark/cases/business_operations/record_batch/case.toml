@@ -1,0 +1,6 @@
+title = "Borrow record batch"
+iterations = 60000
+order = 33
+workload = "Business operations"
+variant = "Borrow record batch"
+operation = "Inspect a prepared prefix of 1, 4, 16 or 64 records, including every byte of every path. No database work."

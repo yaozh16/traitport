@@ -1,0 +1,6 @@
+title = "Bounded delivery"
+iterations = 200000
+order = 48
+workload = "Business operations"
+variant = "Bounded delivery"
+operation = "Try one delivery to each of three independent bounded queues. Drain the accepted message, retain the full queue and observe a disconnected receiver."

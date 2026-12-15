@@ -30,7 +30,7 @@ pub use origins::Origins;
 pub use storage::U64State;
 pub use value::NativeType;
 pub use value::{AbiRecord, AbiValue, AbiValueView, PayloadCodec, PayloadKind, StringPayloadCodec};
-pub use visitor::TextVisitor;
+pub use visitor::{ByteVisitor, TextVisitor};
 
 /// Types used by generated C entry points and dispatch tables.
 #[doc(hidden)]

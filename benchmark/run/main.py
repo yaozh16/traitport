@@ -43,7 +43,7 @@ class Runner:
                             help="logical CPU for sample processes; default is the first CPU allowed by this process's affinity")
         parser.add_argument("--list", action="store_true",
                             help="print case names, default iteration counts and implementation names, then exit without building")
-        parser.add_argument("--update-readme", action="store_true", default=True,
+        parser.add_argument("--update-readme", action=argparse.BooleanOptionalAction, default=True,
                             help="refresh the README comparison SVGs after a full comparison")
         PerformanceTable.add_color_argument(parser)
         self.options = parser.parse_args()

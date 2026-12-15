@@ -1,0 +1,12 @@
+[package]
+name = "benchmark_business_operations_scan_stop_static_direct_method_calls_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "business_operations_scan_stop_static_direct_method_calls_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true

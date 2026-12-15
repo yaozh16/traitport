@@ -1,0 +1,6 @@
+title = "Stop on row seven"
+iterations = 100000
+order = 35
+workload = "Business operations"
+variant = "Stop on row seven"
+operation = "Deliver a ready marker and 7 of 64 binary rows to a synchronous visitor. Include the stopping row."

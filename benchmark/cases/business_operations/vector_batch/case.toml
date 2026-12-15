@@ -1,0 +1,6 @@
+title = "Vector batch"
+iterations = 20000
+order = 38
+workload = "Business operations"
+variant = "Vector batch"
+operation = "Produce and consume a matrix of 1 or 8 rows and 32 or 256 floats per row. Check row count before pairing. No model inference."

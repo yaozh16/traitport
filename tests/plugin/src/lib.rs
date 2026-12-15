@@ -81,13 +81,37 @@ impl Seeded for CounterState {
     }
 }
 
+#[traitport::interface(id = "test.binary-scan", version = 1)]
+pub trait BinaryScan {
+    fn create() -> Self;
+    fn scan(&self, rows: traitport::ByteVisitor<'_>) -> usize;
+}
+
+struct Scan;
+impl BinaryScan for Scan {
+    fn create() -> Self {
+        Self
+    }
+    fn scan(&self, mut rows: traitport::ByteVisitor<'_>) -> usize {
+        let mut count = 0;
+        for row in [&[][..], &[0, 255], &[42]] {
+            count += 1;
+            if !rows.visit(row) {
+                break;
+            }
+        }
+        count
+    }
+}
+
 // Keep the existing native extensions alongside a value interface in one directory.
 #[unsafe(no_mangle)]
 pub extern "C" fn traitport_root_v1() -> traitport::Root {
     use traitport::__private::Export;
-    static EXPORTS: [Export; 20 + values::DocumentsModule::exports::<values::Store>().len()] =
+    static EXPORTS: [Export; 21 + values::DocumentsModule::exports::<values::Store>().len()] =
         Export::flatten(&[
             &[
+                BinaryScanModule::export::<Scan>(),
                 CounterModule::export::<CounterState>(),
                 CounterModule::export_buffered::<CounterState>(),
                 CounterModule::export_packed::<CounterState>(),

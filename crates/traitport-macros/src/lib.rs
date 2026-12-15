@@ -28,7 +28,7 @@ pub fn storage_destructor_layout(_args: TokenStream, item: TokenStream) -> Token
 ///
 /// A trait with one factory returning Self uses native scalar entries. It accepts
 /// integers up to 64 bits, usize, isize, f32, f64 and bool. Arguments also accept
-/// scalar slices, mutable scalar slices, borrowed fixed arrays and TextVisitor.
+/// scalar slices, mutable scalar slices, borrowed fixed arrays, TextVisitor and ByteVisitor.
 /// Array lengths are integer literals, including zero. Use elided borrow lifetimes.
 /// The native interface ID is nonempty ASCII letters, digits, '.', '_' or '-',
 /// and its version is a u32. These identify the contract together with the ordered

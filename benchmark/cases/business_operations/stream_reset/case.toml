@@ -1,0 +1,6 @@
+title = "Stream retry reset"
+iterations = 120000
+order = 41
+workload = "Business operations"
+variant = "Stream retry reset"
+operation = "Deliver four increments, reset on retry, then deliver eight increments. Final response is separate. Isolate ordering without transport waits."

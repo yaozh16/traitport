@@ -1,0 +1,6 @@
+title = "Cache acknowledgements"
+iterations = 80000
+order = 39
+workload = "Business operations"
+variant = "Cache acknowledgements"
+operation = "Submit 1, 8 or 64 hash strings and fold accepted, rejected or missing acknowledgements into completed counts. No network."

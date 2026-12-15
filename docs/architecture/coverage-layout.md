@@ -1,0 +1,385 @@
+- **TraitPort 迁移覆盖目录** · [业务能力与性能交叉表](coverage-matrix.md) · 7 大类 · 21 子类 · 84 项
+  - **业务目标** · 63 项 · 迁移路径 36/63 · 功能验证 7/63 · 外推风险 46
+    - AcTrail · 39 项 · 可直接表达或等价改写 22 项
+    - xiaoO · 12 项 · 可直接表达或等价改写 4 项
+    - RAM-A · 13 项 · 可直接表达或等价改写 10 项
+    - 共享目标 04.03.01 同时出现在 xiaoO 和 RAM-A，按项目分别列入，总数只计一次。
+  - **优先性能目标** · 高频候选 20 项归为 11 组，启动装配另列 2 组。现有测例对这两类目标的完整覆盖分别为 0/11 和 0/2。下级性能计数用于盘点所有适用项。
+  - **通用对照** · 21 项 · 迁移 21/21 · 功能 21/21 · 性能 14/19 · 外推风险 0
+  - **业务迁移分级** · A 2 · B 34 · C 2 · D 1 · 待确认 24
+  - **首要缺口** · 已测同一宿主按 ID 选择实现至首次结果。仍须验证部分装配失败后的清理、真实事务的独占与释放、共享处理器的异步借用、流式取消和后台任务排空。
+  - **范围** · AcTrail `2d86b1f9`、xiaoO `43f5aefb`、RAM-A `5421eb4` 的选定跨模块链路与 TraitPort `1645b32` 的通用对照。假设在所列接口处拆库，宿主可保留调度和策略。项目内已有动态后端和 Wasm 策略也作为约束样本。统计只描述本目录，不能外推全仓或线上频率。
+  - **定位** · 路径以同级仓库为准，AcTrail 省略 `AcTrail/crates/`，箭头串联调用方、契约或实现。链接指向本仓库。01–05 为业务目标，06–07 为可独立复用的基础能力。
+    - xiaoO · `X/` 表示 `xiaoO/crates/`，`G/` 表示 `xiaoO/apps/shared/src/`。
+    - RAM-A · `M/` 表示 `RAM-A/ram-a-mem/crates/`，`K/` 表示 `RAM-A/ram-a-kv/crates/`，`N/` 表示 `RAM-A/ram-a-kv/actrail-kv/crates/`。
+  - **勾选口径** · 每个细分目标只计一次。父级分别汇总三个维度，分母为适用目标数。
+    - 迁移 · A 可直接表达，B 有保留所述语义的改写路径。C 仅有损替代，D 当前边界无满足方案，待确认表示关键约束仍缺证据。只勾 A、B，B 仍需独立验证。
+    - 组合 · 数据表示、业务策略与异步执行分别计数。02.03.01 的向量配对即使可迁移，仍须核查 04.03.04 的分批等待和进度通知。B 只适用于该项列出的约束。
+    - 功能 · 有覆盖完整目标的动态库测试、可运行示例或带[跨实现校验](../../benchmark/run/sampling.py#L44)的宿主才勾选。业务目标需同时验证组合约束。这里只索引已有证据。
+    - 性能 · 计时覆盖目标操作才勾选。代表漂移表示将局部测例外推至该目标时遗漏关键工作。仅判定正确性或留在宿主的纯本地操作排除出性能分母。外推风险按目标计数，一项可关联多个测例。
+    - 计量限制 · [单 CPU 采样](../../benchmark/run/sampling.py#L37)不能证明并发扩展性。[混合记录](../../benchmark/cases/complex_value_calls/README.md#mixed-record-sizes)按组合均衡，未按样本项目流量加权。峰值 RSS 包含准备阶段，借用调用耗时不含预制记录转换。
+  - **反查** · [正式测例](../../benchmark/cases/)共 11 组 46 项。06–07 索引 22 个通用变体，01–05 另关联 [24 个业务原子操作](../../benchmark/cases/business_operations/README.md)，其中 23 个有 TraitPort 数据。操作通过不代表整组通过。
+- **01 启动装配与退出** · 4 子类 · 15 项 · 迁移 9/15 · 功能 2/15 · 性能 2/15 · 外推风险 9
+  - **01.01 同一宿主按组装配检查点后端** · 4 项 · 迁移 3/4 · 功能 1/4 · 性能 1/4 · 外推风险 2
+    - 01.01.01 同一接口可同时加载多份实现，按来源调用各自工厂 · AcTrail · `apps/daemon/src/services/checkpoint/service.rs:82` → `core/checkpoint/src/factory.rs:22` → `core/checkpoint/src/backends/dynamic.rs:17` <a name="req-01.01.01"></a>
+      - [x] 迁移 · A · 每个路径各持有一份 Library 和绑定，独立创建对象，仅评估来源选择 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)
+      - [x] 功能 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)
+      - [x] 性能 · 选择一库或两库至首次有序结果 · [assemble_single](../../benchmark/cases/business_operations/assemble_single/case.toml)、[assemble_pair](../../benchmark/cases/business_operations/assemble_pair/case.toml)
+    - 01.01.02 启动时先验证整组选择及作用域，只按配置顺序创建选中实例 · AcTrail · `core/checkpoint/src/coordinator/jobs/launch.rs:21` → `core/checkpoint/src/factory.rs:42` → `core/checkpoint/src/backends/dynamic.rs:34` <a name="req-01.01.02"></a>
+      - [x] 迁移 · B · 宿主先拒绝空集、重复项、未知项和作用域冲突，再为选中对象传入运行配置与可选路径，显式初始化返回错误，限同线程 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 四库链固定下游，缺配置校验和按需创建 · [four_plugins_packed_input](../../benchmark/cases/plugin_chain_calls/four_plugins_packed_input/crates/traitport/host/src/main.rs)
+    - 01.01.03 组内连接失败只断开已连接项，快照失败删除已完成项 · AcTrail · `core/checkpoint/src/backends/composite.rs:149` → `core/checkpoint/src/backends/composite.rs:164` <a name="req-01.01.03"></a>
+      - [x] 迁移 · B · 宿主按来源记录成功实例和快照编号，失败时按相同次序补偿并保留原错 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少多库部分成功后的补偿计量
+    - 01.01.04 同一跟踪串行处理，空闲后新工作线程可继续使用原后端 · AcTrail · `core/checkpoint/src/coordinator/mod.rs:102` → `core/checkpoint/src/coordinator/scheduler.rs:83` → `core/checkpoint/src/coordinator/scheduler.rs:165` → `contracts/checkpoint/src/backend.rs:30` <a name="req-01.01.04"></a>
+      - [ ] 迁移 · 待确认 · 调度器共享工厂并保存可转移的后端，值代理限当前线程。固定工作线程代管是候选，尚缺跨任务保序和退出证明 · [对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 单线程对象集合没有工作线程交接 · [four_implementations](../../benchmark/cases/random_object_calls/four_implementations/crates/traitport/host/src/main.rs)
+  - **01.02 应用选择与初始化** · 4 项 · 迁移 1/4 · 功能 0/4 · 性能 0/4 · 外推风险 3
+    - 01.02.01 按配置启用可选服务并回传写入端口 · AcTrail · `apps/daemon/src/bin/actraild/entry.rs:98` → `apps/daemon/src/startup/bootstrap.rs:126` → `apps/daemon/src/startup/bootstrap.rs:201` <a name="req-01.02.01"></a>
+      - [ ] 迁移 · 待确认 · 配置可留在宿主，跨库注入的共享提交端口缺少并发契约 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)、[对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 只测一次打开和绑定，未创建依赖图 · [open_and_bind](../../benchmark/cases/library_loading/open_and_bind/crates/traitport/host/src/main.rs)
+    - 01.02.02 逐实例决定启动失败时退出或继续，再恢复注册 · AcTrail · `apps/daemon/src/bin/actraild/entry.rs:188` → `apps/daemon/src/bin/actraild/entry.rs:537` → `apps/daemon/src/bin/actraild/entry.rs:619` <a name="req-01.02.02"></a>
+      - [x] 迁移 · B · 宿主按清单逐库绑定，创建后显式初始化并处理返回错误，再恢复注册，范围限可返回的错误 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 无部分失败和恢复路径 · [open_and_bind](../../benchmark/cases/library_loading/open_and_bind/crates/traitport/host/src/main.rs)
+    - 01.02.03 向决策器注入多种可选共享服务和授权 · AcTrail · `apps/daemon/src/services/attach/plugins.rs:199` → `apps/daemon/src/services/attach/plugins.rs:629` <a name="req-01.02.03"></a>
+      - [ ] 迁移 · 待确认 · 需跨调用持有多路 Arc 服务并保留权限检查，作用域回调仅能覆盖部分交互 · [回调作用域](../../crates/traitport/src/callback.rs#L18)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 二选一回调没有服务授权或共享所有权 · [branching](../../benchmark/cases/host_callback_calls/branching/crates/traitport/host/src/main.rs)
+    - 01.02.04 保留只允许 Wasm 的决策器执行边界 · AcTrail · `apps/daemon/src/services/attach/plugins.rs:629` → `apps/daemon/src/services/attach/plugins.rs:648` <a name="req-01.02.04"></a>
+      - [ ] 迁移 · D · 可信本机库不能单独提供该隔离边界，保留 Wasm 执行器才可维持原策略 · [信任边界](../../docs/safety/README.md)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少隔离与授权执行测例
+  - **01.03 回滚与释放** · 3 项 · 迁移 2/3 · 功能 0/3 · 性能 0/3 · 外推风险 2
+    - 01.03.01 注册失败撤销，移除实例前排空在途工作 · AcTrail · `apps/daemon/src/services/attach/plugins.rs:183` → `apps/daemon/src/services/attach/plugins.rs:353` <a name="req-01.03.01"></a>
+      - [ ] 迁移 · 待确认 · 要求实例、通道和持久注册共同收敛，库借用只约束本地生命周期 · [库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 仅更换存活对象，未排空或注销服务 · [mixed_lifetime_replacement](../../benchmark/cases/object_lifecycle/mixed_lifetime_replacement/crates/traitport/host/src/main.rs)
+    - 01.03.02 顺序关停多个服务，继续清理并返回首错 · AcTrail · `apps/daemon/src/bin/actraild/entry.rs:251` → `apps/daemon/src/startup/bootstrap.rs:337` <a name="req-01.03.02"></a>
+      - [x] 迁移 · B · 宿主顺序执行显式关闭方法，保存第一个返回错误，最后释放对象和库 · [结果编码](../../crates/traitport/src/value/implementations.rs#L192)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少多服务关闭失败路径
+    - 01.03.03 失败后只允许重试断开，释放残留快照 · AcTrail · `contracts/checkpoint/src/backend.rs:50` → `core/checkpoint/src/backends/composite.rs:244` <a name="req-01.03.03"></a>
+      - [x] 迁移 · B · 插件保留残余资源，宿主仅重试失败实例，线程转移另计 · [结果编码](../../crates/traitport/src/value/implementations.rs#L192)、[接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 析构不返回可重试的关闭结果 · [create_call_drop_owned_fields](../../benchmark/cases/object_lifecycle/create_call_drop_owned_fields/crates/traitport/host/src/main.rs)
+  - **01.04 按来源发现与恢复** · 4 项 · 迁移 3/4 · 功能 1/4 · 性能 1/4 · 外推风险 2
+    - 01.04.01 异步发现多来源工具，聚合为共享注册表 · xiaoO · `G/gateway/tool_assembly.rs:385` → `X/tool/src/framework/registry/builder.rs:28` <a name="req-01.04.01"></a>
+      - [ ] 迁移 · 待确认 · 发现任务需要跨等待点访问来源，完成后还要保留执行器和库的持有关系 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 固定四库没有远端发现和共享注册表 · [four_implementations](../../benchmark/cases/random_object_calls/four_implementations/crates/traitport/host/src/main.rs)
+    - 01.04.02 拒绝重名或规格与执行器标识不一致的工具 · xiaoO · `X/tool/src/framework/registry/builder.rs:28` → `X/tool/src/framework/registry/builder.rs:68` <a name="req-01.04.02"></a>
+      - [x] 迁移 · B · 宿主接收带 ID 和名称的规格及执行器描述，校验后才注册，发现与执行另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 接口签名匹配没有检查业务标识冲突 · [open_and_bind](../../benchmark/cases/library_loading/open_and_bind/crates/traitport/host/src/main.rs) · 局部操作 [tool_registry](../../benchmark/cases/business_operations/tool_registry/case.toml)
+    - 01.04.03 按事件名查找处理器并在调用前拒绝未知类型或缺失必填字段 · RAM-A · `K/ram-a-kv/src/event_registry.rs:64` → `K/ram-a-kv/src/api.rs:112` <a name="req-01.04.03"></a>
+      - [x] 迁移 · B · 宿主保留名称到实例和必填字段的映射，先检查载荷再分派 · [值契约](../../crates/traitport/src/value/mod.rs#L54)
+      - [x] 功能 · 名称查找、未知类型与缺字段拒绝 · [event_dispatch](../../benchmark/cases/business_operations/event_dispatch/case.toml)
+      - [x] 性能 · 名称查找、未知类型与缺字段拒绝 · [event_dispatch](../../benchmark/cases/business_operations/event_dispatch/case.toml)
+    - 01.04.04 重启时按休眠标志恢复会话图与轮次，重新计算共享引用数 · RAM-A · `K/ram-a-kv/src/api.rs:149` → `K/ram-a-kv/src/session_store.rs:248` → `K/ram-a-kv/src/main.rs:225` <a name="req-01.04.04"></a>
+      - [x] 迁移 · B · 同步存储端传递图和轮次的可选记录，宿主跳过固定休眠项，恢复完成后重建计数 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少跨进程重启的持久化与恢复测量
+- **02 数据与接口契约** · 3 子类 · 12 项 · 迁移 8/12 · 功能 2/12 · 性能 2/12 · 外推风险 10
+  - **02.01 输入与修改** · 6 项 · 迁移 5/6 · 功能 2/6 · 性能 2/6 · 外推风险 4
+    - 02.01.01 按后端查询是否保留观测记录 · AcTrail · `recording/runtime/src/commit.rs:38` → `storage/core/src/backend.rs:105` → `storage/adapters/sqlite/src/backend.rs:119` → `storage/adapters/noop/src/backend.rs:93` <a name="req-02.01.01"></a>
+      - [x] 迁移 · A · 直接导出只读无参布尔方法，宿主保留原分支 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 连续带参计算未覆盖无参能力查询与后续分支 · [small_state](../../benchmark/cases/single_object_calls/small_state/crates/traitport/host/src/main.rs)
+    - 02.01.02 循环按需查询活跃数和积压标志 · AcTrail · `apps/daemon/src/services/live.rs:79` → `contracts/collector/instance/src/lib.rs:54` <a name="req-02.01.02"></a>
+      - [x] 迁移 · B · 导出两个只读标量方法，在实现内保留默认计算或覆盖逻辑 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 活跃、仅积压与空闲分支 · [drain_gate](../../benchmark/cases/business_operations/drain_gate/case.toml)
+      - [x] 性能 · 一次短路判断 · [drain_gate](../../benchmark/cases/business_operations/drain_gate/case.toml)
+    - 02.01.03 借用含有序映射和字节串的策略输入 · AcTrail · `core/ingest_runtime/src/policy_gate.rs:28` → `contracts/policy/evaluate/src/evaluate.rs:11` <a name="req-02.01.03"></a>
+      - [x] 迁移 · B · 按键序传递唯一键值对与原始字节，返回完整策略记录 · [值契约](../../crates/traitport/src/value/mod.rs#L54)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 预制字符串向量未计逐次映射转换 · [borrowed_single_argument](../../benchmark/cases/complex_value_calls/borrowed_single_argument/crates/traitport/host/src/main.rs) · 局部操作 [policy_map](../../benchmark/cases/business_operations/policy_map/case.toml)
+    - 02.01.04 借用一批含字符串集合的路径记录 · AcTrail · `recording/runtime/src/semantic/recorder.rs:36` → `contracts/semantic_action/src/model.rs:198` → `storage/adapters/sqlite/src/backend.rs:580` <a name="req-02.01.04"></a>
+      - [x] 迁移 · B · 为元素定义值契约，方法接收记录切片，保留批内次序和错误返回 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 标量前缀与单条嵌套记录均未覆盖记录切片 · [variable_length_1_to_256](../../benchmark/cases/slice_arguments/variable_length_1_to_256/crates/traitport/host/src/main.rs)、[borrowed_single_argument](../../benchmark/cases/complex_value_calls/borrowed_single_argument/crates/traitport/host/src/main.rs) · 局部操作 [record_batch](../../benchmark/cases/business_operations/record_batch/case.toml)
+    - 02.01.05 逐条移交事件所有权并返回写入错误 · AcTrail · `recording/runtime/src/observed.rs:165` → `storage/adapters/sqlite/src/backend.rs:243` <a name="req-02.01.05"></a>
+      - [x] 迁移 · B · 按值传递完整事件，显式编码变体和错误，宿主逐条处理结果 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [x] 功能 · 移交事件，逐项检查成功值或拒绝 ID · [event_move](../../benchmark/cases/business_operations/event_move/case.toml)
+      - [x] 性能 · 按值移交及错误返回，不含存储 I/O · [event_move](../../benchmark/cases/business_operations/event_move/case.toml)
+    - 02.01.06 同时借用命令、修改运行时并接收独占文件描述符 · AcTrail · `apps/daemon/src/service_host.rs:449` → `apps/daemon/src/services/attach/control/service.rs:228` <a name="req-02.01.06"></a>
+      - [ ] 迁移 · 待确认 · 须保留修改可见性，且成功和失败路径都只能关闭一次，传整数无法证明所有权 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[值接口](../../crates/traitport-macros/src/value/mod.rs#L33)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 两个只读参数缺少可变对象及资源移交 · [borrowed_multiple_arguments](../../benchmark/cases/complex_value_calls/borrowed_multiple_arguments/crates/traitport/host/src/main.rs)
+  - **02.02 返回值与视图** · 4 项 · 迁移 2/4 · 功能 0/4 · 性能 0/4 · 外推风险 4
+    - 02.02.01 区分查询命中、未找到和存储错误 · AcTrail · `apps/web/src/view/alerts.rs:41` → `storage/adapters/sqlite/src/backend.rs:541` <a name="req-02.02.01"></a>
+      - [x] 迁移 · B · 将视图和错误定义为值类型，保留 Result<Option<View>, Error> 三种结果 · [结果编码](../../crates/traitport/src/value/implementations.rs#L192)、[记录双库测试](../../examples/records/host/tests/loading.rs#L21)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 只生成成功报告 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+    - 02.02.02 返回包含四类集合的完整快照 · AcTrail · `contracts/store/snapshot/src/view.rs:12` → `storage/adapters/sqlite/src/backend.rs:998` <a name="req-02.02.02"></a>
+      - [x] 迁移 · B · 将各集合元素逐层定义为值记录并保留错误分支，租约另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 单一报告缺少异构事件集合和快照规模证据 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+    - 02.02.03 按遍历顺序返回输入快照中的引用集合 · AcTrail · `contracts/process/tree_snapshot/src/traversal.rs:11` <a name="req-02.02.03"></a>
+      - [ ] 迁移 · 待确认 · 仅见契约。若每项均来自输入，可返回索引后由宿主重建引用，尚需确认来源和重复项 · [值接口](../../crates/traitport-macros/src/value/mod.rs#L33)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 拥有结果无法证明引用身份 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+    - 02.02.04 借用嵌套事件片段并返回静态提供者标识 · AcTrail · `contracts/semantic_action/src/llm.rs:66` → `core/semantic_action_runtime/src/llm_pipeline/provider/registry/registry.rs:42` <a name="req-02.02.04"></a>
+      - [ ] 迁移 · C · 改传拥有的事件和标识可保留内容，丢失原始借用及静态引用保证 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 缺少多层借用和静态标识生命周期 · [borrowed_multiple_arguments](../../benchmark/cases/complex_value_calls/borrowed_multiple_arguments/crates/traitport/host/src/main.rs)
+  - **02.03 批量数值和关联数据** · 2 项 · 迁移 1/2 · 功能 0/2 · 性能 0/2 · 外推风险 2
+    - 02.03.01 按输入顺序匹配多段文本与浮点向量，拒绝返回数量不符 · RAM-A · `M/memory-core/src/manager.rs:150` → `M/memory-core/src/embedding.rs:34` → `M/memory-core/src/manager.rs:174` <a name="req-02.03.01"></a>
+      - [x] 迁移 · B · 用字符串切片与嵌套浮点向量表示一批，宿主先核对总数再按序配对，异步执行另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[记录双库测试](../../examples/records/host/tests/loading.rs#L21)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 单份整数报告未计多向量维度、批次和错配 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs) · 局部操作 [vector_batch](../../benchmark/cases/business_operations/vector_batch/case.toml)
+    - 02.03.02 跨调用保留响应，借给第二个库，再由来源库释放 · RAM-A · `N/sdk/rust/src/reporter/contracts/mod.rs:47` → `N/sdk/rust/src/loader/instance.rs:51` → `N/sdk/rust/src/loader/output.rs:26` → `N/sdk/rust/src/loader/output.rs:96` <a name="req-02.03.02"></a>
+      - [ ] 迁移 · 待确认 · 需要独立于实例持有来源库，跨线程只读共享并最终调用原释放函数。可跨卸载的拥有值不能证明这组约束 · [跨卸载测试](../../tests/host/tests/values.rs#L50)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 同轮销毁缺少跨库再借用和延迟释放 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+- **03 对象关系与资源生命周期** · 3 子类 · 10 项 · 迁移 5/10 · 功能 0/10 · 性能 0/9 · 外推风险 8
+  - **03.01 工厂与多态** · 3 项 · 迁移 1/3 · 功能 0/3 · 性能 0/3 · 外推风险 3
+    - 03.01.01 多组父接口共享同一个存储实例 · AcTrail · `storage/core/src/backend.rs:103` → `storage/adapters/sqlite/src/backend.rs:143` <a name="req-03.01.01"></a>
+      - [x] 迁移 · B · 同线程内保留完整后端，导出扁平方法集，宿主用同一代理实现各父接口，子对象另计 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[记录双库测试](../../examples/records/host/tests/loading.rs#L21)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 多方法同签名，未验证跨接口共享状态 · [many_methods](../../benchmark/cases/interface_scaling/many_methods/crates/traitport/host/src/main.rs)
+    - 03.01.02 返回独立持有且共用原连接和序列的分配器 · AcTrail · `apps/daemon/src/services/attach/factory.rs:145` → `storage/core/src/backend.rs:113` → `storage/adapters/sqlite/src/backend.rs:143` <a name="req-03.01.02"></a>
+      - [ ] 迁移 · 待确认 · 关联错误类型可固定，仍需子对象比工厂活得更久且不能另开连接 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 集合实例没有父子资源共享 · [one_implementation](../../benchmark/cases/random_object_calls/one_implementation/crates/traitport/host/src/main.rs)
+    - 03.01.03 选中提供者后产生可转移线程的有状态流解析器 · AcTrail · `core/semantic_action_runtime/src/llm_pipeline/provider/registry/registry.rs:42` → `contracts/semantic_action/src/llm.rs:96` → `core/semantic_action_runtime/src/llm_pipeline/stream/response/body.rs:160` <a name="req-03.01.03"></a>
+      - [ ] 迁移 · 待确认 · 须保留独立解析状态、逐事件观察、finish 与 Send，宿主装箱只证明本地多态 · [记录双库测试](../../examples/records/host/tests/loading.rs#L21)、[对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 递归对象未跨线程交接或结束流 · [one_plugin_recursive_instances](../../benchmark/cases/plugin_chain_calls/one_plugin_recursive_instances/crates/traitport/host/src/main.rs)
+  - **03.02 事务与租约** · 3 项 · 迁移 2/3 · 功能 0/3 · 性能 0/2 · 外推风险 2
+    - 03.02.01 从同一后端写入并消费事务对象提交或回滚 · AcTrail · `recording/runtime/src/commit.rs:54` → `recording/runtime/src/transaction.rs:10` → `storage/adapters/sqlite/src/transaction.rs:12` <a name="req-03.02.01"></a>
+      - [ ] 迁移 · 待确认 · 插件保留连接和事务，宿主消费代理是候选，尚缺错配拒绝、失败回滚及字典一致性证明 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[值接口](../../crates/traitport-macros/src/value/mod.rs#L33)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 创建和析构不保证同一事务中的多次写入 · [create_call_drop_owned_fields](../../benchmark/cases/object_lifecycle/create_call_drop_owned_fields/crates/traitport/host/src/main.rs) · 局部操作 [transaction_finish](../../benchmark/cases/business_operations/transaction_finish/case.toml)
+    - 03.02.02 宿主泛型处理写入结果，仅在提交失败时调用 FnOnce · AcTrail · `recording/runtime/src/transaction.rs:17` → `recording/runtime/src/commit.rs:101` <a name="req-03.02.02"></a>
+      - [x] 迁移 · B · 泛型和闭包均留在宿主，边界只返回具体提交结果，事务身份单列 · [结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 不适用 · 本地控制流没有独立跨库操作
+    - 03.02.03 取得租约后借读，读失败仍消费释放，保留双错 · AcTrail · `apps/view/src/storage/source.rs:110` → `contracts/store/snapshot/src/view.rs:20` → `storage/adapters/sqlite/src/backend.rs:998` <a name="req-03.02.03"></a>
+      - [x] 迁移 · B · 后端保存租约，宿主凭证保留来源、令牌、跟踪、用途和授予时间，读时借用、释放时消费，分别保留两次结果 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 单次构造与释放没有中间借读和双错 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+  - **03.03 能力发现与派生对象** · 4 项 · 迁移 2/4 · 功能 0/4 · 性能 0/4 · 外推风险 3
+    - 03.03.01 从同一后端借用多个子接口，按能力选择可选端口 · xiaoO · `X/agent-contracts/src/backend/contract.rs:20` → `G/gateway/permission_backend.rs:76` → `X/tool/src/invocation_context.rs:105` <a name="req-03.03.01"></a>
+      - [ ] 迁移 · 待确认 · 可用能力位与受父对象约束的宿主代理表示，尚需验证可选端口、包装层转发和共享生命周期 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[值接口](../../crates/traitport-macros/src/value/mod.rs#L33)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 多方法均在同一对象上，没有返回借用子接口 · [many_methods](../../benchmark/cases/interface_scaling/many_methods/crates/traitport/host/src/main.rs)
+    - 03.03.02 按具体存储类型启用专用检索，保留各自缺省策略 · RAM-A · `M/memory-core/src/store.rs:23` → `M/memory-core/src/manager.rs:628` → `M/memory-core/src/manager.rs:715` → `M/memory-core/src/sqlite_store.rs:140` <a name="req-03.03.02"></a>
+      - [x] 迁移 · B · 以显式能力查询代替 Any 下转。普通检索可扫描，图检索按配置返回空集或错误。异步执行另计 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少专用路径和回退路径的成本对照
+    - 03.03.03 按调用者过滤可见规格，短借用结束后仍能执行已构建的调用 · xiaoO · `G/gateway/session_runtime/factory.rs:114` → `X/agent-contracts/src/tool/registry.rs:6` → `X/tool/src/framework/registry/registry_impl.rs:124` → `X/tool/src/framework/call/builder.rs:46` <a name="req-03.03.03"></a>
+      - [ ] 迁移 · 待确认 · 过滤器只能短借用，派生调用需要保留解析后的参数及共享执行器，还须拒绝不可见工具 · [记录双库测试](../../examples/records/host/tests/loading.rs#L21)、[对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 创建普通实例未经历授权和所有权分离 · [create_call_drop_owned_fields](../../benchmark/cases/object_lifecycle/create_call_drop_owned_fields/crates/traitport/host/src/main.rs)
+    - 03.03.04 以组件身份区分抽取与核验缓存，命中时跳过对应调用 · RAM-A · `M/memory-mcp/src/service.rs:193` → `M/memory-pipeline/src/pipeline.rs:186` → `M/memory-pipeline/src/pipeline.rs:421` <a name="req-03.03.04"></a>
+      - [x] 迁移 · B · 宿主保留泛型管线和原缓存键，显式读取组件标识，未命中才转发。组件异步执行另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 固定调用链每次执行各阶段 · [four_plugins_scalar_input](../../benchmark/cases/plugin_chain_calls/four_plugins_scalar_input/crates/traitport/host/src/main.rs)
+- **04 回调、分发与并发** · 3 子类 · 10 项 · 迁移 4/10 · 功能 2/10 · 性能 1/10 · 外推风险 9
+  - **04.01 调用方向与捕获** · 2 项 · 迁移 1/2 · 功能 0/2 · 性能 0/2 · 外推风险 2
+    - 04.01.01 同步逐条传递结构化样本，借用闭包累积结果并报告访问数 · AcTrail · `core/resource_profiling/src/timeline/resource_timeline_reader.rs:49` → `core/resource_profiling/src/storage/database/sqlite/resource_storage_sqlite_backend.rs:156` <a name="req-04.01.01"></a>
+      - [x] 迁移 · B · 用字节切片传查询，TextVisitor 按序传递限量且无损编码的样本，宿主解码调用闭包，末帧带计数或错误，回调禁止展开 · [文本访问](../../crates/traitport/src/visitor.rs#L5)、[文本回调示例](../../examples/catalog/host/src/main.rs#L14)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 标量回调没有结构化逐条交付和借用累积 · [single](../../benchmark/cases/host_callback_calls/single/crates/traitport/host/src/main.rs) · 局部操作 [scan_all](../../benchmark/cases/business_operations/scan_all/case.toml)
+    - 04.01.02 由后台消费者保存可跨线程转移的 FnMut，延后轮询完成结果 · AcTrail · `export/adapters/otel_http/src/live_http.rs:268` → `core/plugin_system/src/observation.rs:133` → `apps/daemon/src/services/live/shutdown/exit_settle.rs:147` <a name="req-04.01.02"></a>
+      - [ ] 迁移 · 待确认 · 需要回调跨调用存活、可转移、结果只取一次，且完成前库仍有效 · [回调作用域](../../crates/traitport/src/callback.rs#L18)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 同步作用域不能代表后台刷新 · [single](../../benchmark/cases/host_callback_calls/single/crates/traitport/host/src/main.rs)
+  - **04.02 共享投递与调度** · 4 项 · 迁移 2/4 · 功能 1/4 · 性能 1/4 · 外推风险 3
+    - 04.02.01 工作完成后把结果和已释放项交给共享接收端，入队后唤醒 · AcTrail · `core/checkpoint/src/coordinator/scheduler.rs:178` → `core/checkpoint/src/coordinator/mod.rs:92` → `apps/daemon/src/services/checkpoint/completions.rs:71` <a name="req-04.02.01"></a>
+      - [x] 迁移 · B · 保留宿主调度器和共享接收端，插件同步返回完成记录，由宿主入队并唤醒，后端线程交接见 01.01.04 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 作用域内回调没有跨线程结果队列和唤醒 · [single](../../benchmark/cases/host_callback_calls/single/crates/traitport/host/src/main.rs)
+    - 04.02.02 按路由共享同一批数据，各消费者仅访问索引子集 · AcTrail · `core/plugin_system/src/sandbox_observation/publisher.rs:35` → `contracts/sandbox_plugin_delivery/src/publisher.rs:80` <a name="req-04.02.02"></a>
+      - [ ] 迁移 · C · 传递各自记录副本保留内容，但丢失同一 Arc 存储共享和按索引惰性访问 · [值契约](../../crates/traitport/src/value/mod.rs#L54)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 二选一没有共享批次的多路投递 · [branching](../../benchmark/cases/host_callback_calls/branching/crates/traitport/host/src/main.rs) · 局部操作 [route_batch](../../benchmark/cases/business_operations/route_batch/case.toml)
+    - 04.02.03 非阻塞投递并逐消费者区分接收、满队列和关闭 · AcTrail · `core/plugin_system/src/sandbox_observation/publisher.rs:51` → `core/plugin_system/src/sandbox_observation/publisher.rs:68` <a name="req-04.02.03"></a>
+      - [x] 迁移 · B · 将有界队列与指标留在分发器，按路由返回带计数的结果序列，批次共享另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)
+      - [x] 功能 · 逐路检查已收、队满与接收端关闭 · [try_send](../../benchmark/cases/business_operations/try_send/case.toml)
+      - [x] 性能 · 逐路检查已收、队满与接收端关闭 · [try_send](../../benchmark/cases/business_operations/try_send/case.toml)
+    - 04.02.04 任务出队后复查实例活性并按时限执行 · AcTrail · `apps/daemon/src/services/command_control/service.rs:428` → `apps/daemon/src/services/command_control/worker.rs:94` <a name="req-04.02.04"></a>
+      - [ ] 迁移 · 待确认 · 需确认任务持有期间的实例失效、时限和卸载顺序，线程本地对象不能直接随任务移动 · [对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 替换对象时没有在途工作 · [mixed_lifetime_replacement](../../benchmark/cases/object_lifecycle/mixed_lifetime_replacement/crates/traitport/host/src/main.rs)
+  - **04.03 异步调用与任务调度** · 4 项 · 迁移 1/4 · 功能 1/4 · 性能 0/4 · 外推风险 4
+    - 04.03.01 共享处理器借用请求和运行上下文，等待结束后返回独立结果 · xiaoO · `X/agent-contracts/src/tool/executor.rs:8` → `X/tool/src/impl/mcp/executor.rs:32` ／ RAM-A · `K/ram-a-kv/src/event_registry.rs:49` → `K/ram-a-kv/src/api.rs:130` → `K/ram-a-kv/src/handlers/turn_start.rs:42` <a name="req-04.03.01"></a>
+      - [ ] 迁移 · 待确认 · 接口不直接接收 async 方法。改为操作句柄仍需证明等待期间的借用、并发调用与任务释放 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[值接口](../../crates/traitport-macros/src/value/mod.rs#L33)、[对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 两个借用只在同步调用栈内存活 · [borrowed_multiple_arguments](../../benchmark/cases/complex_value_calls/borrowed_multiple_arguments/crates/traitport/host/src/main.rs) · 仅静态与 dyn-loader [async_borrow](../../benchmark/cases/business_operations/async_borrow/case.toml)
+    - 04.03.02 按整批副作用决定串行或并发，保留构建失败的原序位 · xiaoO · `X/core/src/tool_exec.rs:57` → `X/core/src/tool_exec.rs:164` → `X/core/src/tool_exec.rs:326` <a name="req-04.03.02"></a>
+      - [ ] 迁移 · 待确认 · 宿主可保留调度，但仍要验证并发等待、原序重组及整批取消，不假设并发等于多线程 · [批处理与折叠](../../crates/traitport-macros/src/lib.rs#L42)、[接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 递归串行调用没有并发汇合 · [one_plugin_recursive_instances](../../benchmark/cases/plugin_chain_calls/one_plugin_recursive_instances/crates/traitport/host/src/main.rs) · 局部操作 [effect_plan](../../benchmark/cases/business_operations/effect_plan/case.toml)
+    - 04.03.03 阻塞调用送到专属运行时线程，独立应答，关闭时等待退出 · RAM-A · `N/sdk/native/runtime/src/boundary.rs:30` → `N/sdk/native/runtime/src/worker.rs:41` → `N/sdk/native/runtime/src/worker.rs:106` <a name="req-04.03.03"></a>
+      - [x] 迁移 · B · 线程和请求应答通道由插件持有，宿主调用同步值方法，显式关闭发送端并等待线程退出，限代理留在原线程 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [x] 功能 · 插件线程独立应答，析构时关闭并等待退出 · [worker_reply](../../benchmark/cases/business_operations/worker_reply/case.toml)
+      - [ ] 性能 · 代表漂移 · 预绑定本地调用未计入排队、唤醒和退出 · [small_state](../../benchmark/cases/single_object_calls/small_state/crates/traitport/host/src/main.rs) · 局部操作 [worker_reply](../../benchmark/cases/business_operations/worker_reply/case.toml)
+    - 04.03.04 按批等待向量计算，每批成功后驱动可变进度回调 · RAM-A · `M/memory-bench/src/main.rs:851` → `M/memory-core/src/manager.rs:228` → `M/memory-core/src/manager.rs:275` <a name="req-04.03.04"></a>
+      - [ ] 迁移 · 待确认 · 分块和 FnMut 可保留在宿主，异步批次失败时不能误报完成，等待与取消尚未验证 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[回调作用域](../../crates/traitport/src/callback.rs#L18)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 同步标量回调没有等待和分批进度 · [single](../../benchmark/cases/host_callback_calls/single/crates/traitport/host/src/main.rs) · 局部操作 [batch_progress](../../benchmark/cases/business_operations/batch_progress/case.toml)
+- **05 分阶段操作与事件循环** · 4 子类 · 16 项 · 迁移 10/16 · 功能 1/16 · 性能 1/16 · 外推风险 10
+  - **05.01 等待与推进** · 4 项 · 迁移 1/4 · 功能 0/4 · 性能 0/4 · 外推风险 2
+    - 05.01.01 通过关联类型区分等待与就绪，消费旧操作后可再次等待 · AcTrail · `core/attach_runtime/src/operation.rs:104` → `core/attach_runtime/src/operation.rs:122` → `contracts/collector/instance/src/preparation.rs:42` <a name="req-05.01.01"></a>
+      - [x] 迁移 · B · 将关联类型固化为宿主两种凭证，插件保管操作，以带标签结果返回下一凭证或错误，取消时释放仍待验证 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少多轮非阻塞推进
+    - 05.01.02 等待期间放弃操作时释放资源，失败不改变现有绑定 · AcTrail · `contracts/collector/instance/src/preparation.rs:23` → `contracts/collector/instance/src/preparation.rs:40` → `apps/daemon/src/services/tls_sync/launch.rs:42` <a name="req-05.01.02"></a>
+      - [ ] 迁移 · 待确认 · 销毁宿主凭证时需同步撤销插件侧待办，且不能提前关闭仍被轮询的描述符 · [库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 普通实例析构不包含撤销在途操作 · [create_call_drop_owned_fields](../../benchmark/cases/object_lifecycle/create_call_drop_owned_fields/crates/traitport/host/src/main.rs)
+    - 05.01.03 调用期间维持探针文件固定，借出的计划限时有效 · AcTrail · `core/attach_runtime/src/operation.rs:141` → `contracts/collector/instance/src/preparation.rs:31` → `contracts/collector/instance/src/lib.rs:65` <a name="req-05.01.03"></a>
+      - [ ] 迁移 · 待确认 · 仅复制计划无法维持底层文件，需证明跨组件绑定期间所有者存活及失败释放 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 借用预制记录未涉及外部资源存活 · [borrowed_single_argument](../../benchmark/cases/complex_value_calls/borrowed_single_argument/crates/traitport/host/src/main.rs)
+    - 05.01.04 事件循环借用就绪描述符并按超时排空 · AcTrail · `apps/daemon/src/socket_loop.rs:90` → `apps/daemon/src/service_host.rs:73` → `apps/daemon/src/services/attach/control/service.rs:237` <a name="req-05.01.04"></a>
+      - [ ] 迁移 · 待确认 · 需保证注册到撤销期间描述符存活且宿主不关闭，不能按独占描述符处理 · [库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少事件注册、超时与撤销 · 局部操作 [poll_ready](../../benchmark/cases/business_operations/poll_ready/case.toml)
+  - **05.02 完成与恢复** · 2 项 · 迁移 2/2 · 功能 0/2 · 性能 0/2 · 外推风险 1
+    - 05.02.01 停止单个跟踪时交还尾批，失败保留待取结果且不影响其他跟踪 · AcTrail · `apps/daemon/src/services/live/shutdown/service.rs:504` → `contracts/collector/instance/src/lib.rs:38` <a name="req-05.02.01"></a>
+      - [x] 迁移 · B · 队列及按跟踪区分的状态留在原实例，成功移动批次，失败返回错误并保留队列 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 每次生成新报告没有尾批保留与重试 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+    - 05.02.02 按票据延期应答，到期或被替换时仍结算旧请求 · AcTrail · `apps/daemon/src/service_host.rs:344` → `apps/daemon/src/services/live/shutdown/exit_settle.rs:82` <a name="req-05.02.02"></a>
+      - [x] 迁移 · B · 宿主管理票据、时限与替换，插件按票据返回进度值，后台回调另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少延期应答及替换后的旧票结算
+  - **05.03 流式消费与取消** · 5 项 · 迁移 2/5 · 功能 1/5 · 性能 1/5 · 外推风险 2
+    - 05.03.01 跨等待点借用分块回调，重试前清空旧增量，另行返回最终结果 · xiaoO · `X/agent-contracts/src/llm/provider.rs:22` → `X/llm-client/src/factory/wrapper.rs:634` → `X/llm-client/src/providers/openai_family.rs:342` <a name="req-05.03.01"></a>
+      - [ ] 迁移 · 待确认 · 须让回调在请求结束前有效，并保留重置、增量和最终结果的先后关系 · [回调作用域](../../crates/traitport/src/callback.rs#L18)、[接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 作用域回调没有异步重试和清空事件 · [single](../../benchmark/cases/host_callback_calls/single/crates/traitport/host/src/main.rs) · 局部操作 [stream_reset](../../benchmark/cases/business_operations/stream_reset/case.toml)
+    - 05.03.02 分别限制首块与后续空闲等待，区分超时、传输错误和流结束 · xiaoO · `X/agent-contracts/src/llm/provider.rs:17` → `X/llm-client/src/providers/openai_family.rs:289` → `X/llm-client/src/request_policy.rs:290` <a name="req-05.03.02"></a>
+      - [x] 迁移 · B · 保留提供者内部的传输层计时，跨库传递带标签结果，不以解析回调间隔判超时。跨库异步交付另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少传输进度和解析事件错位的测量 · 局部操作 [stream_deadline](../../benchmark/cases/business_operations/stream_deadline/case.toml)
+    - 05.03.03 确认发送后才打开异步读取器，区分打开失败和中途失败 · xiaoO · `X/agent-contracts/src/backend/types/exported_file.rs:17` → `X/operation_backend/src/backends/local/export.rs:28` → `X/tool/src/impl/builtin/send_file/executor/backend.rs:139` <a name="req-05.03.03"></a>
+      - [ ] 迁移 · 待确认 · 元数据、共享文件句柄和独立 AsyncRead 生命周期不同，提前读完整文件会改变取消和错误发生时机 · [对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)、[库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 一次返回完整报告没有延迟打开或分段读取 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+    - 05.03.04 扫描开始先通知就绪，逐行交付，接收端可要求立即停止 · RAM-A · `N/storage/src/backends/sqlite/mod.rs:57` → `N/storage/src/backends/sqlite/loader.rs:162` → `N/storage/plugins/sqlite/src/store/mod.rs:141` <a name="req-05.03.04"></a>
+      - [x] 迁移 · B · 用 [ByteVisitor](../../crates/traitport/src/visitor.rs) 同步传行，本协议保留空切片通知就绪。宿主可留存解码错误并返回 false，生产者须逐次检查并立即停止。
+      - [x] 功能 · 就绪时拒绝或在第七行停止，检查交付数量 · [scan_stop](../../benchmark/cases/business_operations/scan_stop/case.toml)
+      - [x] 性能 · 就绪后逐行交付至第七行，不含数据库解码 · [scan_stop](../../benchmark/cases/business_operations/scan_stop/case.toml)
+    - 05.03.05 取消传到工具传输层，取消后不写失败事件和对话结果 · xiaoO · `X/tool/src/impl/mcp/executor.rs:32` → `X/tool/src/framework/call/call_impl/lifecycle.rs:72` → `X/core/src/tool_exec.rs:326` <a name="req-05.03.05"></a>
+      - [ ] 迁移 · 待确认 · 须关联请求、取消令牌、事件和记录，处理完成与取消同时发生的情况 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[回调作用域](../../crates/traitport/src/callback.rs#L18)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 缺少请求在途取消和观察者一致性测例
+  - **05.04 失败策略与分阶段结果** · 5 项 · 迁移 5/5 · 功能 0/5 · 性能 0/5 · 外推风险 5
+    - 05.04.01 工具执行前可改写或拒绝，执行后可变换，失败可恢复 · xiaoO · `X/tool/src/framework/call/call_impl/hooks.rs:80` → `X/tool/src/framework/call/call_impl/hooks.rs:269` → `X/tool/src/framework/call/call_impl/hooks.rs:445` <a name="req-05.04.01"></a>
+      - [x] 迁移 · B · 宿主保留阶段顺序与短路规则，用带标签值区分改写、拒绝和恢复，挂起和异步调度另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 四层标量调用未覆盖短路与恢复 · [four_plugins_scalar_input](../../benchmark/cases/plugin_chain_calls/four_plugins_scalar_input/crates/traitport/host/src/main.rs) · 局部操作 [hook_switch](../../benchmark/cases/business_operations/hook_switch/case.toml)
+    - 05.04.02 重排失败按配置恢复原候选前 K 项或传播错误 · RAM-A · `M/memory-core/src/manager.rs:602` → `M/memory-core/src/rerank.rs:115` <a name="req-05.04.02"></a>
+      - [x] 迁移 · B · 宿主保留原序候选，插件返回重排结果或错误，宿主按配置裁剪和降级，异步执行另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 成功返回报告未计候选副本和降级分支 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+    - 05.04.03 预取与驱逐按响应状态标记降级，成功后才确认投递或驱逐数量 · RAM-A · `K/manager-core/src/manager.rs:168` → `K/manager-core/src/manager.rs:267` → `K/manager-core/src/backend/mod.rs:48` <a name="req-05.04.03"></a>
+      - [x] 迁移 · B · 将响应状态与是否收到应答同时返回，宿主分别计算计划量和实际完成量，异步执行另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 标量切片没有路由、应答与降级状态 · [variable_length_1_to_256](../../benchmark/cases/slice_arguments/variable_length_1_to_256/crates/traitport/host/src/main.rs) · 局部操作 [cache_ack](../../benchmark/cases/business_operations/cache_ack/case.toml)
+    - 05.04.04 默认逐条写入，特定后端覆盖为单事务批量写入 · RAM-A · `M/memory-core/src/store.rs:22` → `M/memory-core/src/sqlite_store.rs:160` <a name="req-05.04.04"></a>
+      - [x] 迁移 · B · 显式导出整批值方法，插件内保留默认循环或事务覆盖，宿主不拆分批次，异步执行另计 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 单记录读取不覆盖批量写入的原子性 · [borrowed_single_argument](../../benchmark/cases/complex_value_calls/borrowed_single_argument/crates/traitport/host/src/main.rs) · 局部操作 [atomic_batch](../../benchmark/cases/business_operations/atomic_batch/case.toml)
+    - 05.04.05 挂起时保留令牌与调用身份，暂缓写入工具结果 · xiaoO · `X/tool/src/framework/call/call_impl/lifecycle.rs:76` → `X/core/src/tool_exec.rs:235` → `X/core/src/tool_exec.rs:475` <a name="req-05.04.05"></a>
+      - [x] 迁移 · B · 用明确变体表示完成、失败与挂起，宿主按调用编号保存令牌并延后插入消息，限挂起时的输出约束 · [值契约](../../crates/traitport/src/value/mod.rs#L54)、[结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [ ] 功能 · 缺少完整场景验证
+      - [ ] 性能 · 代表漂移 · 一次性结果没有挂起和延后记录 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+- **06 通用对照 · 绑定与对象** · 2 子类 · 10 项 · 迁移 10/10 · 功能 10/10 · 性能 6/8 · 外推风险 0
+  - **06.01 装载与接口匹配** · 4 项 · 迁移 4/4 · 功能 4/4 · 性能 1/3 · 外推风险 0
+    - 06.01.01 打开单个可信库并成功绑定，不含实例创建
+      - [x] 迁移 · A · 按所列接口直接调用 · [库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [x] 功能 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)
+      - [x] 性能 · [open_and_bind](../../benchmark/cases/library_loading/open_and_bind/crates/traitport/host/src/main.rs)
+    - 06.01.02 绑定时拒绝接收者、参数或嵌套字段不匹配
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · [拒绝不兼容绑定](../../tests/host/tests/loading.rs#L130)、[嵌套字段拒绝测试](../../examples/records/host/tests/loading.rs#L101)
+      - [ ] 性能 · 不适用 · 只判定能否在创建前拒绝
+    - 06.01.03 按外部参数顺序串联多条计价规则
+      - [x] 迁移 · A · 按所列接口直接调用 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)
+      - [x] 功能 · [多库计价](../../examples/pricing/host/src/lib.rs#L6)
+      - [ ] 性能 · 缺少宿主按配置数量逐个应用规则的计时
+    - 06.01.04 宿主通过泛型、借用 dyn 和 Box 调用同一接口的代理
+      - [x] 迁移 · A · 按所列接口直接调用 · [记录双库测试](../../examples/records/host/tests/loading.rs#L21)
+      - [x] 功能 · [记录双库测试](../../examples/records/host/tests/loading.rs#L21)
+      - [ ] 性能 · 缺少三种宿主调用方式的对照
+  - **06.02 分派与对象状态** · 6 项 · 迁移 6/6 · 功能 6/6 · 性能 5/5 · 外推风险 0
+    - 06.02.01 预绑定单对象，连续调用小状态和大状态标量方法
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [small_state](../../benchmark/cases/single_object_calls/small_state/crates/traitport/host/src/main.rs)、[large_state](../../benchmark/cases/single_object_calls/large_state/crates/traitport/host/src/main.rs)
+    - 06.02.02 按索引随机调用单实现或四实现的对象集合
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [one_implementation](../../benchmark/cases/random_object_calls/one_implementation/crates/traitport/host/src/main.rs)、[four_implementations](../../benchmark/cases/random_object_calls/four_implementations/crates/traitport/host/src/main.rs)
+    - 06.02.03 在多对象上切换同签名的标量加文本方法
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [many_methods](../../benchmark/cases/interface_scaling/many_methods/crates/traitport/host/src/main.rs)
+    - 06.02.04 创建带私有拥有字段的实例、调用一次并销毁
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [create_call_drop_owned_fields](../../benchmark/cases/object_lifecycle/create_call_drop_owned_fields/crates/traitport/host/src/main.rs)
+    - 06.02.05 长寿命对象存活期间成组替换短寿命对象
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [mixed_lifetime_replacement](../../benchmark/cases/object_lifecycle/mixed_lifetime_replacement/crates/traitport/host/src/main.rs)
+    - 06.02.06 按来源调用和析构，拒绝超出库生命周期的借用
+      - [x] 迁移 · A · 按所列接口直接调用 · [库生命周期](../../crates/traitport/src/loader.rs#L38)
+      - [x] 功能 · [来源和析构](../../tests/host/tests/loading.rs#L58)、[借用编译检查](../../crates/traitport/src/loader.rs#L9)
+      - [ ] 性能 · 不适用 · 来源正确性及编译期约束
+- **07 通用对照 · 值传递与调用链** · 2 子类 · 11 项 · 迁移 11/11 · 功能 11/11 · 性能 8/11 · 外推风险 0
+  - **07.01 缓冲区与记录** · 7 项 · 迁移 7/7 · 功能 7/7 · 性能 5/7 · 外推风险 0
+    - 07.01.01 只读标量切片，固定长度及变长前缀
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [fixed_length_32](../../benchmark/cases/slice_arguments/fixed_length_32/crates/traitport/host/src/main.rs)、[variable_length_1_to_256](../../benchmark/cases/slice_arguments/variable_length_1_to_256/crates/traitport/host/src/main.rs)
+    - 07.01.02 就地修改借入的标量缓冲区
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 见下项的 [独立校验](../../benchmark/cases/slice_arguments/in_place_update/verify.py)
+      - [x] 性能 · [in_place_update](../../benchmark/cases/slice_arguments/in_place_update/crates/traitport/host/src/main.rs)
+    - 07.01.03 按编译期长度借用固定数组
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · [数组契约](../../tests/host/tests/arrays.rs#L37)
+      - [x] 性能 · [length_7](../../benchmark/cases/fixed_array_arguments/length_7/crates/traitport/host/src/main.rs)、[length_31](../../benchmark/cases/fixed_array_arguments/length_31/crates/traitport/host/src/main.rs)、[length_64](../../benchmark/cases/fixed_array_arguments/length_64/crates/traitport/host/src/main.rs)
+    - 07.01.04 借用一条预制混合规模记录，单参和拆分双参
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 准备阶段[逐字段校验](../../benchmark/cases/complex_value_calls/borrowed_single_argument/crates/traitport/host/src/verification.rs)
+      - [x] 性能 · [borrowed_single_argument](../../benchmark/cases/complex_value_calls/borrowed_single_argument/crates/traitport/host/src/main.rs)、[borrowed_multiple_arguments](../../benchmark/cases/complex_value_calls/borrowed_multiple_arguments/crates/traitport/host/src/main.rs)
+    - 07.01.05 按请求产生混合规模报告，逐字段消费并当次释放
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 保留多个[独立报告并验证](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/verification.rs)
+      - [x] 性能 · [owned_result](../../benchmark/cases/complex_value_calls/owned_result/crates/traitport/host/src/main.rs)
+    - 07.01.06 移动嵌套值，卸载后仍能拆出、扩容和释放字段
+      - [x] 迁移 · A · 按所列接口直接调用 · [值契约](../../crates/traitport/src/value/mod.rs#L54)
+      - [x] 功能 · [跨卸载测试](../../tests/host/tests/values.rs#L50)
+      - [ ] 性能 · 缺少跨卸载长期持有与扩容的计量
+    - 07.01.07 独立传递 Option 和 Result，验证空值和错误分支
+      - [x] 迁移 · A · 按所列接口直接调用 · [结果编码](../../crates/traitport/src/value/implementations.rs#L192)
+      - [x] 功能 · [记录双库测试](../../examples/records/host/tests/loading.rs#L21)
+      - [ ] 性能 · 缺少成功、空值和错误分布
+  - **07.02 回调与嵌套** · 4 项 · 迁移 4/4 · 功能 4/4 · 性能 3/4 · 外推风险 0
+    - 07.02.01 同步访问多段借用文本，闭包捕获可变宿主状态
+      - [x] 迁移 · A · 按所列接口直接调用 · [文本访问](../../crates/traitport/src/visitor.rs#L5)
+      - [x] 功能 · [文本回调示例](../../examples/catalog/host/src/main.rs#L14)
+      - [ ] 性能 · 缺少文本逐项回调计时
+    - 07.02.02 作用域内同步回调宿主，再调用固定目标或二选一
+      - [x] 迁移 · A · 按所列接口直接调用 · [回调作用域](../../crates/traitport/src/callback.rs#L18)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [single](../../benchmark/cases/host_callback_calls/single/crates/traitport/host/src/main.rs)、[branching](../../benchmark/cases/host_callback_calls/branching/crates/traitport/host/src/main.rs)
+    - 07.02.03 预建四库嵌套调用，普通标量或打包到单个字的输入
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [four_plugins_scalar_input](../../benchmark/cases/plugin_chain_calls/four_plugins_scalar_input/crates/traitport/host/src/main.rs)、[four_plugins_packed_input](../../benchmark/cases/plugin_chain_calls/four_plugins_packed_input/crates/traitport/host/src/main.rs)
+    - 07.02.04 单库中沿多个递归实例传递固定数组
+      - [x] 迁移 · A · 按所列接口直接调用 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)
+      - [x] 功能 · 动态宿主调用与结果校验，见下项
+      - [x] 性能 · [one_plugin_recursive_instances](../../benchmark/cases/plugin_chain_calls/one_plugin_recursive_instances/crates/traitport/host/src/main.rs)

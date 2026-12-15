@@ -1,0 +1,6 @@
+title = "Transaction finish"
+iterations = 500000
+order = 42
+workload = "Business operations"
+variant = "Transaction finish"
+operation = "Begin on a persistent in-memory backend, stage a write and consume the token on commit or rollback. No durable I/O."

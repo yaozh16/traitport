@@ -1,0 +1,7 @@
+title = "Assemble single"
+iterations = 1
+order = 45
+workload = "Business operations"
+variant = "Assemble single"
+operation = "From a fresh process select 1 by ID, load only selected implementations and complete the first ordered request. Exclude process creation."
+fixed_iterations = true

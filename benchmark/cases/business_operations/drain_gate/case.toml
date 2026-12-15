@@ -1,0 +1,6 @@
+title = "Drain gate"
+iterations = 4000000
+order = 30
+workload = "Business operations"
+variant = "Drain gate"
+operation = "Read active count and consult pending only on zero. The second query sees both empty and pending queues."

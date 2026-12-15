@@ -1,0 +1,6 @@
+title = "Consume event"
+iterations = 160000
+order = 32
+workload = "Business operations"
+variant = "Consume event"
+operation = "Build and move one event with 8, 32, 128 or 512 bytes. Reject every eighth event with its ID."

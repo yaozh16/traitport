@@ -11,6 +11,7 @@ TraitPort/
 │   └── stock/README.md [x]             # Access instances by index in a plugin-owned collection
 ├── benchmark/
 │   └── cases/
+│       ├── business_operations/README.md [x] # Business requirements, measurement boundaries and available baselines
 │       ├── library_loading/
 │       │   ├── README.md [x] # Category purpose and variant index
 │       │   └── open_and_bind/README.md [x] # Workload and timing boundaries
@@ -64,6 +65,8 @@ TraitPort/
     │   ├── README.md [x]               # Interface generation, loading and dispatch for direct and value calls
     │   ├── arch.svg [x]                # Host, plugin and generated interface relationships
     │   ├── code-layout.md [x]          # Source tree, module responsibilities and benchmark layout
+    │   ├── coverage-layout.md [x]      # Migration targets, functional evidence and benchmark representativeness
+    │   ├── coverage-matrix.md [x]      # Business requirements, TraitPort capabilities and benchmark priorities
     │   └── doc-layout.md [x]           # Documentation tree and file purposes
     ├── development.md [x]              # Build and test the library and example workspaces
     └── performance/

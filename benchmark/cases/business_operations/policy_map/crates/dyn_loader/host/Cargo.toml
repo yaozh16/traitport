@@ -1,0 +1,13 @@
+[package]
+name = "benchmark_business_operations_policy_map_dyn_loader_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "business_operations_policy_map_dyn_loader_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+api = {package="benchmark_business_operations_policy_map_dyn_loader_interface",path="../interface"}

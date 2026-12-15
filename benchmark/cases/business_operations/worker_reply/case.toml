@@ -1,0 +1,6 @@
+title = "Worker round trip"
+iterations = 3000
+order = 40
+workload = "Business operations"
+variant = "Worker round trip"
+operation = "Send one message to a persistent thread, wait on a fresh reply channel. Spawn and shutdown outside timing."

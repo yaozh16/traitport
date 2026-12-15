@@ -49,6 +49,7 @@ pub enum Value {
     MutSlice(Ident),
     Array(Ident, usize),
     TextVisitor,
+    ByteVisitor,
     Callback,
     PairCallback,
     StateRegion,
@@ -158,9 +159,14 @@ impl Value {
                 "a borrowed argument must be &[scalar], &mut [scalar] or &[scalar; length]",
             ));
         }
-        if let Some(args) = carrier(ty, "TextVisitor") {
-            if args.is_empty() || carrier_lifetime(args).is_some_and(|l| l.ident == "_") {
-                return Ok(Self::TextVisitor);
+        for (name, value) in [
+            ("TextVisitor", Self::TextVisitor),
+            ("ByteVisitor", Self::ByteVisitor),
+        ] {
+            if let Some(args) = carrier(ty, name) {
+                if args.is_empty() || carrier_lifetime(args).is_some_and(|l| l.ident == "_") {
+                    return Ok(value);
+                }
             }
         }
         for (name, value) in [
@@ -276,6 +282,7 @@ impl Method {
                 Value::Array(t, n) => format!("&[{t};{n}]"),
                 Value::Scalar(t) => t.to_string(),
                 Value::TextVisitor => "traitport.text-visitor@1".to_owned(),
+                Value::ByteVisitor => "traitport.byte-visitor@1".to_owned(),
                 Value::Callback => "traitport.u64-callback@2".to_owned(),
                 Value::StateRegion => "traitport.state-region@1".to_owned(),
                 Value::PairCallback => "traitport.u64-pair-callback@1".to_owned(),

@@ -1,0 +1,6 @@
+title = "Policy field conversion"
+iterations = 60000
+order = 31
+workload = "Business operations"
+variant = "Policy field conversion"
+operation = "Pack a sorted map of 1, 4, 16 or 64 fields into length-prefixed bytes, then consume all bytes."

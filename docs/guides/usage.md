@@ -196,6 +196,18 @@ For two numeric registration parameters, implement `U64PairHandler` and use
 For text consumed only during one call, use `TextVisitor` as shown in the
 [catalog example](../../examples/catalog/README.md).
 
+For synchronous binary records, declare a native method such as
+`fn scan(&self, rows: traitport::ByteVisitor<'_>) -> usize`. The caller
+passes `traitport::ByteVisitor::new(&mut accept)`, where `accept` implements
+`FnMut(&[u8]) -> bool`. Each slice lives only for that invocation.
+The producer must stop when `rows.visit(bytes)` returns `false`. To report a
+decoding failure, save the error in the caller's closure and return `false`.
+A panic in the callback aborts the process.
+
+The [scan example](../../benchmark/cases/business_operations/scan_stop/crates/traitport/host/src/main.rs)
+reserves an empty slice for readiness. This convention belongs to that
+interface. Use a distinct tag if empty records are valid data.
+
 ## Pass complex owned data
 
 Declare interface records with `AbiOwned`, `repr(C)` and TraitPort's owning

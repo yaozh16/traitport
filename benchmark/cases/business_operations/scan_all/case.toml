@@ -1,0 +1,6 @@
+title = "Scan all rows"
+iterations = 100000
+order = 34
+workload = "Business operations"
+variant = "Scan all rows"
+operation = "Deliver a ready marker and 64 of 64 binary rows to a synchronous visitor. Include the stopping row."

@@ -1,0 +1,6 @@
+title = "Atomic batch override"
+iterations = 300000
+order = 53
+workload = "Business operations"
+variant = "Atomic batch override"
+operation = "Compare a prefix-preserving write and an atomic override on eight in-memory updates. Alternate success and failure at the fourth item. No durable I/O."

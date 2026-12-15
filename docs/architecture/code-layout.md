@@ -8,7 +8,7 @@ TraitPort/
 │   │   ├── src/
 │   │   │   ├── lib.rs [x]         # Public exports, plugin export macro and provider-selected heap alignment
 │   │   │   ├── abi.rs [x]         # Bootstrap directory, descriptor matching and documented borrowed wire views
-│   │   │   ├── visitor.rs [x]     # Synchronous host callbacks for borrowed UTF-8 text
+│   │   │   ├── visitor.rs [x]     # Synchronous visitors for borrowed text and stoppable byte streams
 │   │   │   ├── callback.rs [x]    # Scoped scalar callbacks and their capture ownership contracts
 │   │   │   ├── loader.rs [x]      # Native image ownership and bootstrap lookup
 │   │   │   ├── data/ [x]          # Stable owning strings and vectors, with an explicit allocation domain
@@ -79,6 +79,7 @@ TraitPort/
 └── benchmark/ [x]               # Plugin benchmark cases, comparison implementations and measurement scripts
     ├── Cargo.toml [x]            # Build the benchmark crates together, using crates.io releases of Fidius, Stabby and abi_stable
     ├── cases/ [x]                # Workloads grouped by category and variant
+    │   ├── business_operations/ [x] # Isolated operations from application startup, event processing and streams
     │   ├── library_loading/ [x] # Open a plugin library and bind its interface.
     │   │   └── open_and_bind/ [x] # Time one library open and interface bind
     │   ├── interface_scaling/ [x] # Interface method counts and live object populations

@@ -1,0 +1,6 @@
+title = "Validate before dispatch"
+iterations = 600000
+order = 47
+workload = "Business operations"
+variant = "Validate before dispatch"
+operation = "Look up event names in a prepared host registry. Reject unknown events or missing required fields before calling a handler."
