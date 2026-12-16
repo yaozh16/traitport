@@ -9,8 +9,8 @@ mod word;
 use alloc::{string::String, vec::Vec};
 pub use automatic::{
     encode_scalar, native_field, send_reply, AutomaticMethod, AutomaticTable, BoundValue,
-    MethodBinding, MethodBindings, NativeType, ReplyMode, ScalarCall, ScalarTable, ValueBinding,
-    ValueBindings,
+    InlineCodec, InlineReply, MethodBinding, MethodBindings, NativeType, ReplyMode, ScalarCall,
+    ScalarTable, ValueBinding, ValueBindings,
 };
 pub use buffer::payload::{
     PayloadBinding, PayloadBuffer, PayloadCodec, PayloadKind, PayloadTable, StringPayloadBinding,
@@ -71,6 +71,10 @@ pub trait AbiValue: Sized {
     /// The width must be constant for the type and between zero and eight bytes inclusive.
     #[doc(hidden)]
     const SCALAR_RETURN: Option<(usize, fn(&Self) -> u64)> = None;
+
+    /// Tagged scalar return transport, negotiated independently of Rust layout.
+    #[doc(hidden)]
+    const INLINE_RETURN: Option<InlineCodec<Self>> = InlineCodec::scalar();
 
     /// Exact encoded length when cheaply known, including all wire prefixes.
     /// The provider may use this hint to size a fresh reply. Returning `None`

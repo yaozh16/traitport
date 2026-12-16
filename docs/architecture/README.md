@@ -63,6 +63,19 @@ codec can return its word directly. The native descriptor identifies both the
 argument representations and the reply prototype before the host restores a
 function pointer. Other results retain the native or encoded output protocol.
 
+For `Option` and `Result` trees with scalar leaves and at most 64 nested
+branches, compatible peers can return two words by value. One word holds
+the selected scalar. The other carries one bit per branch, starting with the
+outermost in the low bit. A set bit means `Some` or `Ok`. `None` ends the path
+with a zero payload. Each leaf retains its scalar codec and exact byte width.
+
+The `tagged-word-v1` descriptor records the tree in prefix order using `O`
+for an option, `R` for a result followed by its success and error subtrees,
+and a digit for a scalar width in bytes. For example, `Result<Option<u64>, u64>`
+uses `RO88`. An older peer or a different tree cannot match this prototype.
+The binding then uses the existing encoded entry. Neither endpoint depends
+on the compiler's enum layout.
+
 Methods with the same complete signature share a host dispatcher. Encoded
 fallback remains in a separate function so its allocation work does not enlarge
 the native call's stack frame. When a value method has at least one argument

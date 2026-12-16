@@ -146,6 +146,11 @@ impl Wire {
                     let word = unsafe { call(__traitport_state, #(#values),*) };
                     return <#result as ::traitport::AbiValue>::decode(&mut &word.to_le_bytes()[..width]);
                 }
+                if <#result as ::traitport::AbiValue>::INLINE_RETURN.is_some() {
+                    let call = unsafe { ::core::mem::transmute::<unsafe extern "C" fn(),
+                        unsafe extern "C" fn(*mut (), #(#types,)*) -> ::traitport::__private::InlineReply>(call) };
+                    return unsafe { call(__traitport_state, #(#values),*) }.decode::<#result>();
+                }
                 let call = unsafe { ::core::mem::transmute::<unsafe extern "C" fn(),
                     unsafe extern "C" fn(*mut (), #(#types,)* *mut (), ::traitport::__private::ReplyMode) -> ::core::primitive::u64>(call) };
                 let binding = __traitport_binding.automatic[__traitport_method].unwrap();

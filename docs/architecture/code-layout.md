@@ -14,12 +14,12 @@ TraitPort/
 │   │   │   ├── data/ [x]          # Stable owning strings and vectors, with an explicit allocation domain
 │   │   │   │   ├── mod.rs [x]     # Ordinary data container exports
 │   │   │   │   ├── allocation.rs [x] # System allocation domain, alignment and native identity
-│   │   │   │   ├── vector.rs [x]  # Owning stable vectors, iterator folds, internal storage moves and codec fallback
+│   │   │   │   ├── vector.rs [x]  # Owning stable vectors, reserved iterator writes, internal storage moves and codec fallback
 │   │   │   │   ├── string.rs [x]  # UTF-8 strings with inline short text and stable heap storage
 │   │   │   │   └── string/ [x]    # Three-word string storage
 │   │   │   │       ├── storage.rs [x] # Tagged inline bytes, heap ownership, growth returning the append address and native descriptor
 │   │   │   │       └── constants.rs [x] # Inline capacity and heap-length flag
-│   │   │   ├── value/automatic/ [x] # Native transport negotiation, shared bindings and provider state ownership
+│   │   │   ├── value/automatic/ [x] # Native transport negotiation, compact replies, shared bindings and provider state ownership
 │   │   │   │   └── binding.rs [x] # Compact object handles and separate native entry and fallback tables
 │   │   │   ├── value/buffer.rs [x] # Encoded reply ownership through Box::into_raw, an out-of-line reply writer and provider state destruction
 │   │   │   ├── value/ [x]        # Value and numeric slice encodings, sized reply buffers and plugin-owned byte and string payloads, fixed-width and word-sized requests, UTF-8 and record views, direct single views, method entries, scalar returns and borrowed reply views
@@ -47,7 +47,7 @@ TraitPort/
 │   │       ├── value/mod.rs [x] # Value interface definitions, compatible exports and object factories
 │   │       ├── value/automatic.rs [x] # Versioned native adapters and method negotiation
 │   │       ├── value/automatic/ [x] # Native call signatures and shared host dispatch
-│   │       │   ├── wire.rs [x] # Stable native argument representations
+│   │       │   ├── wire.rs [x] # Negotiated argument and reply representations
 │   │       │   └── dispatch.rs [x] # Shared dispatch for borrowed inputs and matching signatures, with separate codec fallbacks
 │   │       ├── value/derive/owned.rs [x] # Stable record layout and ownership derivation
 │   │       ├── generate.rs [x]    # Ordinary objects, bound slice calls, shared-table collections, borrowed mixed-origin bindings and owning bindings that record origins for destruction

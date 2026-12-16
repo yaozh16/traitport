@@ -39,75 +39,84 @@ Each operation isolates one part of a [business requirement](../../../docs/archi
 
 ## Measurements
 
-Run `20261216-021604-987167` on the working tree based on `1645b32`, 21 paired rounds pinned to CPU 0, order seed 712. Each row reports medians. CPU is ns per operation, including a whole scan or batch where applicable. The last column compares TraitPort to the lowest median among measured dynamic alternatives. Negative values favor TraitPort. The ± margin uses the runner's paired 95% bootstrap with 2,000 draws for that pair. Selection of the fastest reference adds uncertainty.
+Run `20261216-025300-981607` on the working tree based on `0644b1c`, 21 paired rounds pinned to CPU 0, order seed 712. Each row reports medians. CPU is ns per operation, including a whole scan or batch where applicable. The last column compares TraitPort to the lowest median among measured dynamic alternatives. Negative values favor TraitPort. The ± margin uses the runner's paired 95% bootstrap with 2,000 draws for that pair. Selection of the fastest reference adds uncertainty.
 
 | Operation | Static CPU | TraitPort CPU | dyn-loader CPU | C ABI CPU | TraitPort vs dynamic reference |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| assemble_pair | 1200.00 | 79130.00 | 114360.00 |  | -30.81% ± 2.70 pp (dyn-loader) |
-| assemble_single | 1100.00 | 44470.00 | 65430.00 |  | -32.03% ± 2.35 pp (dyn-loader) |
-| async_borrow | 32.07 |  | 56.49 |  |  |
-| atomic_batch | 4.59 | 5.69 | 6.77 |  | -15.96% ± 1.41 pp (dyn-loader) |
-| batch_progress | 1.68 | 5.67 | 6.67 |  | -14.97% ± 1.24 pp (dyn-loader) |
-| cache_ack | 19.90 | 64.05 | 20.90 |  | +206.47% ± 1.37 pp (dyn-loader) |
-| drain_gate | 0.76 | 2.77 | 2.77 |  | +0.04% ± 0.13 pp (dyn-loader) |
-| effect_plan | 5.19 | 15.60 | 17.85 |  | -12.57% ± 0.51 pp (dyn-loader) |
-| event_dispatch | 10.03 | 16.10 | 10.20 |  | +57.76% ± 1.87 pp (dyn-loader) |
-| event_move | 59.57 | 156.14 | 54.85 |  | +184.66% ± 2.71 pp (dyn-loader) |
-| hook_switch | 1.19 | 35.28 | 2.44 |  | +1344.02% ± 23.93 pp (dyn-loader) |
-| policy_map | 683.84 | 680.97 | 683.79 |  | -0.41% ± 0.38 pp (dyn-loader) |
-| poll_ready | 522.74 | 540.87 | 548.76 |  | -1.44% ± 1.04 pp (dyn-loader) |
-| record_batch | 339.26 | 343.27 | 342.86 |  | +0.12% ± 0.60 pp (dyn-loader) |
-| route_batch | 78.77 | 83.48 | 83.08 |  | +0.48% ± 1.07 pp (dyn-loader) |
-| scan_all | 27.78 | 191.48 | 190.76 | 190.35 | +0.59% ± 0.35 pp (C) |
-| scan_stop | 2.06 | 19.55 | 17.60 | 20.16 | +11.13% ± 1.48 pp (dyn-loader) |
-| stream_deadline | 1.86 | 2.90 | 2.91 |  | -0.12% ± 0.55 pp (dyn-loader) |
-| stream_reset | 2.93 | 37.26 | 41.70 | 28.67 | +29.98% ± 6.08 pp (C) |
-| tool_registry | 3754.41 | 4331.40 | 3805.70 |  | +13.81% ± 0.27 pp (dyn-loader) |
-| transaction_finish | 1.55 | 5.50 | 5.50 |  | +0.09% ± 0.64 pp (dyn-loader) |
-| try_send | 41.03 | 54.01 | 54.04 |  | -0.06% ± 0.62 pp (dyn-loader) |
-| vector_batch | 640.73 | 1031.30 | 646.78 |  | +59.45% ± 0.53 pp (dyn-loader) |
-| worker_reply | 3281.01 | 3236.57 | 3264.17 |  | -0.85% ± 0.71 pp (dyn-loader) |
+| assemble_pair | 1210.00 | 81450.00 | 114560.00 |  | -28.90% ± 2.99 pp (dyn-loader) |
+| assemble_single | 1190.00 | 45540.00 | 64820.00 |  | -29.74% ± 3.18 pp (dyn-loader) |
+| async_borrow | 32.10 |  | 57.76 |  |  |
+| atomic_batch | 4.71 | 5.71 | 6.72 |  | -14.93% ± 1.87 pp (dyn-loader) |
+| batch_progress | 1.68 | 5.68 | 6.67 |  | -14.76% ± 1.15 pp (dyn-loader) |
+| cache_ack | 19.94 | 23.26 | 20.94 |  | +11.06% ± 1.21 pp (dyn-loader) |
+| drain_gate | 0.76 | 2.77 | 2.77 |  | -0.07% ± 0.20 pp (dyn-loader) |
+| effect_plan | 5.21 | 15.53 | 17.84 |  | -12.94% ± 0.38 pp (dyn-loader) |
+| event_dispatch | 10.03 | 16.12 | 10.16 |  | +58.60% ± 2.04 pp (dyn-loader) |
+| event_move | 59.54 | 58.07 | 54.85 |  | +5.88% ± 4.38 pp (dyn-loader) |
+| hook_switch | 1.19 | 2.65 | 2.48 |  | +6.98% ± 3.48 pp (dyn-loader) |
+| policy_map | 685.01 | 685.67 | 685.01 |  | +0.10% ± 0.82 pp (dyn-loader) |
+| poll_ready | 525.68 | 552.88 | 553.39 |  | -0.09% ± 2.22 pp (dyn-loader) |
+| record_batch | 340.27 | 346.66 | 343.14 |  | +1.03% ± 0.70 pp (dyn-loader) |
+| route_batch | 78.86 | 83.24 | 82.96 |  | +0.34% ± 0.85 pp (dyn-loader) |
+| scan_all | 27.82 | 191.76 | 191.11 | 190.53 | +0.65% ± 0.76 pp (C) |
+| scan_stop | 2.06 | 19.57 | 17.73 | 20.18 | +10.40% ± 1.97 pp (dyn-loader) |
+| stream_deadline | 1.86 | 2.91 | 2.91 |  | +0.03% ± 0.66 pp (dyn-loader) |
+| stream_reset | 2.89 | 36.81 | 43.42 | 29.12 | +26.41% ± 9.29 pp (C) |
+| tool_registry | 3769.07 | 4339.74 | 3830.00 |  | +13.31% ± 1.01 pp (dyn-loader) |
+| transaction_finish | 1.56 | 5.51 | 5.48 |  | +0.51% ± 1.07 pp (dyn-loader) |
+| try_send | 41.06 | 54.09 | 54.27 |  | -0.33% ± 0.83 pp (dyn-loader) |
+| vector_batch | 642.34 | 654.63 | 647.08 |  | +1.17% ± 0.46 pp (dyn-loader) |
+| worker_reply | 3293.94 | 3252.54 | 3280.15 |  | -0.84% ± 1.26 pp (dyn-loader) |
 
 Peak RSS is process-wide in KiB, including setup. Small differences can reflect page residency. Wall time in ns per operation is shown for startup, waiting and suspension.
 
 | Operation | Static RSS | TraitPort RSS | dyn-loader RSS | C ABI RSS | Static wall | TraitPort wall | dyn-loader wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| assemble_pair | 1472 | 1572 | 1956 |  | 6271.00 | 80226.00 | 115598.00 |
-| assemble_single | 1472 | 1552 | 1812 |  | 6270.00 | 45663.00 | 66624.00 |
-| async_borrow | 1472 |  | 1812 |  | 32.17 |  | 56.58 |
+| assemble_pair | 1472 | 1572 | 1956 |  | 6371.00 | 82605.00 | 115717.00 |
+| assemble_single | 1472 | 1552 | 1812 |  | 6320.00 | 46633.00 | 66124.00 |
+| async_borrow | 1472 |  | 1812 |  | 32.24 |  | 57.95 |
 | atomic_batch | 1472 | 1616 | 1812 |  |  |  |  |
 | batch_progress | 1472 | 1616 | 1812 |  |  |  |  |
-| cache_ack | 1544 | 1808 | 1816 |  |  |  |  |
+| cache_ack | 1544 | 1808 | 1784 |  |  |  |  |
 | drain_gate | 1472 | 1616 | 1812 |  |  |  |  |
-| effect_plan | 1472 | 1616 | 1812 |  |  |  |  |
+| effect_plan | 1468 | 1616 | 1812 |  |  |  |  |
 | event_dispatch | 1472 | 1620 | 1812 |  |  |  |  |
-| event_move | 1476 | 1800 | 1876 |  |  |  |  |
-| hook_switch | 1472 | 1800 | 1812 |  |  |  |  |
-| policy_map | 1560 | 1692 | 1832 |  |  |  |  |
+| event_move | 1476 | 1800 | 1840 |  |  |  |  |
+| hook_switch | 1472 | 1796 | 1812 |  |  |  |  |
+| policy_map | 1560 | 1692 | 1824 |  |  |  |  |
 | poll_ready | 1472 | 1808 | 1876 |  |  |  |  |
 | record_batch | 1484 | 1808 | 1820 |  |  |  |  |
-| route_batch | 1476 | 1812 | 1812 |  |  |  |  |
+| route_batch | 1476 | 1812 | 1780 |  |  |  |  |
 | scan_all | 1472 | 1616 | 1812 | 1552 |  |  |  |
 | scan_stop | 1472 | 1616 | 1812 | 1552 |  |  |  |
 | stream_deadline | 1472 | 1616 | 1812 |  |  |  |  |
-| stream_reset | 1468 | 1616 | 1812 | 1552 |  |  |  |
+| stream_reset | 1464 | 1616 | 1812 | 1552 |  |  |  |
 | tool_registry | 1540 | 1808 | 1876 |  |  |  |  |
 | transaction_finish | 1472 | 1812 | 1812 |  |  |  |  |
 | try_send | 1596 | 1748 | 1812 |  |  |  |  |
 | vector_batch | 1484 | 1808 | 1884 |  |  |  |  |
-| worker_reply | 1736 | 2000 | 2064 |  | 3297.32 | 3251.45 | 3278.12 |
+| worker_reply | 1736 | 2000 | 2064 |  | 3308.92 | 3266.28 | 3290.04 |
 
-## What the measurements establish
+## Optimization against the previous run
 
-- TraitPort is fastest or within 1% of the lowest measured dynamic CPU median on 15 of 23 comparable operations. For `route_batch` the uncertainty interval crosses 1%. The two assembly cases use dyn-loader as the only dynamic alternative. Their static hosts pay no library loading cost.
-- In a separate allocation diagnostic, the increase in glibc malloc, calloc and realloc calls between 52,000 and 60,000 iterations was divided by 8,000. Both runs used the same 50,000 warm-up iterations. TraitPort averaged 2.25 calls for `hook_switch`, 2.875 for `cache_ack` and 4 for `event_move`. Both static and dyn-loader averaged 0, 0 and 1 respectively. These counts suggest a place to investigate and do not quantify time spent allocating.
-- All three implementations averaged 5.5 allocation calls for `vector_batch`. The count alone cannot explain the CPU difference. Likewise, synchronous scheduling decisions, scripted deadlines and a zero-timeout poll cannot establish asynchronous throughput or tail latency.
+The working tree uses [tagged scalar replies](../../../docs/architecture/README.md) for compatible value interfaces and reserves space before filling a vector from an iterator. The cases, inputs and timing boundaries are unchanged from `0644b1c`. These medians compare separate runs, so their changes are descriptive and have no paired margin.
+
+| Operation | CPU before (ns) | CPU now (ns) | Change | Peak RSS before (KiB) | Peak RSS now (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| hook_switch | 35.28 | 2.65 | -92.49% | 1800 | 1796 |
+| cache_ack | 64.05 | 23.26 | -63.69% | 1808 | 1808 |
+| event_move | 156.14 | 58.07 | -62.81% | 1800 | 1800 |
+| vector_batch | 1031.30 | 654.63 | -36.52% | 1808 | 1808 |
+
+- The earlier run was `20261216-021604-987167`. Within the new run, TraitPort is fastest or within 1% of the fastest measured dynamic alternative on 14 of 23 CPU medians and 18 of 23 peak RSS medians. This threshold uses point estimates. See the margins above for close comparisons.
+- A separate diagnostic counted the increase in glibc malloc, calloc and realloc calls from 52,000 to 60,000 iterations, with 50,000 warm-up iterations in both. Calls per operation fell from 2.25 to 0 for `hook_switch`, 2.875 to 0 for `cache_ack` and 4 to 1 for `event_move`. The remaining event allocation holds the payload. Both versions averaged 5.5 for `vector_batch`.
+- The assembly rows have only one dynamic alternative. The static host pays no loader cost. Synchronous decisions, scripted deadlines and a zero-timeout poll do not establish asynchronous throughput or tail latency.
 
 ## Reproduce
 
-From the repository root, build and sample this group without overwriting the full benchmark charts. Then check the release binaries against the independent reference, including all four selection orders.
+From the repository root, build and sample this group and the three complex value controls without overwriting the full benchmark charts. Then check the release binaries against the independent reference, including all four selection orders.
 
 ```sh
-(cd benchmark/cases && python3 ../run/main.py --no-update-readme --cases $(dirname business_operations/*/case.toml))
+(cd benchmark/cases && python3 ../run/main.py --no-update-readme --cases $(dirname business_operations/*/case.toml complex_value_calls/*/case.toml))
 python3 benchmark/cases/business_operations/verify.py
 ```

@@ -68,7 +68,16 @@ See the [benchmark cases, commands and results](docs/performance/README.md).
 
 ## Quick start
 
-Here is an example of using TraitPort to load a Rust plugin at runtime and call it through a shared trait:
+To install TraitPort from crates.io, run this command in each of the three
+crates in this example (the shared interface, the plugin, and the host).
+
+```sh
+cargo add traitport
+```
+
+To build from a local checkout, use a [path dependency](docs/guides/usage.md#declare-the-shared-interface).
+
+The host loads a Rust plugin at runtime and calls it through a shared trait.
 
 - **Shared interface** — A trait `PluginTraitA` declares the `create` factory and the `call` method.
 - **Plugin** — A shared library exports a struct `PluginA` implementing the trait.

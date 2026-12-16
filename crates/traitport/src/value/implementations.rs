@@ -190,6 +190,7 @@ impl AbiValueView for String {
 }
 
 impl<T: AbiValue> AbiValue for Option<T> {
+    const INLINE_RETURN: Option<super::InlineCodec<Self>> = super::InlineCodec::<T>::optional();
     const INDEPENDENT_ENCODING: bool = T::INDEPENDENT_ENCODING;
     fn descriptor() -> String {
         format!("Option<{}>", T::descriptor())
@@ -205,6 +206,7 @@ impl<T: AbiValue> AbiValue for Option<T> {
     }
 }
 impl<T: AbiValue, E: AbiValue> AbiValue for Result<T, E> {
+    const INLINE_RETURN: Option<super::InlineCodec<Self>> = super::InlineCodec::<T>::result::<E>();
     const INDEPENDENT_ENCODING: bool = T::INDEPENDENT_ENCODING && E::INDEPENDENT_ENCODING;
     fn descriptor() -> String {
         format!("Result<{},{}>", T::descriptor(), E::descriptor())

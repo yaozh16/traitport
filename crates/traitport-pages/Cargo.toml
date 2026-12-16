@@ -4,6 +4,10 @@ description = "Opt-in Linux transparent huge page allocator for large Rust buffe
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords = ["allocator", "linux", "hugepages", "thp", "memory"]
+categories = ["memory-management"]
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libc = "0.2"

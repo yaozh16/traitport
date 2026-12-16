@@ -281,10 +281,17 @@ impl<T: Eq> Eq for Vec<T> {}
 impl<T> Extend<T> for Vec<T> {
     #[inline]
     fn extend<I: IntoIterator<Item = T>>(&mut self, values: I) {
-        let values = values.into_iter();
-        self.reserve(values.size_hint().0);
-        // Let adapters fold directly into the vector instead of materializing
-        // an Option for every next(). push also handles inaccurate size hints.
+        let mut values = values.into_iter();
+        let count = values.size_hint().0;
+        self.reserve(count);
+        // Bound writes by the reservation even if the iterator lies. Publish
+        // each initialized element before next() can panic or end early.
+        for _ in 0..count {
+            let Some(value) = values.next() else { return };
+            unsafe { self.pointer.add(self.len).write(value) };
+            self.len += 1;
+        }
+        // Extra elements still use checked growth.
         values.for_each(|value| self.push(value));
     }
 }

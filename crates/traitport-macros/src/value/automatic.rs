@@ -29,6 +29,7 @@ impl Methods {
         let describe_result = format_ident!("__traitport_result_{}", index);
         let describe = format_ident!("__traitport_native_descriptor_{}", index);
         let adapter = format_ident!("__traitport_native_call_{}", index);
+        let inline_adapter = format_ident!("__traitport_inline_call_{}", index);
         let word_adapter = format_ident!("__traitport_word_call_{}", index);
         let describe_entry = format_ident!("__traitport_native_describe_{}", index);
         let wire = Wire::new(sig, args);
@@ -48,6 +49,8 @@ impl Methods {
                 // native negotiation even when canonical result codecs agree.
                 if <#result as ::traitport::AbiValue>::SCALAR_RETURN.is_some() {
                     schema.push_str("word-reply;");
+                } else if <#result as ::traitport::AbiValue>::INLINE_RETURN.is_some() {
+                    ::traitport::__private::InlineReply::describe::<#result>(&mut schema);
                 } else {
                     schema.push_str("adapted-reply;");
                 }
@@ -76,6 +79,11 @@ impl Methods {
                 let result = <T as #interface>::#method(unsafe { #receiver }, #(#names),*);
                 ::traitport::__private::encode_scalar(&result)
             }
+            unsafe extern "C" fn #inline_adapter<T: #interface>(pointer: *mut (), #(#sources: #types,)*) -> ::traitport::__private::InlineReply {
+                #(#decode)*
+                let result = <T as #interface>::#method(unsafe { #receiver }, #(#names),*);
+                ::traitport::__private::InlineReply::encode(&result)
+            }
             unsafe extern "C" fn #adapter<T: #interface>(pointer: *mut (), #(#sources: #types,)* output: *mut (), mode: ::traitport::__private::ReplyMode) -> ::core::primitive::u64 {
                 #(#decode)*
                 let result = <T as #interface>::#method(unsafe { #receiver }, #(#names),*);
@@ -100,6 +108,11 @@ impl Methods {
                             unsafe extern "C" fn(*mut (), #(#types,)*) -> ::core::primitive::u64,
                             unsafe extern "C" fn(),
                         >(#module::#word_adapter::<T>) }
+                    } else if <#result as ::traitport::AbiValue>::INLINE_RETURN.is_some() {
+                        unsafe { ::core::mem::transmute::<
+                            unsafe extern "C" fn(*mut (), #(#types,)*) -> ::traitport::__private::InlineReply,
+                            unsafe extern "C" fn(),
+                        >(#module::#inline_adapter::<T>) }
                     } else {
                         unsafe { ::core::mem::transmute::<
                             unsafe extern "C" fn(*mut (), #(#types,)* *mut (), ::traitport::__private::ReplyMode) -> ::core::primitive::u64,

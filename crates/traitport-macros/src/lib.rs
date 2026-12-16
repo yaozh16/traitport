@@ -22,7 +22,7 @@ pub fn storage_destructor_layout(_args: TokenStream, item: TokenStream) -> Token
 ///
 /// A method-only trait generates an object implementing that trait. Its provider
 /// implements Default, and Module::create constructs it in the plugin. Arguments
-/// may be AbiValue values or shared borrows, including &str and &[T]. Matching
+/// may be `AbiValue` values or shared borrows, including `&str` and `&[T]`. Matching
 /// native contracts lend or move them directly.
 /// Other representations use their codecs. Results are returned by value.
 ///

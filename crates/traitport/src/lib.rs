@@ -50,7 +50,7 @@ pub mod __private {
     pub use crate::value::{
         argument_width, decode_str, encode_scalar, native_field, request_stack_size, send_reply,
         word_request_width, write_argument, AutomaticMethod, AutomaticTable, BoundValue, CallBuffer,
-        MethodBinding, MethodBindings, NativeType, PayloadBinding, PayloadBuffer, PayloadTable,
+        InlineReply, MethodBinding, MethodBindings, NativeType, PayloadBinding, PayloadBuffer, PayloadTable,
         RecordBinding, RecordCalls, RecordLayout, RecordTable, RecordView, ReplyMode, ScalarCall,
         ScalarTable, SingleRecordCalls, SingleRecordTable, StringPayload, StringPayloadBinding,
         StringPayloadCall, StringPayloadTable, TextMethod, TextMethodTable, TextTable, Utf8View,

@@ -4,6 +4,10 @@ description = "Interface bindings for TraitPort"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords = ["traitport", "plugin", "abi", "ffi", "proc-macro"]
+categories = ["development-tools::ffi"]
 
 [lib]
 proc-macro = true

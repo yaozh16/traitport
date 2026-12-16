@@ -6,7 +6,7 @@ use crate::abi::Slice;
 use alloc::string::String;
 pub use binding::{BoundValue, ValueBinding, ValueBindings};
 use core::marker::PhantomData;
-pub use scalar::{encode_scalar, ScalarCall, ScalarTable};
+pub use scalar::{encode_scalar, InlineCodec, InlineReply, ScalarCall, ScalarTable};
 
 /// A native representation whose ownership may cross independently built images.
 /// Custom codecs stay encoded unless they explicitly establish this contract.
@@ -62,8 +62,8 @@ pub enum ReplyMode {
 /// Version 3 passes argument addresses and always accepts output storage and
 /// ReplyMode. Version 4 passes recognized primitives and pointer-length views
 /// by value, while records and other owned values retain address transfer.
-/// Version 4's descriptor also identifies the reply prototype: scalar codecs
-/// return a canonical u64 directly, while other results accept output and mode.
+/// Version 4's descriptor identifies a scalar word, a pair of tag and scalar
+/// words, or a result using output storage and a mode.
 /// Each adapter invokes the business method exactly once. Moved inputs are
 /// consumed exactly once in the provider after their native contract matches.
 pub type NativeCall = unsafe extern "C" fn();
