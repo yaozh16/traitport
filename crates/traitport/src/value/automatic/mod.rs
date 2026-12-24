@@ -1,5 +1,13 @@
 //! Negotiate direct calls once, without interpreting unverified Rust layouts.
 mod binding;
+#[cfg(all(feature = "loader", target_has_atomic = "ptr"))]
+mod image;
+#[cfg(all(feature = "loader", target_has_atomic = "ptr"))]
+pub(crate) use image::BindingCache;
+#[cfg(all(feature = "loader", target_has_atomic = "ptr"))]
+pub use image::ImageBinding;
+#[cfg(not(all(feature = "loader", target_has_atomic = "ptr")))]
+pub type ImageBinding<'lib, const N: usize> = ValueBindings<'lib, N>;
 mod scalar;
 use super::{AbiValue, CallBuffer};
 use crate::abi::Slice;

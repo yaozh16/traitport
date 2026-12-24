@@ -32,6 +32,9 @@ pub use libloading::Error as LoadError;
 /// ```
 pub struct Library {
     root: Root,
+    // Drop cached tables before unloading their provider.
+    #[cfg(target_has_atomic = "ptr")]
+    cache: crate::value::BindingCache,
     _image: libloading::Library,
 }
 
@@ -50,12 +53,17 @@ impl Library {
         let root = unsafe { entry() };
         Ok(Self {
             root,
+            #[cfg(target_has_atomic = "ptr")]
+            cache: Default::default(),
             _image: image,
         })
     }
 
     pub fn module(&self) -> Module<'_> {
         // The returned lifetime borrows the owner of both the directory and its image.
-        unsafe { self.root.module() }
+        let module = unsafe { self.root.module() };
+        #[cfg(target_has_atomic = "ptr")]
+        let module = module.with_cache(&self.cache);
+        module
     }
 }

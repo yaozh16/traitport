@@ -1,4 +1,4 @@
-//! One export directory with independently configured components and a standard consumer.
+//! Bind components whose providers and consumers select strategies independently.
 use core::sync::atomic::{AtomicUsize, Ordering};
 
 #[traitport::interface(id = "components.cache", version = 1)]
@@ -81,6 +81,7 @@ traitport::export!(CacheModule => State, DatabaseModule => State, LoggerModule =
 // A separate consumer may choose different policies for the same contracts.
 mod consumer {
     #[traitport::interface(id = "components.cache", version = 1)]
+    #[traitport::binding_strategy = "auto"]
     pub trait Cache {
         fn add(&mut self, step: u64) -> u64;
     }

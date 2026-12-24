@@ -46,7 +46,7 @@ impl<'lib, const N: usize, B: Borrow<ValueBinding<'lib, N>>> BoundValue<'lib, N,
 
 impl<'lib, const N: usize, B: Borrow<ValueBinding<'lib, N>>> Drop for BoundValue<'lib, N, B> {
     fn drop(&mut self) {
-        // Inline and shared bindings both keep the originating image alive.
+        // Every binding keeps the originating image alive through this call.
         unsafe { (self.binding.borrow().table.destroy)(self.pointer) };
     }
 }

@@ -141,20 +141,18 @@ impl Methods {
             impl<'lib> #module<'lib> {
                 #(#descriptors)*
                 #(#adapters)*
-                fn from_automatic(table: &'lib ::traitport::__private::AutomaticTable, direct: bool) -> ::core::result::Result<Self, ::traitport::BindError> {
+                fn from_automatic(table: &'lib ::traitport::__private::AutomaticTable, direct: bool) -> ::core::result::Result<::traitport::__private::ValueBinding<'lib, #count>, ::traitport::BindError> {
                     Self::check_table(&table.base.base)?;
                     let methods = (table.methods)().as_slice();
                     // Version 3 uses its existing encoded argument entry. Only version
                     // 4's complete native descriptor authorizes the new C prototypes.
                     let mut native = [::core::option::Option::None; #count];
                     let automatic = [#(#bindings),*];
-                    ::core::result::Result::Ok(Self {
-                        binding: ::core::convert::From::from(::traitport::__private::ValueBinding {
-                            table: &table.base.base,
-                            native,
-                            automatic,
-                            call_scalar: ::core::option::Option::Some(table.base.call_scalar),
-                        }),
+                    ::core::result::Result::Ok(::traitport::__private::ValueBinding {
+                        table: &table.base.base,
+                        native,
+                        automatic,
+                        call_scalar: ::core::option::Option::Some(table.base.call_scalar),
                     })
                 }
                 const fn automatic_table<T: #interface + ::core::default::Default + 'static>() -> ::traitport::__private::AutomaticTable {

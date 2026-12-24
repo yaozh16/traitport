@@ -1,5 +1,7 @@
 //! Portable value encoding for ordinary Rust data across independently built images.
 mod automatic;
+#[cfg(all(feature = "loader", target_has_atomic = "ptr"))]
+pub(crate) use automatic::BindingCache;
 mod buffer;
 mod implementations;
 mod record;
@@ -9,8 +11,8 @@ mod word;
 use alloc::{string::String, vec::Vec};
 pub use automatic::{
     encode_scalar, native_field, send_reply, AutomaticMethod, AutomaticTable, BoundValue,
-    InlineCodec, InlineReply, MethodBinding, MethodBindings, NativeType, ReplyMode, ScalarCall,
-    ScalarTable, ValueBinding, ValueBindings,
+    ImageBinding, InlineCodec, InlineReply, MethodBinding, MethodBindings, NativeType, ReplyMode,
+    ScalarCall, ScalarTable, ValueBinding, ValueBindings,
 };
 pub use buffer::payload::{
     PayloadBinding, PayloadBuffer, PayloadCodec, PayloadKind, PayloadTable, StringPayloadBinding,

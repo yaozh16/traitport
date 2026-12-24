@@ -15,9 +15,11 @@ pub fn expand(
     args: TokenStream,
     mut item: ItemTrait,
     strategy: crate::Strategy,
+    method_count: usize,
 ) -> syn::Result<TokenStream> {
     let storage = strategy.storage();
-    let bindings = strategy.bindings();
+    let (bindings, own) = strategy.owned_binding(method_count);
+    let (scope_binding, acquire) = strategy.scoped_binding(method_count);
     let mut id = None;
     let mut version = None;
     syn::meta::parser(|meta| {
@@ -49,13 +51,14 @@ pub fn expand(
     let name = &item.ident;
     let vis = &item.vis;
     let module = format_ident!("{}Module", name);
+    let bind = strategy.bind(&module, method_count);
     let object = format_ident!("{}Object", name);
+    let scoped = format_ident!("{}ScopeObject", name);
     let scalar_module = format_ident!("{}ScalarModule", name);
     let scalar_object = format_ident!("{}ScalarObject", name);
-    let mut payload_methods = view::payload::PayloadMethods::new(item.items.len());
+    let mut payload_methods = view::payload::PayloadMethods::new(method_count);
     let mut forwards = Vec::new();
     let mut automatic = automatic::Methods::default();
-    let method_count = item.items.len();
     let automatic_key = format!("{key}|automatic@4");
     let addressed_key = format!("{key}|automatic@3");
     let mut dispatchers = automatic::dispatch::Dispatchers::default();
@@ -216,7 +219,7 @@ pub fn expand(
     let automatic_items = automatic.generate(&module, name, &automatic_key);
     let shared_dispatch = dispatchers.generate();
     let payloads = payload_methods.generate(name, vis, &key, &forwards);
-    let views = reply_views.generate(&object);
+    let views = reply_views.generate(&object, &scoped);
     let text = text_methods.generate(name, vis, &key);
     let records = records.generate(name, vis, &key, !text.is_empty());
     Ok(quote! {
@@ -227,11 +230,18 @@ pub fn expand(
         #payloads
         #automatic_items
         #vis struct #module<'lib> {
-            binding: #bindings<'lib, #method_count>,
+            binding: #bindings,
         }
         #vis struct #object<'lib> {
-            owner: ::traitport::__private::BoundValue<'lib, #method_count, #bindings<'lib, #method_count>>,
+            owner: ::traitport::__private::BoundValue<'lib, #method_count, #bindings>,
         }
+        // Keep the scope lifetime in the callback signature for all strategies.
+        #[allow(dead_code)]
+        #vis struct #scoped<'scope, 'lib> {
+            owner: ::traitport::__private::BoundValue<'lib, #method_count, #scope_binding>,
+            lifetime: ::core::marker::PhantomData<&'scope ()>,
+        }
+        impl #name for #scoped<'_, '_> { #(#proxies)* }
         impl #name for #object<'_> { #(#proxies)* }
         impl<'lib> #module<'lib> {
             #shared_dispatch
@@ -241,6 +251,9 @@ pub fn expand(
                 schema
             }
             pub fn bind(module: ::traitport::Module<'lib>) -> ::core::result::Result<Self, ::traitport::BindError> {
+                ::core::result::Result::Ok(Self { binding: #bind })
+            }
+            fn resolve_binding(module: ::traitport::Module<'lib>) -> ::core::result::Result<::traitport::__private::ValueBinding<'lib, #method_count>, ::traitport::BindError> {
                 if let ::core::result::Result::Ok(pointer) = module.resolve(#automatic_key) {
                     return Self::from_automatic(unsafe { &*pointer.cast::<::traitport::__private::AutomaticTable>() }, true);
                 }
@@ -249,31 +262,26 @@ pub fn expand(
                 }
                 if let ::core::result::Result::Ok(pointer) = module.resolve(#scalar_key) {
                     let table = unsafe { &*pointer.cast::<::traitport::__private::ScalarTable>() };
-                    return Self::from_scalar(table);
+                    return Self::resolve_table(&table.base, ::core::option::Option::Some(table.call_scalar));
                 }
                 let pointer = module.resolve(#key)?;
                 // The transport table is fixed. Compare recursive data and method
                 // descriptors before constructing or invoking a user implementation.
                 let table = unsafe { &*(pointer as *const ::traitport::__private::ValueTable) };
-                Self::from_table(table)
+                Self::resolve_table(table, ::core::option::Option::None)
             }
             fn from_table(table: &'lib ::traitport::__private::ValueTable) -> ::core::result::Result<Self, ::traitport::BindError> {
+                let value = Self::resolve_table(table, ::core::option::Option::None)?;
+                ::core::result::Result::Ok(Self { binding: ::core::convert::From::from(value) })
+            }
+            fn resolve_table(table: &'lib ::traitport::__private::ValueTable, call_scalar: ::core::option::Option<::traitport::__private::ScalarCall>) -> ::core::result::Result<::traitport::__private::ValueBinding<'lib, #method_count>, ::traitport::BindError> {
                 Self::check_table(table)?;
-                ::core::result::Result::Ok(Self { binding: ::core::convert::From::from(::traitport::__private::ValueBinding {
+                ::core::result::Result::Ok(::traitport::__private::ValueBinding {
                     table,
                     native: [::core::option::Option::None; #method_count],
                     automatic: [::core::option::Option::None; #method_count],
-                    call_scalar: ::core::option::Option::None,
-                }) })
-            }
-            fn from_scalar(table: &'lib ::traitport::__private::ScalarTable) -> ::core::result::Result<Self, ::traitport::BindError> {
-                Self::check_table(&table.base)?;
-                ::core::result::Result::Ok(Self { binding: ::core::convert::From::from(::traitport::__private::ValueBinding {
-                    table: &table.base,
-                    native: [::core::option::Option::None; #method_count],
-                    automatic: [::core::option::Option::None; #method_count],
-                    call_scalar: ::core::option::Option::Some(table.call_scalar),
-                }) })
+                    call_scalar,
+                })
             }
             fn check_table(table: &'lib ::traitport::__private::ValueTable) -> ::core::result::Result<(), ::traitport::BindError> {
                 let description = (table.describe)();
@@ -284,8 +292,20 @@ pub fn expand(
             }
             pub fn create(&self) -> #object<'lib> {
                 // A lightweight object copies the negotiated methods inline.
-                // Both policies let an object outlive its module binding.
-                #object { owner: unsafe { ::traitport::__private::BoundValue::new(::core::clone::Clone::clone(&self.binding)) } }
+                // Every policy lets an object outlive its module binding.
+                #object { owner: unsafe { ::traitport::__private::BoundValue::new(#own) } }
+            }
+            /// Create a fresh object for the callback and destroy it before returning.
+            /// With automatic binding, the object borrows this module's method table.
+            #[inline]
+            pub fn with_object<R>(&self, run: impl ::core::ops::FnOnce(&mut #scoped<'_, 'lib>) -> R) -> R {
+                // The owner uses the validated factory and its matching destructor.
+                // Keeping it on the stack also releases the state during host unwind.
+                let mut object = #scoped {
+                    owner: unsafe { ::traitport::__private::BoundValue::new(#acquire) },
+                    lifetime: ::core::marker::PhantomData,
+                };
+                run(&mut object)
             }
             /// Publish only the original encoded transport for legacy consumers.
             pub const fn export_legacy<T: #name + ::core::default::Default + 'static>() -> ::traitport::__private::Export {

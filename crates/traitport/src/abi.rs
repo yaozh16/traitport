@@ -170,6 +170,8 @@ impl Root {
     pub unsafe fn module(&self) -> Module<'_> {
         // The caller owns the image lifetime, or uses permanently linked static data.
         Module {
+            #[cfg(all(feature = "loader", target_has_atomic = "ptr"))]
+            cache: None,
             exports: unsafe { slice::from_raw_parts(self.exports, self.len) },
         }
     }
@@ -178,10 +180,33 @@ impl Root {
 /// Borrowed directory of the interfaces exported by one loaded library.
 #[derive(Clone, Copy)]
 pub struct Module<'lib> {
+    #[cfg(all(feature = "loader", target_has_atomic = "ptr"))]
+    cache: Option<&'lib crate::value::BindingCache>,
     exports: &'lib [Export],
 }
 
 impl<'lib> Module<'lib> {
+    #[cfg(all(feature = "loader", target_has_atomic = "ptr"))]
+    pub(crate) fn with_cache(mut self, cache: &'lib crate::value::BindingCache) -> Self {
+        self.cache = Some(cache);
+        self
+    }
+
+    /// # Safety
+    /// T must identify the exact generated host interface. All tables returned
+    /// by resolve must belong to this module's image until the image is unloaded.
+    #[doc(hidden)]
+    pub unsafe fn bind_image<T: 'static, const N: usize>(
+        self,
+        resolve: impl FnOnce() -> Result<crate::value::ValueBinding<'lib, N>, BindError>,
+    ) -> Result<crate::value::ImageBinding<'lib, N>, BindError> {
+        #[cfg(all(feature = "loader", target_has_atomic = "ptr"))]
+        if let Some(cache) = self.cache {
+            return unsafe { cache.bind::<T, N>(resolve) };
+        }
+        resolve().map(Into::into)
+    }
+
     #[doc(hidden)]
     /// Match the complete descriptor before interpreting the returned table.
     /// Changes to method order, names, receivers, argument types or results

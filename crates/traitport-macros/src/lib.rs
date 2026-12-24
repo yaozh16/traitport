@@ -1,6 +1,7 @@
 //! Generate native bindings from a closed Rust interface grammar.
 
 use proc_macro::TokenStream;
+use strategy::{BindingFacts, RequestedStrategy, Strategy};
 use syn::{parse_macro_input, ItemTrait};
 
 mod buffered;
@@ -8,60 +9,9 @@ mod generate;
 mod heap;
 mod model;
 mod packed;
+mod strategy;
 mod transient;
 mod value;
-
-// Each expansion owns its policy. In particular, no feature of the proc-macro
-// crate or global state can change a neighbouring interface.
-#[derive(Clone, Copy)]
-enum Strategy {
-    Standard,
-    Lightweight,
-}
-
-impl Strategy {
-    // The interface macro consumes the attribute after cfg_attr expansion.
-    // Keep an omitted strategy distinct from an explicit "std".
-    fn take(item: &mut ItemTrait) -> syn::Result<Option<Self>> {
-        let Some(index) = item.attrs.iter().position(|attr| {
-            let path = &attr.path().segments;
-            path.len() == 2 && path[0].ident == "traitport" && path[1].ident == "binding_strategy"
-        }) else {
-            return Ok(None);
-        };
-        let attr = item.attrs.remove(index);
-        let value = &attr.meta.require_name_value()?.value;
-        let syn::Expr::Lit(syn::ExprLit {
-            lit: syn::Lit::Str(name),
-            ..
-        }) = value
-        else {
-            return Err(syn::Error::new_spanned(value, "expected a string literal"));
-        };
-        match name.value().as_str() {
-            "std" => Ok(Some(Self::Standard)),
-            "lightweight" => Ok(Some(Self::Lightweight)),
-            _ => Err(syn::Error::new_spanned(
-                name,
-                "expected \"std\" or \"lightweight\"",
-            )),
-        }
-    }
-
-    fn storage(self) -> proc_macro2::TokenStream {
-        match self {
-            Self::Standard => quote::quote!(::traitport::__private::Boxed),
-            Self::Lightweight => quote::quote!(::traitport::__private::Lightweight),
-        }
-    }
-
-    fn bindings(self) -> proc_macro2::TokenStream {
-        match self {
-            Self::Standard => quote::quote!(::traitport::__private::ValueBindings),
-            Self::Lightweight => quote::quote!(::traitport::__private::ValueBinding),
-        }
-    }
-}
 
 // Apply the same build-time policy to the runtime crate's optional destructor.
 #[doc(hidden)]
@@ -124,14 +74,14 @@ fn expand_interface(
     args: proc_macro2::TokenStream,
     mut item: ItemTrait,
 ) -> syn::Result<proc_macro2::TokenStream> {
-    let strategy = Strategy::take(&mut item)?.unwrap_or(Strategy::Standard);
-    let has_factory = item.items.iter().any(
-        |member| matches!(member, syn::TraitItem::Fn(method) if method.sig.receiver().is_none()),
-    );
-    if has_factory {
-        model::Contract::parse(args, item, strategy).map(generate::interface)
-    } else {
-        value::expand(args, item, strategy)
+    let request = RequestedStrategy::take(&mut item)?;
+    let facts = BindingFacts::collect(&item);
+    let strategy = facts.resolve(request);
+    match facts {
+        BindingFacts::NativeFactory => {
+            model::Contract::parse(args, item, strategy).map(generate::interface)
+        }
+        BindingFacts::Value { method_count } => value::expand(args, item, strategy, method_count),
     }
 }
 

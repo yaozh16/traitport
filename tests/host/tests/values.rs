@@ -1,9 +1,9 @@
 //! Real shared-library ownership transfer, including use after producer image release.
+use std::alloc::{GlobalAlloc, Layout, System};
 use traitport::{
     data::{String, Vec},
     Library,
 };
-use std::alloc::{GlobalAlloc, Layout, System};
 
 // Deliberately give the host a different Rust allocation layout. Stable containers
 // must use their declared system domain, never transfer a Rust-global allocation.
@@ -40,6 +40,7 @@ struct Document {
     original: usize,
 }
 #[traitport::interface(id = "test.owned-values", version = 1)]
+#[traitport::binding_strategy = "auto"]
 trait Documents {
     fn address(&self, value: &Document) -> usize;
     fn exchange(&mut self, value: Document) -> Document;
@@ -83,4 +84,61 @@ fn allocations_move_and_nested_fields_survive_image_unload() {
     assert_eq!(extracted[0], "after unload");
     drop(second);
     assert!(tag.ends_with("after unload"));
+}
+
+// The same id and method count do not authorize a different host signature.
+#[traitport::interface(id = "test.owned-values", version = 1)]
+#[traitport::binding_strategy = "auto"]
+#[allow(dead_code)]
+trait WrongSeed {
+    fn address(&self, value: &Document) -> usize;
+    fn exchange(&mut self, value: Document) -> Document;
+    fn build(&self, seed: u32) -> Document;
+}
+
+#[cfg(target_has_atomic = "ptr")]
+#[test]
+fn image_bindings_are_shared_only_within_one_image_and_host_contract() {
+    let image = unsafe { Library::open(PLUGIN) }.unwrap();
+    let module = image.module();
+    let factory = DocumentsModule::bind(module).unwrap();
+    let object = factory.create();
+    drop(factory);
+    assert!(WrongSeedModule::bind(module).is_err());
+    let again = DocumentsModule::bind(module).unwrap();
+    assert!(std::ptr::eq(&*object.owner.binding, &*again.binding));
+    again.with_object(|scoped| {
+        assert!(std::ptr::eq(scoped.owner.binding, &*again.binding));
+        assert_eq!(scoped.build(8).numbers, [8, 9]);
+    });
+    let other = unsafe { Library::open(PLUGIN) }.unwrap();
+    let factory = DocumentsModule::bind(other.module()).unwrap();
+    assert!(!std::ptr::eq(&*again.binding, &*factory.binding));
+    drop(factory);
+    drop(other);
+    assert_eq!(object.build(7).numbers, [7, 8]);
+}
+
+#[cfg(target_has_atomic = "ptr")]
+#[test]
+fn concurrent_first_binds_publish_one_table() {
+    let image = unsafe { Library::open(PLUGIN) }.unwrap();
+    let module = image.module();
+    let gate = std::sync::Barrier::new(4);
+    std::thread::scope(|scope| {
+        let handles: std::vec::Vec<_> = (0..4)
+            .map(|_| {
+                scope.spawn(|| {
+                    gate.wait();
+                    DocumentsModule::bind(module).unwrap()
+                })
+            })
+            .collect();
+        let mut handles = handles.into_iter();
+        let first = handles.next().unwrap().join().unwrap();
+        for handle in handles {
+            let other = handle.join().unwrap();
+            assert!(std::ptr::eq(&*first.binding, &*other.binding));
+        }
+    });
 }

@@ -4,3 +4,7 @@ target/
 __pycache__/
 AGENTS.md
 .agents/
+
+# 本机实验服务器同步和执行脚本
+/remote_sync
+/remote_run

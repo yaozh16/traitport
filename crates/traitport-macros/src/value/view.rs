@@ -82,11 +82,14 @@ impl ReplyViews {
         sig
     }
 
-    pub fn generate(self, object: &Ident) -> TokenStream {
+    pub fn generate(self, object: &Ident, scoped: &Ident) -> TokenStream {
         let methods = self.methods;
         if methods.is_empty() {
             return TokenStream::new();
         }
-        quote!(impl #object<'_> { #(#methods)* })
+        quote! {
+            impl #object<'_> { #(#methods)* }
+            impl #scoped<'_, '_> { #(#methods)* }
+        }
     }
 }
