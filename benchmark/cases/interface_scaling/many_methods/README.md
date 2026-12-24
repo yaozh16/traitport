@@ -47,12 +47,12 @@ python3 benchmark/cases/interface_scaling/many_methods/measure.py \
 ```
 
 After implementing the library change, rebuild and verify with the same commands,
-then run paired rounds against the saved binaries:
+then run 10 paired rounds against the saved binaries by default.
 
 ```sh
 python3 benchmark/cases/interface_scaling/many_methods/measure.py \
   --output local/binding-sharing/after \
-  --baseline local/binding-sharing/before --rounds 21
+  --baseline local/binding-sharing/before
 ```
 
 The measurement script saves binary hashes, environment metadata, every sample,

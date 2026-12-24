@@ -1,0 +1,12 @@
+[package]
+name = "benchmark_business_operations_stream_reset_static_function_pointer_calls_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "business_operations_stream_reset_static_function_pointer_calls_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true

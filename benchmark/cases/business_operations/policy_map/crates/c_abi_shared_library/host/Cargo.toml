@@ -1,0 +1,13 @@
+[package]
+name = "benchmark_business_operations_policy_map_c_abi_shared_library_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "business_operations_policy_map_c_abi_shared_library_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+libloading.workspace = true

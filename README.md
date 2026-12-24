@@ -7,9 +7,9 @@
 **Independently replaceable Rust plugins with low-overhead native calls.**
 
 ![Status](https://img.shields.io/badge/status-experimental-orange?style=flat-square)
-[![License](https://img.shields.io/badge/license-MulanPSL--2.0-blue?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-MulanPSL--2.0-blue?style=flat-square)](https://github.com/yaozh16/traitport/blob/master/LICENSE)
 
-[Performance](#performance) · [Quick start](#quick-start) · [Usage guide](docs/guides/usage.md) · [Documentation](#documentation)
+[Performance](#performance) · [Quick start](#quick-start) · [Usage guide](https://github.com/yaozh16/traitport/blob/master/docs/guides/usage.md) · [Documentation](#documentation)
 
 </div>
 
@@ -21,7 +21,7 @@ Use it when plugin code and private state must change without rebuilding the
 application. Replacement installs a compatible library and restarts the caller.
 The project is experimental. The runnable deployment examples target Linux.
 
-![TraitPort: the host loads and binds Plugin A through Trait A, Plugin A calls Plugin B through Trait B, and a plugin tree evolves through independent updates](assets/plugin-chain.gif)
+![TraitPort: the host loads and binds Plugin A through Trait A, Plugin A calls Plugin B through Trait B, and a plugin tree evolves through independent updates](https://raw.githubusercontent.com/yaozh16/traitport/master/assets/plugin-chain.gif)
 
 The host calls Plugin A through a shared trait. Plugin A can load Plugin B and
 call it through another trait, forming a system of native plugins. Update and
@@ -39,32 +39,37 @@ The host and other plugins do not need to be rebuilt or redistributed.
 <details open>
 <summary>Process CPU time</summary>
 
-[![TraitPort benchmark comparison of median CPU time per operation](docs/performance/comparison/cpu_core.svg)](docs/performance/comparison/cpu_core.svg)
+[![TraitPort benchmark comparison of median CPU time per operation][cpu-core]][cpu-core]
 
 </details>
 
 <details>
 <summary>Wall-clock time</summary>
 
-[![TraitPort benchmark comparison of median wall-clock time per operation](docs/performance/comparison/cpu_wall.svg)](docs/performance/comparison/cpu_wall.svg)
+[![TraitPort benchmark comparison of median wall-clock time per operation][cpu-wall]][cpu-wall]
 
 </details>
 
 <details>
 <summary>Peak RSS</summary>
 
-[![TraitPort benchmark comparison of median peak resident memory](docs/performance/comparison/mem_rss.svg)](docs/performance/comparison/mem_rss.svg)
+[![TraitPort benchmark comparison of median peak resident memory][mem-rss]][mem-rss]
 
 </details>
 
 <details>
 <summary>Total host and plugin binary size</summary>
 
-[![TraitPort benchmark comparison of total host and plugin binary size](docs/performance/comparison/storage_binary_size_total.svg)](docs/performance/comparison/storage_binary_size_total.svg)
+[![TraitPort benchmark comparison of total host and plugin binary size][storage-binary-size-total]][storage-binary-size-total]
 
 </details>
 
-See the [benchmark cases, commands and results](docs/performance/README.md).
+[cpu-core]: https://raw.githubusercontent.com/yaozh16/traitport/master/docs/performance/comparison/cpu_core.svg
+[cpu-wall]: https://raw.githubusercontent.com/yaozh16/traitport/master/docs/performance/comparison/cpu_wall.svg
+[mem-rss]: https://raw.githubusercontent.com/yaozh16/traitport/master/docs/performance/comparison/mem_rss.svg
+[storage-binary-size-total]: https://raw.githubusercontent.com/yaozh16/traitport/master/docs/performance/comparison/storage_binary_size_total.svg
+
+See the [benchmark cases, commands and results](https://github.com/yaozh16/traitport/blob/master/docs/performance/README.md).
 
 ## Quick start
 
@@ -75,7 +80,7 @@ crates in this example (the shared interface, the plugin, and the host).
 cargo add traitport
 ```
 
-To build from a local checkout, use a [path dependency](docs/guides/usage.md#declare-the-shared-interface).
+To build from a local checkout, use a [path dependency](https://github.com/yaozh16/traitport/blob/master/docs/guides/usage.md#declare-the-shared-interface).
 
 The host loads a Rust plugin at runtime and calls it through a shared trait.
 
@@ -139,21 +144,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 For a runnable example with build and replacement commands, see the
-[usage guide](docs/guides/usage.md).
+[usage guide](https://github.com/yaozh16/traitport/blob/master/docs/guides/usage.md).
 
 ## Documentation
 
 | Task | Document |
 | --- | --- |
-| Understand project terminology | [Concepts](docs/concept.md) |
-| Build, call and replace a plugin | [Usage](docs/guides/usage.md) |
-| Find an example by TraitPort capability | [Examples](examples/README.md) |
-| Select object storage and method bindings | [Storage](docs/guides/storage.md) |
-| Package a native Linux application | [Deployment](docs/guides/deployment.md) |
-| Understand trust, borrowing and destruction | [Safety](docs/safety/README.md) |
-| Understand the implementation | [Architecture](docs/architecture/README.md) |
-| Build and check changes | [Development](docs/development.md) |
-| Run and interpret benchmarks | [Performance](docs/performance/README.md) |
+| Understand project terminology | [Concepts](https://github.com/yaozh16/traitport/blob/master/docs/concept.md) |
+| Build, call and replace a plugin | [Usage](https://github.com/yaozh16/traitport/blob/master/docs/guides/usage.md) |
+| Find an example by TraitPort capability | [Examples](https://github.com/yaozh16/traitport/blob/master/examples/README.md) |
+| Select object storage and method bindings | [Storage](https://github.com/yaozh16/traitport/blob/master/docs/guides/storage.md) |
+| Package a native Linux application | [Deployment](https://github.com/yaozh16/traitport/blob/master/docs/guides/deployment.md) |
+| Understand trust, borrowing and destruction | [Safety](https://github.com/yaozh16/traitport/blob/master/docs/safety/README.md) |
+| Understand the implementation | [Architecture](https://github.com/yaozh16/traitport/blob/master/docs/architecture/README.md) |
+| Build and check changes | [Development](https://github.com/yaozh16/traitport/blob/master/docs/development.md) |
+| Run and interpret benchmarks | [Performance](https://github.com/yaozh16/traitport/blob/master/docs/performance/README.md) |
 
 ## Credits
 
@@ -166,4 +171,4 @@ TraitPort draws inspiration from these Rust crates.
 
 ## License
 
-Licensed under [MulanPSL-2.0](LICENSE).
+Licensed under [MulanPSL-2.0](https://github.com/yaozh16/traitport/blob/master/LICENSE).

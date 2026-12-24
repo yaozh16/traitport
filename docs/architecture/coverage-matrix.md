@@ -8,7 +8,7 @@
 | 高频候选操作 | 20 项，归为 11 组候选 | 0 组完整计量 | 关键成本进入计时，输入和执行分布有业务依据 |
 | 启动装配 | 2 组关键场景 | 0 组完整计量 | 验证同一宿主按选择装配及首次业务结果 |
 
-[新增 24 个业务操作及实测结果](../../benchmark/cases/business_operations/README.md#measurements)关联 23 项需求，含全部 20 项高频候选。TraitPort 已测 23 个操作，跨等待点借用仅有静态与 dyn-loader 数据。末表单列业务操作链接，局、偏及原因仅针对原有通用测例。
+[24 个业务操作](../../benchmark/cases/business_operations/README.md)关联 23 项需求，含全部 20 项高频候选。每个操作都有 10 种独立实现。[2026 年 12 月 16 日的测量](../../benchmark/cases/business_operations/README.md#measurements)记录了 TraitPort 的 23 个操作。余下的跨等待点借用当时只测了静态直接调用和 dyn-loader。末表单列业务操作链接，局、偏及原因仅针对原有通用测例。
 
 性能优先级依据循环、批次、回调或请求入口的静态证据。候选组是初筛，尚无生产频次和成本占比。其余操作仍需功能验证。通用微测例不计入业务支持分母。
 

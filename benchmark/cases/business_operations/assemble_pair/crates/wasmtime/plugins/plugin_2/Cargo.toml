@@ -1,0 +1,13 @@
+# Core Wasm guest for business_operations/assemble_pair.
+cargo-features = ["per-package-target"]
+
+[package]
+forced-target = "wasm32-unknown-unknown"
+name = "benchmark_business_operations_assemble_pair_wasmtime_plugin_2"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "business_operations_assemble_pair_wasmtime_plugin_2"
+crate-type = ["cdylib"]

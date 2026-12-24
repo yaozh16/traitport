@@ -1,0 +1,13 @@
+[package]
+name = "benchmark_business_operations_batch_progress_abi_stable_host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "business_operations_batch_progress_abi_stable_host"
+path = "src/main.rs"
+
+[dependencies]
+libc.workspace = true
+api = { package = "benchmark_business_operations_batch_progress_abi_stable_interface", path = "../interface" }

@@ -18,7 +18,7 @@
     - 功能 · 有覆盖完整目标的动态库测试、可运行示例或带[跨实现校验](../../benchmark/run/sampling.py#L44)的宿主才勾选。业务目标需同时验证组合约束。这里只索引已有证据。
     - 性能 · 计时覆盖目标操作才勾选。代表漂移表示将局部测例外推至该目标时遗漏关键工作。仅判定正确性或留在宿主的纯本地操作排除出性能分母。外推风险按目标计数，一项可关联多个测例。
     - 计量限制 · [单 CPU 采样](../../benchmark/run/sampling.py#L37)不能证明并发扩展性。[混合记录](../../benchmark/cases/complex_value_calls/README.md#mixed-record-sizes)按组合均衡，未按样本项目流量加权。峰值 RSS 包含准备阶段，借用调用耗时不含预制记录转换。
-  - **反查** · [正式测例](../../benchmark/cases/)共 11 组 46 项。06–07 索引 22 个通用变体，01–05 另关联 [24 个业务原子操作](../../benchmark/cases/business_operations/README.md)，其中 23 个有 TraitPort 数据。操作通过不代表整组通过。
+  - **反查** · [正式测例](../../benchmark/cases/)共 11 组 46 项。06–07 索引 22 个通用变体，01–05 另关联 [24 个业务原子操作](../../benchmark/cases/business_operations/README.md)，每个操作都有 10 种独立实现。操作通过不代表整组通过。
 - **01 启动装配与退出** · 4 子类 · 15 项 · 迁移 9/15 · 功能 2/15 · 性能 2/15 · 外推风险 9
   - **01.01 同一宿主按组装配检查点后端** · 4 项 · 迁移 3/4 · 功能 1/4 · 性能 1/4 · 外推风险 2
     - 01.01.01 同一接口可同时加载多份实现，按来源调用各自工厂 · AcTrail · `apps/daemon/src/services/checkpoint/service.rs:82` → `core/checkpoint/src/factory.rs:22` → `core/checkpoint/src/backends/dynamic.rs:17` <a name="req-01.01.01"></a>
@@ -210,8 +210,8 @@
   - **04.03 异步调用与任务调度** · 4 项 · 迁移 1/4 · 功能 1/4 · 性能 0/4 · 外推风险 4
     - 04.03.01 共享处理器借用请求和运行上下文，等待结束后返回独立结果 · xiaoO · `X/agent-contracts/src/tool/executor.rs:8` → `X/tool/src/impl/mcp/executor.rs:32` ／ RAM-A · `K/ram-a-kv/src/event_registry.rs:49` → `K/ram-a-kv/src/api.rs:130` → `K/ram-a-kv/src/handlers/turn_start.rs:42` <a name="req-04.03.01"></a>
       - [ ] 迁移 · 待确认 · 接口不直接接收 async 方法。改为操作句柄仍需证明等待期间的借用、并发调用与任务释放 · [接口约束](../../crates/traitport-macros/src/lib.rs#L23)、[值接口](../../crates/traitport-macros/src/value/mod.rs#L33)、[对象线程约束](../../crates/traitport/src/value/automatic/binding.rs#L22)
-      - [ ] 功能 · 缺少完整场景验证
-      - [ ] 性能 · 代表漂移 · 两个借用只在同步调用栈内存活 · [borrowed_multiple_arguments](../../benchmark/cases/complex_value_calls/borrowed_multiple_arguments/crates/traitport/host/src/main.rs) · 仅静态与 dyn-loader [async_borrow](../../benchmark/cases/business_operations/async_borrow/case.toml)
+      - [ ] 功能 · [TraitPort 宿主](../../benchmark/cases/business_operations/async_borrow/crates/traitport/host/src/main.rs)在单线程挂起期间保留两处借用，[插件](../../benchmark/cases/business_operations/async_borrow/crates/traitport/plugins/plugin_1/src/lib.rs)在恢复时读取输入。并发调用与取消后的释放仍需验证
+      - [ ] 性能 · 代表漂移 · [borrowed_multiple_arguments](../../benchmark/cases/complex_value_calls/borrowed_multiple_arguments/crates/traitport/host/src/main.rs) 的两个借用只在同步调用栈内存活 · 局部操作 [async_borrow](../../benchmark/cases/business_operations/async_borrow/case.toml) 包含一次唤醒和两次轮询
     - 04.03.02 按整批副作用决定串行或并发，保留构建失败的原序位 · xiaoO · `X/core/src/tool_exec.rs:57` → `X/core/src/tool_exec.rs:164` → `X/core/src/tool_exec.rs:326` <a name="req-04.03.02"></a>
       - [ ] 迁移 · 待确认 · 宿主可保留调度，但仍要验证并发等待、原序重组及整批取消，不假设并发等于多线程 · [批处理与折叠](../../crates/traitport-macros/src/lib.rs#L42)、[接口约束](../../crates/traitport-macros/src/lib.rs#L23)
       - [ ] 功能 · 缺少完整场景验证

@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(CASE.parents[2] / "run"))
 from build import Build
 from catalog import Case
-from constants import IMPLEMENTATIONS, RESULTS, SEED, WORKSPACE
+from constants import IMPLEMENTATIONS, RESULTS, ROUNDS, SEED, WORKSPACE
 
 
 def expected_result(depth, seed, count):
@@ -42,7 +42,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--depths", type=int, nargs="+", default=[1, 2, 4, 8, 16])
     parser.add_argument("--seed", type=int, default=17, help="root instance seed")
-    parser.add_argument("--rounds", type=int, default=21)
+    parser.add_argument("--rounds", type=int, default=ROUNDS)
     case = Case.discover()[CASE.relative_to(WORKSPACE / "cases").as_posix()]
     parser.add_argument("--iterations", type=int, default=case.iterations)
     parser.add_argument("--cpu", type=int, default=min(os.sched_getaffinity(0)))

@@ -105,6 +105,53 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
+name = "benchmark_business_operations_assemble_pair_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_assemble_pair_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_abi_stable_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_assemble_pair_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_c_abi_shared_library_plugin_2"
+version = "0.1.0"
+
+[[package]]
 name = "benchmark_business_operations_assemble_pair_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -134,7 +181,85 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_assemble_pair_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_fidius_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_stabby_interface",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_stabby_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_pair_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_assemble_pair_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -173,6 +298,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_assemble_pair_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_assemble_pair_wasmtime_plugin_2"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_assemble_single_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_abi_stable_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_assemble_single_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_c_abi_shared_library_plugin_2"
+version = "0.1.0"
+
+[[package]]
 name = "benchmark_business_operations_assemble_single_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -202,7 +390,85 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_assemble_single_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_fidius_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_stabby_interface",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_stabby_plugin_2"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_assemble_single_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_assemble_single_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -241,6 +507,66 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_assemble_single_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_assemble_single_wasmtime_plugin_2"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_async_borrow_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_async_borrow_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_async_borrow_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -263,10 +589,153 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_async_borrow_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_stabby_interface",
+ "libc",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_async_borrow_static_direct_method_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_static_trait_object_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_traitport_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_traitport_interface",
+ "libc",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_traitport_interface"
+version = "0.1.0"
+dependencies = [
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_traitport_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_async_borrow_traitport_interface",
+ "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_async_borrow_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_atomic_batch_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_atomic_batch_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_c_abi_shared_library_interface",
 ]
 
 [[package]]
@@ -292,7 +761,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_atomic_batch_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_atomic_batch_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_atomic_batch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -323,6 +854,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_atomic_batch_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_atomic_batch_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_batch_progress_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
 name = "benchmark_business_operations_batch_progress_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -345,7 +923,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_batch_progress_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_batch_progress_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_batch_progress_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -376,6 +1016,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_batch_progress_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_batch_progress_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_cache_ack_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_cache_ack_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_cache_ack_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -398,7 +1094,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_cache_ack_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_stabby_interface",
+ "libc",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_cache_ack_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_cache_ack_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -429,6 +1188,61 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_cache_ack_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_cache_ack_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_drain_gate_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_drain_gate_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -451,7 +1265,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_drain_gate_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_drain_gate_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_drain_gate_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -482,6 +1358,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_drain_gate_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_drain_gate_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_effect_plan_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
 name = "benchmark_business_operations_effect_plan_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -504,7 +1427,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_effect_plan_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_effect_plan_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_effect_plan_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -535,6 +1520,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_effect_plan_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_effect_plan_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_event_dispatch_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
 name = "benchmark_business_operations_event_dispatch_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -557,7 +1589,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_event_dispatch_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_dispatch_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_event_dispatch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -588,6 +1682,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_event_dispatch_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_dispatch_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_event_move_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_event_move_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_event_move_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_event_move_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_event_move_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -610,7 +1760,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_event_move_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+ "serde",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_event_move_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_event_move_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -641,6 +1854,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_event_move_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_event_move_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_hook_switch_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_hook_switch_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_hook_switch_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -663,7 +1932,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_hook_switch_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+ "serde",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_hook_switch_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_hook_switch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -694,6 +2026,54 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_hook_switch_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_hook_switch_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_policy_map_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_policy_map_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_policy_map_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
 name = "benchmark_business_operations_policy_map_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -716,7 +2096,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_policy_map_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_policy_map_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_policy_map_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_policy_map_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_policy_map_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_policy_map_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -747,6 +2189,61 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_policy_map_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_policy_map_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_poll_ready_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_poll_ready_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -769,7 +2266,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_poll_ready_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_poll_ready_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_poll_ready_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -800,6 +2359,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_poll_ready_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_poll_ready_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_record_batch_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_record_batch_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_record_batch_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_record_batch_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_record_batch_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -822,7 +2437,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_record_batch_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+ "serde",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_record_batch_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_record_batch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -853,6 +2531,54 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_record_batch_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_record_batch_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_route_batch_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_route_batch_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_route_batch_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
 name = "benchmark_business_operations_route_batch_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -875,7 +2601,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_route_batch_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_route_batch_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_route_batch_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_route_batch_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_route_batch_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_route_batch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -903,6 +2691,42 @@ version = "0.1.0"
 dependencies = [
  "benchmark_business_operations_route_batch_traitport_interface",
  "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_route_batch_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_scan_all_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_scan_all_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_scan_all_abi_stable_interface",
 ]
 
 [[package]]
@@ -940,7 +2764,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_scan_all_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_all_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_all_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_all_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_all_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_scan_all_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -968,6 +2854,42 @@ version = "0.1.0"
 dependencies = [
  "benchmark_business_operations_scan_all_traitport_interface",
  "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_all_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_scan_stop_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_scan_stop_abi_stable_interface",
 ]
 
 [[package]]
@@ -1005,7 +2927,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_scan_stop_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_stop_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_stop_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_stop_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_scan_stop_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_scan_stop_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -1036,6 +3020,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_scan_stop_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_scan_stop_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_stream_deadline_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+
+[[package]]
 name = "benchmark_business_operations_stream_deadline_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -1058,7 +3089,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_stream_deadline_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_deadline_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_stream_deadline_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -1086,6 +3179,42 @@ version = "0.1.0"
 dependencies = [
  "benchmark_business_operations_stream_deadline_traitport_interface",
  "traitport",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_deadline_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_stream_reset_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_stream_reset_abi_stable_interface",
 ]
 
 [[package]]
@@ -1123,7 +3252,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_stream_reset_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_reset_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_reset_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_reset_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_stream_reset_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_stream_reset_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -1154,6 +3345,61 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_stream_reset_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_stream_reset_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_tool_registry_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_tool_registry_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -1176,7 +3422,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_tool_registry_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+ "serde",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_tool_registry_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_tool_registry_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -1207,6 +3516,61 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_tool_registry_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_tool_registry_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_transaction_finish_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_transaction_finish_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -1229,7 +3593,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_transaction_finish_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_transaction_finish_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_transaction_finish_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -1260,6 +3686,61 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_transaction_finish_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_transaction_finish_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_try_send_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_try_send_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_try_send_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_try_send_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -1282,7 +3763,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_try_send_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_try_send_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_try_send_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -1313,6 +3856,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_try_send_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_try_send_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_vector_batch_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_vector_batch_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_vector_batch_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -1335,7 +3934,70 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_vector_batch_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_stabby_interface",
+ "libc",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_vector_batch_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_vector_batch_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -1366,6 +4028,61 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_vector_batch_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_vector_batch_wasmtime_plugin_1"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_abi_stable_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_abi_stable_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_abi_stable_interface"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_abi_stable_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "abi_stable",
+ "benchmark_business_operations_worker_reply_abi_stable_interface",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_c_abi_shared_library_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_c_abi_shared_library_interface",
+ "libc",
+ "libloading 0.8.9",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_c_abi_shared_library_interface"
+version = "0.1.0"
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_c_abi_shared_library_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_c_abi_shared_library_interface",
+]
+
+[[package]]
 name = "benchmark_business_operations_worker_reply_dyn_loader_host"
 version = "0.1.0"
 dependencies = [
@@ -1388,7 +4105,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "benchmark_business_operations_worker_reply_fidius_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_fidius_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_fidius_interface"
+version = "0.1.0"
+dependencies = [
+ "fidius",
+ "fidius-host",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_fidius_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_fidius_interface",
+ "fidius",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_stabby_host"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_stabby_interface",
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_stabby_interface"
+version = "0.1.0"
+dependencies = [
+ "libloading 0.8.9",
+ "stabby",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_stabby_plugin_1"
+version = "0.1.0"
+dependencies = [
+ "benchmark_business_operations_worker_reply_stabby_interface",
+ "stabby",
+]
+
+[[package]]
 name = "benchmark_business_operations_worker_reply_static_direct_method_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_static_function_pointer_calls_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_static_trait_object_calls_host"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -1417,6 +4196,18 @@ dependencies = [
  "benchmark_business_operations_worker_reply_traitport_interface",
  "traitport",
 ]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_wasmtime_host"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "wasmtime",
+]
+
+[[package]]
+name = "benchmark_business_operations_worker_reply_wasmtime_plugin_1"
+version = "0.1.0"
 
 [[package]]
 name = "benchmark_complex_value_calls_borrowed_multiple_arguments_abi_stable_host"

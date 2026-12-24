@@ -1,11 +1,13 @@
 """Check business operations against an independent field and state model."""
+import os
 from pathlib import Path
 import struct
 import subprocess
 import tomllib
 
 ROOT = Path(__file__).resolve().parent
-RELEASE = ROOT.parents[1] / "target" / "release"
+TARGET = Path(os.environ.get("CARGO_TARGET_DIR", ROOT.parents[1] / "target")).resolve()
+RELEASE = TARGET / "release"
 MASK = (1 << 64) - 1
 
 
@@ -116,7 +118,11 @@ def verify():
             reference = expected(name, count)
             for manifest in case.parent.glob("crates/*/host/Cargo.toml"):
                 host = RELEASE / tomllib.loads(manifest.read_text())["bin"][0]["name"]
-                command = [host, RELEASE, str(count)]
+                # Wasmtime hosts run natively but load their cross-compiled guests.
+                plugins = RELEASE
+                if manifest.parent.parent.name == "wasmtime":
+                    plugins = TARGET / "wasm32-unknown-unknown" / "release"
+                command = [host, plugins, str(count)]
                 sample = subprocess.check_output(command, timeout=15).split(b",")
                 assert len(sample) == 8 and int(sample[-1]) == reference, (host, count, sample)
                 checks += 1

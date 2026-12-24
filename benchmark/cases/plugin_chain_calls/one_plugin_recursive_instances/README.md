@@ -19,11 +19,11 @@ implementations. [Four-plugin chain](../four_plugins_scalar_input/README.md)
 ## Compare depths
 
 From the repository root, run the following command to build all
-implementations and compare their CPU time per root call.
+implementations and compare their CPU time per root call over 10 rounds by default.
 
 ```sh
 python3 benchmark/cases/plugin_chain_calls/one_plugin_recursive_instances/compare_depths.py \
-    --depths 1 2 4 8 16 --seed 17 --rounds 21
+    --depths 1 2 4 8 16 --seed 17
 ```
 
 The comparison runs each depth and implementation in a fresh process, shuffles

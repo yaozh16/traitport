@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WORKSPACE = ROOT / "benchmark"
 RESULTS = ROOT / "local" / "bench"
-ROUNDS = 21
+ROUNDS = 10
 SCALE = 1.0
 SEED = 712
 BUILD_HEARTBEAT_SECONDS = 10

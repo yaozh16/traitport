@@ -1,0 +1,13 @@
+# Core Wasm guest for business_operations/vector_batch.
+cargo-features = ["per-package-target"]
+
+[package]
+forced-target = "wasm32-unknown-unknown"
+name = "benchmark_business_operations_vector_batch_wasmtime_plugin_1"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "business_operations_vector_batch_wasmtime_plugin_1"
+crate-type = ["cdylib"]

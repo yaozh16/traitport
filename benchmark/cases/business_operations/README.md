@@ -1,6 +1,6 @@
 # Business operations
 
-Each operation isolates one part of a [business requirement](../../../docs/architecture/coverage-matrix.md). Each executable owns its implementation and timing loop. Compare within a row. A missing host means no equivalent implementation has been measured.
+Each of the 24 operations isolates one part of a [business requirement](../../../docs/architecture/coverage-matrix.md). Each has ten independent implementations under `<case>/crates/`. Each implementation owns its data types, business logic, calls, result handling and timing loop. Compare implementations of the same operation.
 
 | Case | Requirement | Measured operation |
 | --- | --- | --- |
@@ -31,13 +31,33 @@ Each operation isolates one part of a [business requirement](../../../docs/archi
 
 ## Support and measurement
 
+The links below show how each implementation delivers rows and handles an early stop in `scan_stop`. The timer includes the work needed to pass data and consume results through each interface.
+
+| Implementation | Call and data access |
+| --- | --- |
+| [Direct calls](scan_stop/crates/static_direct_method_calls/) | Call a method on a concrete Rust type. |
+| [Function pointers](scan_stop/crates/static_function_pointer_calls/) | Resolve typed Rust function pointers and call them with the receiver. |
+| [Trait objects](scan_stop/crates/static_trait_object_calls/) | Call methods through a Rust `dyn` trait object. |
+| [C ABI](scan_stop/crates/c_abi_shared_library/) | Bind C symbols and pass pointers, lengths and callback contexts explicitly. The owner supplies the release function for transferred allocations. |
+| [TraitPort](scan_stop/crates/traitport/) | Bind the generated module and use its object methods, borrowed views and byte visitors. |
+| [dyn-loader](scan_stop/crates/dyn_loader/) | Load the native factory and call the Rust trait through `SafeArcDyn`. |
+| [Stabby](scan_stop/crates/stabby/) | Check the export signature and use Stabby trait objects and stable containers. |
+| [abi_stable](scan_stop/crates/abi_stable/) | Check the root module and use `sabi_trait` objects with ABI-stable views and owned values. |
+| [Fidius](scan_stop/crates/fidius/) | Use generated clients and a host interface for callbacks. For variable prefixes in `record_batch`, `vector_batch` and `cache_ack`, serialize the borrowed slice with the generated method ID. |
+| [Wasmtime](scan_stop/crates/wasmtime/) | Call typed WebAssembly exports, transfer buffers through linear memory and use host imports for callbacks. |
+
 - Selection is a host responsibility. Keep each selected image alive through the last object drop. Both assembly hosts accept an optional comma-separated ordered list of distinct IDs from 1 and 2. Only selected implementations are instantiated. Timing starts at parsing and ends at the first result. File caches may be warm. Failure recovery is outside these cases.
-- Use native methods for scalar queries, borrowed slices, plugin-owned state and synchronous binary visits. The scan protocol reserves an empty slice for readiness. Check the visitor decision after every delivery. The caller can retain a decoding error and return false. An async stream needs separate cancellation and lifetime handling.
+- The scan starts with a readiness marker, encoded as an empty slice or a separate tag. Check the visitor decision after every delivery. The caller can retain a decoding error and return false. An async stream needs separate cancellation and lifetime handling.
 - Use owned records and typed results where the consumer needs ownership or a structured decision. The measured cost includes the selected representation and its destruction. Prepared borrowed inputs exclude construction. Transaction tokens model one open transaction per backend. The worker owns its thread and joins on drop.
-- A borrowed future must keep its request, context, service and library alive until completion or cancellation. A blocking call or copied request changes this contract. TraitPort has no entry for this case. Other empty cells likewise mean no measured implementation here. They make no claim about framework limitations.
+- In [async_borrow](async_borrow/crates/), one task borrows the original request and context across a single wake. The second poll reads both inputs. Rust and dyn-loader use boxed futures. Stabby returns a `DynFutureUnsync`. C ABI and abi_stable expose pollable tasks. [TraitPort](async_borrow/crates/traitport/host/src/main.rs) keeps the future in the host and lends the inputs to the plugin on each poll. Fidius and Wasmtime transport the inputs on resume. The operation runs on one thread and measures completion only.
+- In `worker_reply`, Wasmtime runs the guest on a persistent host thread. In `poll_ready`, the guest calls host imports to access a Unix socket held in the store. Both cases include the host work in each operation.
 - The static compiler can see both sides of each call, including callback loops. Treat these numbers as application costs under each implementation. They cannot isolate an indirect call by subtraction.
 
 ## Measurements
+
+The [current comparison charts](../../../docs/performance/README.md#comparison-charts) cover all ten implementations for every business operation. See the [reproduction steps](#reproduce) to repeat the comparison.
+
+The tables below preserve a historical run with direct calls, dyn-loader, 23 TraitPort cases and three C ABI cases. Blank cells indicate missing samples in that run.
 
 Run `20261216-025300-981607` on the working tree based on `0644b1c`, 21 paired rounds pinned to CPU 0, order seed 712. Each row reports medians. CPU is ns per operation, including a whole scan or batch where applicable. The last column compares TraitPort to the lowest median among measured dynamic alternatives. Negative values favor TraitPort. The ± margin uses the runner's paired 95% bootstrap with 2,000 draws for that pair. Selection of the fastest reference adds uncertainty.
 
@@ -114,9 +134,20 @@ The working tree uses [tagged scalar replies](../../../docs/architecture/README.
 
 ## Reproduce
 
-From the repository root, build and sample this group and the three complex value controls without overwriting the full benchmark charts. Then check the release binaries against the independent reference, including all four selection orders.
+From the repository root on Linux, build the hosts and plugins with the pinned Rust toolchain and its `wasm32-unknown-unknown` target. Check all 240 combinations against the independent Python reference, including all four selection orders for the assembly cases.
 
 ```sh
-(cd benchmark/cases && python3 ../run/main.py --no-update-readme --cases $(dirname business_operations/*/case.toml complex_value_calls/*/case.toml))
+cargo build --release --locked --manifest-path benchmark/Cargo.toml \
+  -p 'benchmark_business_operations_*'
 python3 benchmark/cases/business_operations/verify.py
+```
+
+The following command samples all ten implementations and the three complex value controls. It preserves the full benchmark charts.
+
+```sh
+(
+  cd benchmark/cases &&
+  python3 ../run/main.py --no-update-readme \
+    --cases $(dirname business_operations/*/case.toml complex_value_calls/*/case.toml)
+)
 ```

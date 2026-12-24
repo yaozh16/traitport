@@ -1,0 +1,12 @@
+[package]
+name = "benchmark_business_operations_scan_all_stabby_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "business_operations_scan_all_stabby_interface"
+
+[dependencies]
+libloading.workspace = true
+stabby.workspace = true

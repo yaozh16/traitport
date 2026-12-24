@@ -118,7 +118,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline", type=Path)
-    parser.add_argument("--rounds", type=int, default=7)
+    parser.add_argument("--rounds", type=int, default=10)
     parser.add_argument("--iterations", type=int, default=1000000)
     parser.add_argument("--methods", type=int, nargs="+", default=[1, 4, 16, 64], choices=[1, 4, 16, 64])
     parser.add_argument("--populations", type=int, nargs="+", default=[32, 65536])

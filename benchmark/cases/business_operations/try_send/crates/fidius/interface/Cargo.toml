@@ -1,0 +1,15 @@
+[package]
+name = "benchmark_business_operations_try_send_fidius_interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "business_operations_try_send_fidius_interface"
+
+[dependencies]
+fidius.workspace = true
+fidius-host = { workspace = true, optional = true }
+
+[features]
+host = ["fidius/host", "dep:fidius-host"]

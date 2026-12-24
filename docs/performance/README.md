@@ -37,6 +37,7 @@ path with `--cases`. Each category's README describes its variants.
 | Pass a reference to a 7-element array | [`fixed_array_arguments/length_7`](../../benchmark/cases/fixed_array_arguments/length_7/README.md) |
 | Pass a reference to a 31-element array | [`fixed_array_arguments/length_31`](../../benchmark/cases/fixed_array_arguments/length_31/README.md) |
 | Pass a reference to a 64-element array | [`fixed_array_arguments/length_64`](../../benchmark/cases/fixed_array_arguments/length_64/README.md) |
+| Run one of [24 business operations](../../benchmark/cases/business_operations/README.md) with all ten implementations | `business_operations/<case>`, for example `business_operations/scan_stop` |
 
 ### Implementations
 
@@ -77,15 +78,18 @@ toolchain and a C toolchain.
 python3 benchmark/run/main.py
 ```
 
-This runs all cases and implementations for 21 rounds.
+This runs all applicable cases and implementations for 10 rounds by default.
+Use `--rounds` to change the count for one run.
 
 ### Run selected cases and implementations
 
 Use `--cases` and `--implementations` to select the comparison. Omit either
-option to include every entry in that group.
+option to include every entry in that group. Use `--no-update-readme` for a
+partial run to preserve the full comparison charts.
 
 ```sh
 python3 benchmark/run/main.py \
+  --no-update-readme \
   --cases single_object_calls/small_state single_object_calls/large_state \
   --implementations traitport c_abi_shared_library
 ```
