@@ -79,6 +79,7 @@ class SvgTable:
     ROW_LABEL_COLOR = "#f4f7fa"
     COLOR_SCALE_HEIGHT = 86
     CELL_FONT_SIZE = 15
+    LINE_HEIGHT = 18
 
     def __init__(self, column_widths, row_heights, description):
         self.columns = list(accumulate(column_widths, initial=0))
@@ -101,8 +102,7 @@ class SvgTable:
         width, height = right - left, bottom - top
         x = {"start": left + 9, "middle": left + width / 2, "end": right - 8}[anchor]
         label_lines = label.splitlines()
-        line_height = 18
-        first_baseline = top + (height - (len(label_lines) - 1) * line_height) / 2 + 5
+        first_baseline = top + (height - (len(label_lines) - 1) * self.LINE_HEIGHT) / 2 + 5
         weight = "bold" if bold else "normal"
         attrs = f'text-anchor="{anchor}" font-size="{self.CELL_FONT_SIZE}" font-weight="{weight}"'
         if anchor == "end":
@@ -115,7 +115,7 @@ class SvgTable:
             f'    <rect x="{left}" y="{top}" width="{width}" height="{height}" fill="{background}" stroke="#acb8c4"/>'
         )
         for index, line in enumerate(label_lines):
-            y = first_baseline + index * line_height
+            y = first_baseline + index * self.LINE_HEIGHT
             contents = escape(line)
             if flag and index == 0:
                 contents = f'<tspan fill="#d32f2f">⚑</tspan> {contents}'
@@ -251,11 +251,19 @@ class PerformanceTable:
             table.cell(column, 2, metric.column, background=header, bold=True)
             table.cell(column + 1, 2, "Δ (%)", background=header, bold=True)
 
-    def draw_workloads(self, table, first_row, specs):
+    @staticmethod
+    def workload_labels(specs):
+        # Preserve explicit line breaks and wrap each part of the variant independently.
+        for spec in specs.values():
+            workload = spec["workload"].format(**spec["parameters"])
+            variant = spec["variant"]
+            if variant is not None:
+                lines = variant.format(**spec["parameters"]).splitlines()
+                variant = "\n".join(fill(line, width=16, break_on_hyphens=False) for line in lines)
+            yield workload, variant
+
+    def draw_workloads(self, table, first_row, labels):
         # Span only consecutive rows whose recorded, resolved workload labels match.
-        labels = [(spec["workload"].format(**spec["parameters"]),
-                   spec["variant"].format(**spec["parameters"]) if spec["variant"] is not None else None)
-                  for spec in specs.values()]
         row = first_row
         for workload, grouped in groupby(labels, key=lambda label: label[0]):
             variants = [variant for _, variant in grouped]
@@ -281,11 +289,15 @@ class PerformanceTable:
         first_static = len(self.WORKLOAD_COLUMN_WIDTHS)
         first_dynamic = first_static + len(static)
         heading_heights = [44, 42, 34]
+        labels = list(self.workload_labels(specs))
+        # A 44 px row fits two lines. Expand the whole row before placing any cells.
+        row_heights = [44 + max(0, len((variant or "").splitlines()) - 2) * SvgTable.LINE_HEIGHT
+                       for _, variant in labels]
         table = SvgTable([*self.WORKLOAD_COLUMN_WIDTHS, *([82] * len(static)), 166, *([122, 130] * len(frameworks))],
-                         [*heading_heights, *([44] * len(specs))], metric.description)
+                         [*heading_heights, *row_heights], metric.description)
         self.draw_headings(table, metric, static, shared_frameworks, wasm_frameworks)
         first_workload_row = len(heading_heights)
-        self.draw_workloads(table, first_workload_row, specs)
+        self.draw_workloads(table, first_workload_row, labels)
         for row, (case, spec) in enumerate(specs.items(), start=first_workload_row):
             values = self.summary[case]
             # Keep precision for ranking and deltas. Round only the displayed cells.
