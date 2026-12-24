@@ -25,7 +25,10 @@ impl Service {
 #[fidius::plugin_impl(Operation, config = Config)]
 impl Operation for Service {
     fn stream(&self, seed: u64) -> u64 {
-        for j in 0..4 {
+        // Treat both stream lengths as runtime input so the compiler cannot
+        // unroll the entire retry into thirteen layout-sensitive call sites.
+        let [first, retry] = std::hint::black_box([4u64, 8]);
+        for j in 0..first {
             if !self.visitor.visit(&Some((seed + j).to_le_bytes())).unwrap() {
                 return 0;
             }
@@ -33,7 +36,7 @@ impl Operation for Service {
         if !self.visitor.visit(&None).unwrap() {
             return 0;
         }
-        for j in 0..8 {
+        for j in 0..retry {
             if !self
                 .visitor
                 .visit(&Some((seed + j + 17).to_le_bytes()))

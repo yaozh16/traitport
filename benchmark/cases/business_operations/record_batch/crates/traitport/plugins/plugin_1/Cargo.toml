@@ -9,5 +9,5 @@ name = "business_operations_record_batch_traitport_plugin_1"
 crate-type = ["cdylib"]
 
 [dependencies]
-api={package="benchmark_business_operations_record_batch_traitport_interface",path="../../interface"}
-traitport.workspace=true
+api = { package = "benchmark_business_operations_record_batch_traitport_interface", path = "../../interface" }
+traitport = { path = "../../../../../../../../crates/traitport", default-features = false }

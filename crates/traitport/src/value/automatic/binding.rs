@@ -1,9 +1,9 @@
 //! Immutable interface bindings and compact owners of plugin state.
 use super::{MethodBinding, ScalarCall};
 use crate::value::ValueTable;
-use core::marker::PhantomData;
+use core::{borrow::Borrow, marker::PhantomData};
 
-/// Host metadata shared by every object created from one negotiated interface.
+/// Immutable metadata negotiated once for an interface.
 #[repr(C)]
 #[derive(Clone)]
 pub struct ValueBinding<'lib, const N: usize> {
@@ -14,7 +14,7 @@ pub struct ValueBinding<'lib, const N: usize> {
     pub call_scalar: Option<ScalarCall>,
 }
 
-/// Targets without pointer atomics keep an independent copy of immutable metadata.
+/// Standard bindings share metadata when pointer atomics are available.
 #[cfg(target_has_atomic = "ptr")]
 pub type ValueBindings<'lib, const N: usize> = alloc::sync::Arc<ValueBinding<'lib, N>>;
 #[cfg(not(target_has_atomic = "ptr"))]
@@ -22,27 +22,31 @@ pub type ValueBindings<'lib, const N: usize> = ValueBinding<'lib, N>;
 
 /// The pointer keeps opaque objects local to their thread. The binding borrows the image.
 #[repr(C)]
-pub struct BoundValue<'lib, const N: usize> {
+pub struct BoundValue<
+    'lib,
+    const N: usize,
+    B: Borrow<ValueBinding<'lib, N>> = ValueBindings<'lib, N>,
+> {
     pub pointer: *mut (),
-    pub binding: ValueBindings<'lib, N>,
+    pub binding: B,
     private: PhantomData<&'lib ()>,
 }
 
-impl<'lib, const N: usize> BoundValue<'lib, N> {
+impl<'lib, const N: usize, B: Borrow<ValueBinding<'lib, N>>> BoundValue<'lib, N, B> {
     /// # Safety
     /// The binding must contain a validated factory and its matching destruction entry.
-    pub unsafe fn new(binding: ValueBindings<'lib, N>) -> Self {
+    pub unsafe fn new(binding: B) -> Self {
         Self {
-            pointer: (binding.table.create)(),
+            pointer: (binding.borrow().table.create)(),
             binding,
             private: PhantomData,
         }
     }
 }
 
-impl<const N: usize> Drop for BoundValue<'_, N> {
+impl<'lib, const N: usize, B: Borrow<ValueBinding<'lib, N>>> Drop for BoundValue<'lib, N, B> {
     fn drop(&mut self) {
-        // State is destroyed while its shared binding and image borrow are still alive.
-        unsafe { (self.binding.table.destroy)(self.pointer) };
+        // Inline and shared bindings both keep the originating image alive.
+        unsafe { (self.binding.borrow().table.destroy)(self.pointer) };
     }
 }

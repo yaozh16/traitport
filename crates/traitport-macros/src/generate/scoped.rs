@@ -8,6 +8,7 @@ use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 
 pub(super) fn generate(contract: Contract) -> TokenStream {
+    let storage = contract.strategy.storage();
     let Contract {
         name,
         visibility,
@@ -29,9 +30,9 @@ pub(super) fn generate(contract: Contract) -> TokenStream {
     let mut factory_field = TokenStream::new();
     let mut factory_adapter = TokenStream::new();
     let mut factory_call = TokenStream::new();
-    let mut destroy_state = quote!(drop(unsafe {
-        ::traitport::__private::Box::from_raw(state.cast::<T>())
-    }));
+    let mut destroy_state = quote!(unsafe {
+        <#storage as ::traitport::__private::HeapStorage<T>>::destroy(state.cast::<T>())
+    });
     for (index, method) in methods.iter().enumerate() {
         let method_name = &method.name;
         let docs = &method.docs;
@@ -61,8 +62,7 @@ pub(super) fn generate(contract: Contract) -> TokenStream {
                 quote!(::traitport::__private::store_in_region(#region, value))
             } else {
                 quote!(
-                    ::traitport::__private::Box::into_raw(::traitport::__private::Box::new(value))
-                        .cast()
+                    <#storage as ::traitport::__private::HeapStorage<_>>::store(value).cast()
                 )
             };
             factory_adapter = quote! {

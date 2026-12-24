@@ -70,7 +70,9 @@ pub fn interface(contract: Contract) -> TokenStream {
     let heap_private = format_ident!("__traitport_heap_{}", contract.name);
     let transient = crate::transient::generate(&contract);
     let transient_private = format_ident!("__traitport_transient_{}", contract.name);
+    let storage = contract.strategy.storage();
     let Contract {
+        strategy: _,
         scoped: _,
         batch: _,
         fold: _,
@@ -316,7 +318,7 @@ pub fn interface(contract: Contract) -> TokenStream {
             }
             impl Table {
                 const fn for_implementation<Implementation: super::#name + 'static>() -> Self {
-                    Self::with_storage::<Implementation, ::traitport::__private::Boxed>()
+                    Self::with_storage::<Implementation, #storage>()
                 }
                 const fn with_storage<Implementation: super::#name + 'static, Policy: ::traitport::__private::HeapStorage<Implementation>>() -> Self {
                     Table {

@@ -192,21 +192,18 @@ class PerformanceTable:
                             default=cls.DEFAULT_COLOR_THRESHOLD,
                             help="relative difference in percent at which README colors reach full red or green")
 
-    @staticmethod
-    def require_full_selection(cases, implementations):
-        if set(cases) != set(Case.discover()) or set(implementations) != set(IMPLEMENTATIONS):
-            raise ValueError("README requires one completed run containing all cases and all implementations")
+    @property
+    def complete(self):
+        # Incremental runs can cover the full comparison through retained results.
+        return all(name in self.summary.get(case.name, {})
+                   for case in Case.discover().values() for name in IMPLEMENTATIONS
+                   if case.implementation(name).available)
 
     @staticmethod
     def latest():
-        candidates = []
-        for path in RESULTS.glob("*/environment.json"):
-            environment = json.loads(path.read_text())
-            if environment.get("status") == "completed" and (path.parent / "summary.json").is_file():
-                candidates.append(path.parent)
-        if not candidates:
-            raise FileNotFoundError("no completed run from benchmark/run/main.py exists")
-        return max(candidates, key=lambda path: (path / "environment.json").stat().st_mtime_ns)
+        for path, _ in Report.completed_runs(RESULTS):
+            return path
+        raise FileNotFoundError("no completed run from benchmark/run/main.py exists")
 
     @classmethod
     def comparison_color(cls, relative_percent, full_scale=DEFAULT_COLOR_THRESHOLD):
@@ -335,8 +332,8 @@ class PerformanceTable:
 
     def require_publishable(self, directory):
         # Only replacing the repository's official charts requires current full coverage.
-        if directory.resolve() == self.OUTPUT_DIRECTORY.resolve():
-            self.require_full_selection(self.environment["cases"], self.environment["implementations"])
+        if directory.resolve() == self.OUTPUT_DIRECTORY.resolve() and not self.complete:
+            raise ValueError("README requires results for every applicable case and implementation")
 
     def write_cpu(self, path):
         self.require_publishable(path.parent)

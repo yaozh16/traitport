@@ -31,6 +31,7 @@ impl Argument {
         let name = &pattern.ident;
         let ty = &arg.ty;
         let mut borrowed_text = false;
+        let mut borrowed_decode = None;
         let mut record_element = None;
         let mut fixed_value = Some(quote!(&#name));
         let (owned, tag, encode, pass): (Type, &str, TokenStream, TokenStream) =
@@ -41,6 +42,9 @@ impl Argument {
                 match &*reference.elem {
                     Type::Path(p) if p.path.is_ident("str") => {
                         borrowed_text = true;
+                        borrowed_decode = Some(
+                            quote!(let #name = ::traitport::__private::decode_str(&mut input);),
+                        );
                         fixed_value = None;
                         (
                             syn::parse_quote!(::traitport::__private::String),
@@ -58,13 +62,13 @@ impl Argument {
                         if borrow_record {
                             record_element = Some((**elem).clone());
                         }
+                        let transport = quote!(<#elem as ::traitport::__private::SliceElement>);
+                        borrowed_decode =
+                            Some(quote!(let #name = #transport::decode_slice(&mut input);));
                         (
-                            syn::parse_quote!(::traitport::__private::Vec<#elem>),
+                            syn::parse_quote!(#transport::Codec),
                             "&slice:",
-                            quote! {
-                                ::traitport::AbiValue::encode(&(#name.len() as u64), &mut bytes);
-                                <#elem as ::traitport::AbiValue>::encode_slice(#name, &mut bytes);
-                            },
+                            quote!(#transport::encode_slice(#name, &mut bytes);),
                             quote!(#name.as_slice()),
                         )
                     }
@@ -92,11 +96,9 @@ impl Argument {
                 "#[traitport(borrow)] requires a shared slice",
             ));
         }
-        let decode = if borrowed_text {
-            quote!(let #name = ::traitport::__private::decode_str(&mut input);)
-        } else {
-            quote!(let #name = <#owned as ::traitport::AbiValue>::decode(&mut input);)
-        };
+        let decode = borrowed_decode.unwrap_or_else(
+            || quote!(let #name = <#owned as ::traitport::AbiValue>::decode(&mut input);),
+        );
         Ok(Self {
             name: name.clone(),
             borrowed_text,

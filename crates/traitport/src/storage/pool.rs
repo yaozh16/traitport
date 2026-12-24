@@ -30,6 +30,31 @@ unsafe impl<T> HeapStorage<T> for Boxed {
     }
 }
 
+// Use the same process allocator as TraitPort containers for this provider's
+// state only. The plugin keeps its own global allocator and panic handler.
+pub struct Lightweight;
+
+// SAFETY: each nonempty slot uses T's exact layout and is released by its
+// creating provider. ZSTs use Box's aligned, allocation-free representation.
+unsafe impl<T> HeapStorage<T> for Lightweight {
+    fn store(value: T) -> *mut T {
+        if size_of::<T>() == 0 {
+            return Boxed::store(value);
+        }
+        let object = crate::data::Allocation::allocate(Layout::new::<T>()).cast::<T>();
+        unsafe { object.write(value) };
+        object
+    }
+
+    unsafe fn destroy(object: *mut T) {
+        if size_of::<T>() == 0 {
+            return unsafe { Boxed::destroy(object) };
+        }
+        unsafe { object.drop_in_place() };
+        unsafe { crate::data::Allocation::deallocate(object.cast(), Layout::new::<T>()) };
+    }
+}
+
 /// A storage marker selects the factory and destructor in the same heap table.
 pub trait HeapExport<T, Storage: HeapStorage<T>> {
     const EXPORT: crate::abi::Export;

@@ -2,13 +2,13 @@
 mod consumer;
 mod timing;
 mod verification;
-use api::Producer;
+use api::{Producer, ProducerModule};
 use timing::{Run, Stamp};
 fn main() {
     let (run, directory) = Run::from_args();
     let loading = Stamp::now();
     let path = directory.join("libcomplex_value_calls_owned_result_traitport_plugin_a.so");
-    let factory = api::load(&path);
+    let factory = load(&path);
     let loading = loading.elapsed();
     let preparing = Stamp::now();
     let object = factory.create();
@@ -18,4 +18,9 @@ fn main() {
     run.measure(loading, preparation, |iterations| {
         consumer::run(iterations, build)
     });
+}
+
+fn load(path: &std::path::Path) -> ProducerModule<'static> {
+    let image = Box::leak(Box::new(unsafe { traitport::Library::open(path) }.unwrap()));
+    ProducerModule::bind(image.module()).unwrap()
 }

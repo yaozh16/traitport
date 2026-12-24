@@ -21,7 +21,8 @@ from sampling import Sampling
 
 class Runner:
     def __init__(self):
-        self.cases = Case.discover()
+        self.catalog = Case.discover()
+        self.cases = self.catalog
         parser = argparse.ArgumentParser(
             description=__doc__,
             epilog="Builds use the nightly pinned in the repository's rust-toolchain.toml.",
@@ -44,7 +45,7 @@ class Runner:
         parser.add_argument("--list", action="store_true",
                             help="print case names, default iteration counts and implementation names, then exit without building")
         parser.add_argument("--update-readme", action=argparse.BooleanOptionalAction, default=True,
-                            help="refresh the README comparison SVGs after a full comparison")
+                            help="refresh comparison SVGs with new measurements and retained results")
         PerformanceTable.add_color_argument(parser)
         self.options = parser.parse_args()
         if self.options.list:
@@ -70,11 +71,7 @@ class Runner:
         except ValueError as error:
             parser.error(str(error))
         names = dict.fromkeys(self.options.implementations or IMPLEMENTATIONS)
-        if self.options.update_readme:
-            try:
-                PerformanceTable.require_full_selection(self.cases, names)
-            except ValueError as error:
-                parser.error(str(error))
+        self.incremental = bool(self.options.cases or self.options.implementations)
         self.implementations = [item for case in self.cases.values() for name in names
                                 if (item := case.implementation(name)).available]
         if not self.implementations:
@@ -118,11 +115,11 @@ class Runner:
         save = lambda: Report.write_atomic(output / "environment.json", json.dumps(environment, indent=2) + "\n")
         save()
         try:
-            environment["build_command"] = Build.run(output)
+            environment["build_command"] = Build.run(output, self.implementations if self.incremental else None)
             save()
             rows = Sampling(self.options, self.implementations, self.case_parameters).collect(output)
             print("[report] calculating medians and paired uncertainty", flush=True)
-            _, rendered = Report(rows).publish(output, environment)
+            _, rendered = Report(rows).publish(output, environment, self.catalog if self.incremental else None)
             environment["status"] = "completed"
             environment["finished_utc"] = datetime.now(timezone.utc).isoformat()
             save()
@@ -136,7 +133,11 @@ class Runner:
             print(f"[{environment['status']}] partial samples remain in {output}; previous log is unchanged", file=sys.stderr, flush=True)
             raise
         if self.options.update_readme:
-            PerformanceTable(output, self.options.color_threshold).update()
+            table = PerformanceTable(output, self.options.color_threshold)
+            if not table.complete:
+                print("[report] some pairs have no measurements yet, keeping existing SVGs", flush=True)
+                return
+            table.update()
             print(f"[done] updated comparison tables in {PerformanceTable.OUTPUT_DIRECTORY} from {output}", flush=True)
 
 

@@ -9,8 +9,7 @@ publish.workspace = true
 name = "complex_value_calls_borrowed_single_argument_traitport_interface"
 
 [features]
-default = ["std"]
-std = ["traitport/loader"]
+traitport-lightweight = []
 
 [dependencies]
 traitport = { path = "../../../../../../../crates/traitport", default-features = false }

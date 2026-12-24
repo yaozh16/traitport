@@ -9,11 +9,6 @@ publish.workspace = true
 name = "complex_value_calls_borrowed_multiple_arguments_traitport_plugin_a"
 crate-type = ["cdylib"]
 
-[features]
-default = ["std"]
-std = ["api/std"]
-linux-plugin-runtime = ["traitport/linux-plugin-runtime"]
-
 [dependencies]
-api = { package = "benchmark_complex_value_calls_borrowed_multiple_arguments_traitport_interface", path = "../../interface", default-features = false }
+api = { package = "benchmark_complex_value_calls_borrowed_multiple_arguments_traitport_interface", path = "../../interface" }
 traitport = { path = "../../../../../../../../crates/traitport", default-features = false }

@@ -11,6 +11,40 @@ mod packed;
 mod transient;
 mod value;
 
+// Each expansion owns its policy. In particular, no feature of the proc-macro
+// crate or global state can change a neighbouring interface.
+#[derive(Clone, Copy)]
+enum Strategy {
+    Standard,
+    Lightweight,
+}
+
+impl Strategy {
+    fn storage(self) -> proc_macro2::TokenStream {
+        match self {
+            Self::Standard => quote::quote!(::traitport::__private::Boxed),
+            Self::Lightweight => quote::quote!(::traitport::__private::Lightweight),
+        }
+    }
+
+    fn bindings(self) -> proc_macro2::TokenStream {
+        match self {
+            Self::Standard => quote::quote!(::traitport::__private::ValueBindings),
+            Self::Lightweight => quote::quote!(::traitport::__private::ValueBinding),
+        }
+    }
+}
+
+fn attribute_index(item: &ItemTrait, name: &str) -> Option<usize> {
+    item.attrs.iter().position(|attr| {
+        let path = attr.path();
+        path.is_ident(name)
+            || (path.segments.len() == 2
+                && path.segments[0].ident == "traitport"
+                && path.segments[1].ident == name)
+    })
+}
+
 // Apply the same build-time policy to the runtime crate's optional destructor.
 #[doc(hidden)]
 #[proc_macro_attribute]
@@ -63,16 +97,53 @@ pub fn storage_destructor_layout(_args: TokenStream, item: TokenStream) -> Token
 /// version when its behavioral contract changes. The full operation group must match.
 #[proc_macro_attribute]
 pub fn interface(args: TokenStream, item: TokenStream) -> TokenStream {
-    let item = parse_macro_input!(item as ItemTrait);
+    let mut item = parse_macro_input!(item as ItemTrait);
+    // Attribute expansion is ordered. Consume a modifier written below interface
+    // here, before generating the trait and its adapters.
+    let strategy = if let Some(index) = attribute_index(&item, "lightweight") {
+        let attr = item.attrs.remove(index);
+        if let Err(error) = attr.meta.require_path_only() {
+            return error.into_compile_error().into();
+        }
+        Strategy::Lightweight
+    } else {
+        Strategy::Standard
+    };
+    expand_interface(args.into(), item, strategy)
+}
+
+// When cfg_attr places lightweight first, the interface attribute still holds
+// the contract. Use the same expansion as the reverse attribute order.
+#[proc_macro_attribute]
+pub fn lightweight(args: TokenStream, item: TokenStream) -> TokenStream {
+    parse_macro_input!(args as syn::parse::Nothing);
+    let mut item = parse_macro_input!(item as ItemTrait);
+    let Some(index) = attribute_index(&item, "interface") else {
+        return syn::Error::new_spanned(item.ident, "expected #[traitport::interface(...)]")
+            .into_compile_error()
+            .into();
+    };
+    let attribute = item.attrs.remove(index);
+    match attribute.meta.require_list() {
+        Ok(list) => expand_interface(list.tokens.clone(), item, Strategy::Lightweight),
+        Err(error) => error.into_compile_error().into(),
+    }
+}
+
+fn expand_interface(
+    args: proc_macro2::TokenStream,
+    item: ItemTrait,
+    strategy: Strategy,
+) -> TokenStream {
     let has_factory = item.items.iter().any(
         |member| matches!(member, syn::TraitItem::Fn(method) if method.sig.receiver().is_none()),
     );
     if !has_factory {
-        return value::expand(args.into(), item)
+        return value::expand(args, item, strategy)
             .unwrap_or_else(syn::Error::into_compile_error)
             .into();
     }
-    model::Contract::parse(args.into(), item)
+    model::Contract::parse(args, item, strategy)
         .map(generate::interface)
         .unwrap_or_else(syn::Error::into_compile_error)
         .into()

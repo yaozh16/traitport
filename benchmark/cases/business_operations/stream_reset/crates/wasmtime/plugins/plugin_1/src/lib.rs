@@ -11,7 +11,10 @@ fn emit(value: u64) -> bool {
 }
 #[no_mangle]
 pub extern "C" fn stream(seed: u64) -> u64 {
-    for j in 0..4 {
+    // Treat both stream lengths as runtime input so the compiler cannot
+    // unroll the entire retry into thirteen layout-sensitive call sites.
+    let [first, retry] = std::hint::black_box([4u64, 8]);
+    for j in 0..first {
         if !emit(seed + j) {
             return 0;
         }
@@ -19,7 +22,7 @@ pub extern "C" fn stream(seed: u64) -> u64 {
     if unsafe { visit(std::ptr::null(), 0) } == 0 {
         return 0;
     }
-    for j in 0..8 {
+    for j in 0..retry {
         if !emit(seed + j + 17) {
             return 0;
         }

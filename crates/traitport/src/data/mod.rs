@@ -1,4 +1,4 @@
-//! Owned interface data with a stable layout and a process allocator domain.
+//! Stable interface containers and borrowed UTF-8 views.
 //!
 //! On Unix and Windows, storage is independent of a plugin's Rust allocator.
 //! Matching native descriptors permit those allocations to move between images.
@@ -10,5 +10,9 @@ mod allocation;
 mod string;
 mod vector;
 
+pub use crate::value::Utf8View;
+#[cfg(target_os = "linux")]
+pub(crate) use allocation::platform as linux_alloc;
+pub(crate) use allocation::Allocation;
 pub use string::String;
 pub use vector::{IntoIter, Vec};

@@ -43,12 +43,10 @@ impl Wire {
                         let element = &slice.elem;
                         wire.types
                             .push(quote!(::traitport::__private::Slice<'_, #element>));
-                        wire.description.push(quote! {
-                            schema.push_str("slice-value-v1:");
-                            ::traitport::__private::native_field::<#element>(&mut schema)?;
-                        });
-                        wire.capable
-                            .push(quote!(<#element as ::traitport::AbiValue>::NATIVE.is_some()));
+                        let transport = quote!(<#element as ::traitport::__private::SliceElement>);
+                        wire.description
+                            .push(quote!(#transport::describe(&mut schema)?;));
+                        wire.capable.push(quote!(#transport::NATIVE));
                         wire.values
                             .push(quote!(::traitport::__private::Slice::new(#name)));
                         wire.decode.push(quote!(let #name = #source.as_slice();));

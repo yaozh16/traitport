@@ -56,7 +56,7 @@ def main():
     out = args.output or RESULTS.parent / "exp" / case.name / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     out.mkdir(parents=True, exist_ok=False)
     implementations = [case.implementation(name) for name in IMPLEMENTATIONS]
-    Build.run(out)
+    Build.run(out, implementations)
     expected = {d: expected_result(d, args.seed, args.iterations) for d in depths}
     jobs = [(d, item) for d in depths for item in implementations]
     times = {(d, item.name): [] for d, item in jobs}

@@ -2,7 +2,7 @@
 use alloc::string::String;
 use core::alloc::Layout;
 
-pub(super) struct Allocation;
+pub(crate) struct Allocation;
 
 impl Allocation {
     pub const STABLE: bool = cfg!(any(unix, windows));
@@ -28,7 +28,7 @@ impl Allocation {
 }
 
 #[cfg(unix)]
-mod platform {
+pub(crate) mod platform {
     use super::*;
     use core::{ffi::c_void, mem, ptr};
 

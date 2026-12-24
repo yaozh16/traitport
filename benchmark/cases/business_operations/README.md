@@ -48,16 +48,45 @@ The links below show how each implementation delivers rows and handles an early 
 
 - Selection is a host responsibility. Keep each selected image alive through the last object drop. Both assembly hosts accept an optional comma-separated ordered list of distinct IDs from 1 and 2. Only selected implementations are instantiated. Timing starts at parsing and ends at the first result. File caches may be warm. Failure recovery is outside these cases.
 - The scan starts with a readiness marker, encoded as an empty slice or a separate tag. Check the visitor decision after every delivery. The caller can retain a decoding error and return false. An async stream needs separate cancellation and lifetime handling.
+- In `event_dispatch`, every host prepares the registry and request sequence from the same 13 bytes in a 16-byte-aligned block. This keeps short key comparisons independent of where the linker places separate string literals.
+- In `stream_reset`, each provider passes the two lengths through `black_box` together. The first attempt still emits four increments, followed by the reset marker and eight more increments. Runtime lengths limit full loop unrolling and its sensitivity to call-site alignment.
+- In `cache_ack`, the TraitPort host prepares the UTF-8 view array alongside its backing keys. The timed loop lends a prefix of that array. As in the C ABI implementation, key construction and view preparation belong to setup.
+- In `tool_registry`, the TraitPort plugin formats the name directly into the returned string. Each timed operation still includes formatting, validation and building a fresh host index.
 - Use owned records and typed results where the consumer needs ownership or a structured decision. The measured cost includes the selected representation and its destruction. Prepared borrowed inputs exclude construction. Transaction tokens model one open transaction per backend. The worker owns its thread and joins on drop.
 - In [async_borrow](async_borrow/crates/), one task borrows the original request and context across a single wake. The second poll reads both inputs. Rust and dyn-loader use boxed futures. Stabby returns a `DynFutureUnsync`. C ABI and abi_stable expose pollable tasks. [TraitPort](async_borrow/crates/traitport/host/src/main.rs) keeps the future in the host and lends the inputs to the plugin on each poll. Fidius and Wasmtime transport the inputs on resume. The operation runs on one thread and measures completion only.
 - In `worker_reply`, Wasmtime runs the guest on a persistent host thread. In `poll_ready`, the guest calls host imports to access a Unix socket held in the store. Both cases include the host work in each operation.
 - The static compiler can see both sides of each call, including callback loops. Treat these numbers as application costs under each implementation. They cannot isolate an indirect call by subtraction.
 
+## Compare Linux plugin runtimes
+
+The standard measurements use `std`. For a separate Linux runtime comparison,
+build the host and its default plugin first. The optional build needs the
+pinned nightly and `rust-src`. Run these commands from the repository root.
+
+```sh
+cd benchmark
+cargo build --release --locked
+cargo linux-plugin --locked \
+    -p benchmark_business_operations_cache_ack_traitport_plugin_1 \
+    -p benchmark_business_operations_event_move_traitport_plugin_1 \
+    -p benchmark_business_operations_hook_switch_traitport_plugin_1 \
+    -p benchmark_business_operations_record_batch_traitport_plugin_1 \
+    -p benchmark_business_operations_tool_registry_traitport_plugin_1
+target=$(rustc -vV | sed -n 's/^host: //p')
+host=target/release/business_operations_cache_ack_traitport_host
+"$host" target/release 80000
+"$host" "target/linux-plugin/$target/release" 80000
+```
+
+The last two fields are peak RSS in KiB and the checksum. Compare the same
+host and iteration count in both runs. See [Linux deployment](../../../docs/guides/deployment.md#build-a-plugin-with-the-linux-no_std-runtime)
+for the allocator, panic policy and dependency requirements.
+
 ## Measurements
 
 The [current comparison charts](../../../docs/performance/README.md#comparison-charts) cover all ten implementations for every business operation. See the [reproduction steps](#reproduce) to repeat the comparison.
 
-The tables below preserve a historical run with direct calls, dyn-loader, 23 TraitPort cases and three C ABI cases. Blank cells indicate missing samples in that run.
+The tables below preserve a historical run with direct calls, dyn-loader, 23 TraitPort cases and three C ABI cases. Blank cells indicate missing samples in that run. The historical `event_dispatch` and `stream_reset` results predate the alignment and loop controls above. Use a fresh baseline for both cases.
 
 Run `20261216-025300-981607` on the working tree based on `0644b1c`, 21 paired rounds pinned to CPU 0, order seed 712. Each row reports medians. CPU is ns per operation, including a whole scan or batch where applicable. The last column compares TraitPort to the lowest median among measured dynamic alternatives. Negative values favor TraitPort. The ± margin uses the runner's paired 95% bootstrap with 2,000 draws for that pair. Selection of the fastest reference adds uncertainty.
 

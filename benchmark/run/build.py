@@ -10,12 +10,18 @@ from constants import BUILD_HEARTBEAT_SECONDS, WORKSPACE
 
 class Build:
     @staticmethod
-    def run(output):
+    def run(output, implementations=None):
         command = ["cargo", "build", "--release"]
-        print("[build] full benchmark workspace", flush=True)
+        if implementations is None:
+            print("[build] full benchmark workspace", flush=True)
+        else:
+            packages = dict.fromkeys(package for item in implementations for package in item.packages)
+            for package in packages:
+                command.extend(["-p", package])
+            print(f"[build] {len(packages)} selected host and plugin packages", flush=True)
         print(f"[build] log: {output / 'build.log'}", flush=True)
         start = last_notice = time.monotonic()
-        # One Cargo invocation keeps one dependency graph and never switches provider features.
+        # Resolve all selected hosts and providers in one Cargo invocation.
         with (output / "build.log").open("wb") as log:
             # Sampling locates every executable and library under benchmark/target.
             env = {**os.environ, "CARGO_TARGET_DIR": str(WORKSPACE / "target")}

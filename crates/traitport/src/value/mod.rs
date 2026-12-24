@@ -23,7 +23,7 @@ pub use record::{
     AbiRecord, RecordBinding, RecordCalls, RecordLayout, RecordTable, RecordView,
     SingleRecordCalls, SingleRecordTable,
 };
-pub use request::{argument_width, request_stack_size, write_argument};
+pub use request::{argument_width, request_stack_size, write_argument, SliceElement};
 pub use text::{TextMethod, TextMethodTable, TextTable, Utf8View};
 pub use word::{word_request_width, WordRecordBinding, WordRecordCalls, WordRecordTable};
 

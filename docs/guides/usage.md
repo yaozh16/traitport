@@ -247,6 +247,23 @@ Construct strings from `&str` and vectors with `collect`, `push` or array
 conversion. Construct interface results directly in the declared containers to
 avoid copying data from standard containers.
 
+For formatted results, write into the final `traitport::data::String`. This
+keeps short names inline and avoids allocating a temporary standard string.
+
+```rust
+use core::fmt::Write;
+use traitport::data::String;
+
+fn tool_name(id: u64) -> String {
+    let mut name = String::new();
+    write!(name, "tool-{id}").unwrap();
+    name
+}
+```
+
+When the result will be long and you know its approximate byte length, start
+with `String::with_capacity` to limit growth during formatting.
+
 TraitPort strings keep up to two machine words of UTF-8 bytes inside the object
 (16 bytes on 64-bit targets). Longer strings use a system allocation. The string
 object stays three machine words wide. Inline bytes move with the string, while
@@ -283,6 +300,39 @@ pointer-sized integers, floats, booleans and unit in a word when the provider
 supports it. The low bytes carry the canonical little-endian encoding.
 Older providers use their original buffer entry. `ScalarModule` and
 `export!(scalar_returns; ...)` remain available for existing integrations.
+
+## Borrow a slice of strings
+
+Use `&[Utf8View<'_>]` in a value interface when the provider needs read-only
+text for one synchronous call. The caller can reuse the views across calls
+as long as their backing strings remain borrowed.
+
+```rust
+use traitport::data::Utf8View;
+
+#[traitport::interface(id = "example.keys", version = 1)]
+pub trait Index {
+    fn count(&self, keys: &[Utf8View<'_>]) -> usize;
+}
+
+fn query(index: &impl Index, keys: &[String]) -> usize {
+    let views: Vec<_> = keys.iter().map(|key| Utf8View::new(key)).collect();
+    index.count(&views)
+}
+```
+
+Read a key with `as_str()` or `as_bytes()`. Copy the text before retaining it
+in provider state. Building the view array takes one entry per key. For a
+fixed-size array of string slices, `keys.map(Utf8View::new)` also works.
+If you already have a slice of TraitPort strings and will submit it only
+once, keep the `&[String]` signature. Creating a new array of views on each
+call can cost more than reading the original string headers.
+
+With matching native method descriptors the provider borrows both the
+original view array and its bytes. An existing peer using `&[String]` with
+the same interface ID, version and method contract remains compatible through
+the encoded path. The two declarations have different Rust signatures, so
+update local method implementations when migrating an interface crate.
 
 ## Borrow text arguments during value calls
 

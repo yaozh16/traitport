@@ -83,16 +83,28 @@ Use `--rounds` to change the count for one run.
 
 ### Run selected cases and implementations
 
-Use `--cases` and `--implementations` to select the comparison. Omit either
-option to include every entry in that group. Use `--no-update-readme` for a
-partial run to preserve the full comparison charts.
+Use `--implementations` to rerun one framework across all applicable cases.
+
+```sh
+python3 benchmark/run/main.py --implementations traitport
+```
+
+Add `--cases` to narrow the run to one or more cases. Omit
+`--implementations` to run every applicable implementation of those cases.
 
 ```sh
 python3 benchmark/run/main.py \
-  --no-update-readme \
-  --cases single_object_calls/small_state single_object_calls/large_state \
-  --implementations traitport c_abi_shared_library
+  --cases business_operations/stream_reset \
+  --implementations traitport
 ```
+
+Cargo builds the selected hosts, their plugins and dependencies. The runner
+replaces the selected results and retains the latest completed result for
+each other pair. It refreshes the comparison charts once every applicable
+pair has a result. Use `--no-update-readme` to skip the chart update.
+
+Run without either selection option to measure everything again before
+publishing. This full run ignores earlier measurements.
 
 Use `--case-param CASE:NAME=VALUE` to set a case parameter. Repeat the option
 to set multiple parameters. `--list` shows available cases, parameters and
@@ -104,19 +116,21 @@ verification commands.
 ### Run report
 
 Open `local/bench/log.md` for the latest report or
-`local/bench/<run>/report.md` for a specific run. The raw measurements are in
-`samples.csv` in the run directory.
+`local/bench/<run>/report.md` for a specific run. Each `samples.csv` contains
+only the new measurements. In `summary.json`, `source_run` identifies the
+original run for each retained result.
 
 - **CPU and wall time** are medians in ns per operation. The report gives
   loading and preparation separately in ns per sample.
-- **CPU relative to C ABI** appears when the run includes `c_abi_shared_library`.
+- **CPU relative to C ABI** uses the current C ABI median for that case.
+  The paired margin appears only when both results come from the same run.
 - **Peak RSS** is the sample process's peak resident memory.
 - **Artifact size** is reported separately for the host and all required
   plugin files combined.
 
 ### README comparison tables
 
-Generate the tables from one completed run that covers all cases and implementations.
+Generate the tables from a full run or an incremental report with complete coverage.
 
 - **New run.** Run `python3 benchmark/run/main.py --update-readme`.
 - **Existing run.** Run `python3 benchmark/run/readme.py --run local/bench/RUN_DIRECTORY`.

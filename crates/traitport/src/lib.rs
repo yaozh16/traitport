@@ -22,12 +22,12 @@ pub use abi::{BindError, Module, Root};
 pub use buffer::arena::{StateArena, StateRegion, StateRegions};
 pub use callback::{U64Callback, U64Callbacks, U64PairCallback, U64PairCallbacks, U64PairHandler};
 pub use collection::ObjectStore;
-pub use traitport_macros::{interface, AbiOwned, AbiRecord, AbiValue};
 pub use index::DispatchIndex;
 #[cfg(feature = "loader")]
 pub use loader::{Library, LoadError};
 pub use origins::Origins;
 pub use storage::U64State;
+pub use traitport_macros::{interface, lightweight, AbiOwned, AbiRecord, AbiValue};
 pub use value::NativeType;
 pub use value::{AbiRecord, AbiValue, AbiValueView, PayloadCodec, PayloadKind, StringPayloadCodec};
 pub use visitor::{ByteVisitor, TextVisitor};
@@ -43,19 +43,21 @@ pub mod __private {
     pub use crate::collection::method::MixedRows;
     pub use crate::origins::{bind_tags, map_origins, visit_origin, TaggedRows};
     pub use crate::storage::cache::Vacant;
-    #[cfg(all(feature = "linux-plugin-runtime", target_os = "linux"))]
+    #[cfg(target_os = "linux")]
     pub use crate::storage::linux::{abort, LibcAllocator};
-    pub use crate::storage::pool::{Boxed, HeapExport, HeapPool, HeapStorage, IntrusiveHeapPool};
+    pub use crate::storage::pool::{
+        Boxed, HeapExport, HeapPool, HeapStorage, IntrusiveHeapPool, Lightweight,
+    };
     pub use crate::storage::{OverflowExport, Storage};
     pub use crate::value::{
         argument_width, decode_str, encode_scalar, native_field, request_stack_size, send_reply,
-        word_request_width, write_argument, AutomaticMethod, AutomaticTable, BoundValue, CallBuffer,
-        InlineReply, MethodBinding, MethodBindings, NativeType, PayloadBinding, PayloadBuffer, PayloadTable,
-        RecordBinding, RecordCalls, RecordLayout, RecordTable, RecordView, ReplyMode, ScalarCall,
-        ScalarTable, SingleRecordCalls, SingleRecordTable, StringPayload, StringPayloadBinding,
-        StringPayloadCall, StringPayloadTable, TextMethod, TextMethodTable, TextTable, Utf8View,
-        ValueBinding, ValueBindings, ValueOwner, ValueTable, WordRecordBinding, WordRecordCalls,
-        WordRecordTable,
+        word_request_width, write_argument, AutomaticMethod, AutomaticTable, BoundValue,
+        CallBuffer, InlineReply, MethodBinding, MethodBindings, NativeType, PayloadBinding,
+        PayloadBuffer, PayloadTable, RecordBinding, RecordCalls, RecordLayout, RecordTable,
+        RecordView, ReplyMode, ScalarCall, ScalarTable, SingleRecordCalls, SingleRecordTable,
+        SliceElement, StringPayload, StringPayloadBinding, StringPayloadCall, StringPayloadTable,
+        TextMethod, TextMethodTable, TextTable, Utf8View, ValueBinding, ValueBindings, ValueOwner,
+        ValueTable, WordRecordBinding, WordRecordCalls, WordRecordTable,
     };
     pub use alloc::{boxed::Box, string::String, vec::Vec};
 }

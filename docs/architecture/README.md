@@ -63,11 +63,24 @@ codec can return its word directly. The native descriptor identifies both the
 argument representations and the reply prototype before the host restores a
 function pointer. Other results retain the native or encoded output protocol.
 
+Shared slices of `data::Utf8View<'_>` use the native argument descriptor
+`utf8-slice-v1`. Each entry is a pointer and length borrowing valid UTF-8
+for the duration of the call. The sealed slice transport keeps these views
+out of owned values and replies. It gives `&[Utf8View<'_>]` and `&[String]`
+the same canonical encoding, a count followed by length-prefixed strings.
+When only one peer uses views, the encoded adapter checks UTF-8 and builds
+local views into the request or decodes owned strings as declared.
+
 For `Option` and `Result` trees with scalar leaves and at most 64 nested
 branches, compatible peers can return two words by value. One word holds
 the selected scalar. The other carries one bit per branch, starting with the
 outermost in the low bit. A set bit means `Some` or `Ok`. `None` ends the path
 with a zero payload. Each leaf retains its scalar codec and exact byte width.
+
+For a scalar `Err` and a single `Option` or `Result` inside `Ok`, the host
+selects a decoder at compile time that checks the error bit first. On success
+it passes the second bit as a constant to the selected inner decoder. Other
+shapes retain recursive decoding. Both paths use the same two words.
 
 The `tagged-word-v1` descriptor records the tree in prefix order using `O`
 for an option, `R` for a result followed by its success and error subtrees,

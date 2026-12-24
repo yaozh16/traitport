@@ -8,6 +8,7 @@ use syn::{
 };
 
 pub struct Contract {
+    pub strategy: crate::Strategy,
     pub scoped: bool,
     pub batch: bool,
     pub fold: bool,
@@ -299,7 +300,7 @@ impl Method {
 }
 
 impl Contract {
-    pub fn parse(args: TokenStream, item: ItemTrait) -> Result<Self> {
+    pub fn parse(args: TokenStream, item: ItemTrait, strategy: crate::Strategy) -> Result<Self> {
         let mut batch = false;
         let mut fold = false;
         let mut u64_state = false;
@@ -462,6 +463,7 @@ impl Contract {
             ));
         }
         Ok(Self {
+            strategy,
             scoped: capture.is_some(),
             batch,
             fold,

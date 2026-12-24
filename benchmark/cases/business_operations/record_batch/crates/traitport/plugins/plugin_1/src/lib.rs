@@ -1,3 +1,5 @@
+//! Export the service using the policy declared on its interface.
+
 use api::*;
 #[derive(Default)]
 struct Service;

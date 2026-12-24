@@ -6,7 +6,10 @@ struct Service;
 
 impl api::Operation for Service {
     fn stream(&self, seed: u64, mut visitor: api::VisitorRef<'_>) -> u64 {
-        for j in 0..4 {
+        // Treat both stream lengths as runtime input so the compiler cannot
+        // unroll the entire retry into thirteen layout-sensitive call sites.
+        let [first, retry] = std::hint::black_box([4u64, 8]);
+        for j in 0..first {
             if !visitor.accept(RSlice::from_slice(&(seed + j).to_le_bytes())) {
                 return 0;
             }
@@ -14,7 +17,7 @@ impl api::Operation for Service {
         if !visitor.accept(RSlice::from_slice(&[])) {
             return 0;
         }
-        for j in 0..8 {
+        for j in 0..retry {
             if !visitor.accept(RSlice::from_slice(&(seed + j + 17).to_le_bytes())) {
                 return 0;
             }

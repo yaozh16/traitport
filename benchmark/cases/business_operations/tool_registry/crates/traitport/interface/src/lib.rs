@@ -1,3 +1,6 @@
+//! Shared value contract for the host and either plugin runtime.
+#![no_std]
+
 pub use traitport::data::{String, Vec};
 #[repr(C)]
 #[derive(traitport::AbiOwned)]
@@ -6,6 +9,7 @@ pub struct Spec {
     pub id: u64,
     pub executor: u64,
 }
+#[cfg_attr(feature = "traitport-lightweight", traitport::lightweight)]
 #[traitport::interface(id = "org.traitport.business.tool_registry", version = 1)]
 pub trait Operation {
     fn describe(&self, id: u64, variant: u64) -> Spec;

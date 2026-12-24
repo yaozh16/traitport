@@ -75,11 +75,27 @@ impl<T: AbiValue> InlineCodec<T> {
                         Ok(value) => InlineReply::encode(value).wrap(true),
                         Err(error) => InlineReply::encode(error).wrap(false),
                     },
-                    decode: |reply| {
-                        if reply.tags & 1 != 0 {
-                            Ok(reply.inner().decode())
-                        } else {
-                            Err(reply.inner().decode())
+                    // Keep the scalar error path short. For one nested Option
+                    // or Result, pass a constant tag to its codec so the host
+                    // can decode the selected payload without an intermediate enum.
+                    decode: if ok.depth == 1 && err.depth == 0 {
+                        |reply| {
+                            let word = reply.word;
+                            if reply.tags & 1 == 0 {
+                                Err(reply.inner().decode())
+                            } else if reply.tags & 2 == 0 {
+                                Ok(InlineReply { tags: 0, word }.decode())
+                            } else {
+                                Ok(InlineReply { tags: 1, word }.decode())
+                            }
+                        }
+                    } else {
+                        |reply| {
+                            if reply.tags & 1 != 0 {
+                                Ok(reply.inner().decode())
+                            } else {
+                                Err(reply.inner().decode())
+                            }
                         }
                     },
                 })

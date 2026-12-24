@@ -74,6 +74,7 @@ pub(super) fn storage_destructor_layout(item: TokenStream) -> TokenStream {
 }
 
 pub fn generate(contract: &Contract) -> TokenStream {
+    let storage = contract.strategy.storage();
     let name = &contract.name;
     let visibility = &contract.visibility;
     let module = format_ident!("{}HeapModule", name);
@@ -326,7 +327,7 @@ pub fn generate(contract: &Contract) -> TokenStream {
                 };
             }
             pub(super) const fn export<Implementation: super::#name + 'static>() -> ::traitport::__private::Export {
-                <super::#ordinary<'_> as ::traitport::__private::HeapExport<Implementation, ::traitport::__private::Boxed>>::EXPORT
+                <super::#ordinary<'_> as ::traitport::__private::HeapExport<Implementation, #storage>>::EXPORT
             }
         }
     }

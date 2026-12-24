@@ -11,7 +11,13 @@ use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 use syn::{parse::Parser, FnArg, ItemTrait, LitInt, LitStr, ReturnType, TraitItem, Type};
 
-pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream> {
+pub fn expand(
+    args: TokenStream,
+    mut item: ItemTrait,
+    strategy: crate::Strategy,
+) -> syn::Result<TokenStream> {
+    let storage = strategy.storage();
+    let bindings = strategy.bindings();
     let mut id = None;
     let mut version = None;
     syn::meta::parser(|meta| {
@@ -221,10 +227,10 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
         #payloads
         #automatic_items
         #vis struct #module<'lib> {
-            binding: ::traitport::__private::ValueBindings<'lib, #method_count>,
+            binding: #bindings<'lib, #method_count>,
         }
         #vis struct #object<'lib> {
-            owner: ::traitport::__private::BoundValue<'lib, #method_count>,
+            owner: ::traitport::__private::BoundValue<'lib, #method_count, #bindings<'lib, #method_count>>,
         }
         impl #name for #object<'_> { #(#proxies)* }
         impl<'lib> #module<'lib> {
@@ -277,8 +283,8 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
                 ::core::result::Result::Ok(())
             }
             pub fn create(&self) -> #object<'lib> {
-                // Objects own a share of the negotiated methods. They may outlive
-                // this module binding while retaining the original image borrow.
+                // A lightweight object copies the negotiated methods inline.
+                // Both policies let an object outlive its module binding.
                 #object { owner: unsafe { ::traitport::__private::BoundValue::new(::core::clone::Clone::clone(&self.binding)) } }
             }
             /// Publish only the original encoded transport for legacy consumers.
@@ -303,10 +309,10 @@ pub fn expand(args: TokenStream, mut item: ItemTrait) -> syn::Result<TokenStream
                     ::traitport::__private::CallBuffer::new(::traitport::__private::String::into_bytes(#module::descriptor()))
                 }
                 extern "C" fn create<T: #name + ::core::default::Default>() -> *mut () {
-                    ::traitport::__private::Box::into_raw(::traitport::__private::Box::new(<T as ::core::default::Default>::default())) as *mut ()
+                    <#storage as ::traitport::__private::HeapStorage<T>>::store(<T as ::core::default::Default>::default()).cast()
                 }
                 unsafe extern "C" fn destroy<T>(pointer: *mut ()) {
-                    unsafe { ::core::mem::drop(::traitport::__private::Box::from_raw(pointer as *mut T)) };
+                    unsafe { <#storage as ::traitport::__private::HeapStorage<T>>::destroy(pointer.cast()) };
                 }
                 unsafe extern "C" fn call<T: #name>(pointer: *mut (), method: ::core::primitive::usize, bytes: ::traitport::__private::Slice<'_, ::core::primitive::u8>) -> ::traitport::__private::CallBuffer {
                     let mut input = bytes.as_slice();

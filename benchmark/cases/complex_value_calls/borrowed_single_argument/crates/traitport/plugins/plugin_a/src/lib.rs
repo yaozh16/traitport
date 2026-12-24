@@ -1,8 +1,4 @@
 //! Decode the borrowed input and inspect every field through TraitPort's value interface.
-#![cfg_attr(all(feature = "linux-plugin-runtime", not(feature = "std")), no_std)]
-
-#[cfg(all(feature = "linux-plugin-runtime", not(feature = "std")))]
-traitport::linux_plugin_runtime!();
 
 mod workload;
 #[derive(Default)]

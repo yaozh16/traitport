@@ -28,7 +28,7 @@ pub trait OverflowExport<T, Policy: HeapStorage<T>> {
     const EXPORT: crate::abi::Export;
 }
 
-#[cfg(all(feature = "linux-plugin-runtime", target_os = "linux"))]
+#[cfg(target_os = "linux")]
 pub(crate) mod linux;
 
 use core::{

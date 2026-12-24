@@ -4,6 +4,7 @@ use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 
 pub fn generate(contract: &Contract) -> TokenStream {
+    let storage = contract.strategy.storage();
     let name = &contract.name;
     let visibility = &contract.visibility;
     let module = format_ident!("{}BufferedModule", name);
@@ -67,7 +68,7 @@ pub fn generate(contract: &Contract) -> TokenStream {
                 ) {
                     let value = <Implementation as super::#name>::#method_name(#(#decoded),*);
                     if HEAP {
-                        let pointer = ::traitport::__private::Box::into_raw(::traitport::__private::Box::new(value));
+                        let pointer = <#storage as ::traitport::__private::HeapStorage<Implementation>>::store(value);
                         unsafe { state.cast::<*mut Implementation>().write(pointer) };
                     } else {
                         // Binding selected this table only when size and alignment fit.
@@ -357,7 +358,7 @@ pub fn generate(contract: &Contract) -> TokenStream {
                 }
                 unsafe extern "C" fn destroy<Implementation, const HEAP: bool>(state: *mut ()) {
                     let pointer = unsafe { Self::pointer::<Implementation, HEAP>(state) };
-                    if HEAP { unsafe { drop(::traitport::__private::Box::from_raw(pointer)) } }
+                    if HEAP { unsafe { <#storage as ::traitport::__private::HeapStorage<Implementation>>::destroy(pointer) } }
                     else { unsafe { ::core::ptr::drop_in_place(pointer) } }
                 }
                 #(#adapters)*

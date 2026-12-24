@@ -101,6 +101,12 @@ class Implementation:
         return sorted(self.path.glob("plugins/*/Cargo.toml"))
 
     @property
+    def packages(self):
+        # Cargo builds the interface as a dependency of the host and plugins.
+        manifests = [self.path / "host" / "Cargo.toml", *self.plugin_manifests]
+        return [tomllib.loads(path.read_text())["package"]["name"] for path in manifests]
+
+    @property
     def plugin_names(self):
         return [tomllib.loads(path.read_text())["lib"]["name"] for path in self.plugin_manifests]
 

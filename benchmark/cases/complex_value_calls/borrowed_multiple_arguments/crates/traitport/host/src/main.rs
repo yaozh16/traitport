@@ -2,13 +2,13 @@
 mod timing;
 mod verification;
 mod workload;
-use api::Inspector;
+use api::{Inspector, InspectorModule};
 use std::hint::black_box;
 use timing::{Run, Stamp};
 fn main() {
     let (run, directory) = Run::from_args();
     let loading = Stamp::now();
-    let factory = api::load(
+    let factory = load(
         &directory.join("libcomplex_value_calls_borrowed_multiple_arguments_traitport_plugin_a.so"),
     );
     let loading = loading.elapsed();
@@ -42,4 +42,9 @@ fn main() {
             object.inspect(&input.header, &input.payload)
         })
     });
+}
+
+fn load(path: &std::path::Path) -> InspectorModule<'static> {
+    let image = Box::leak(Box::new(unsafe { traitport::Library::open(path) }.unwrap()));
+    InspectorModule::bind(image.module()).unwrap()
 }

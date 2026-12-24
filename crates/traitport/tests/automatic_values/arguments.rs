@@ -101,3 +101,32 @@ fn mixed_arguments_preserve_borrows_and_move_each_allocation_once() {
     assert_eq!(text, "borrow\0世界");
     assert_eq!(array, [19, 23, 29, 31]);
 }
+
+#[interface(id = "test.automatic.text-addresses", version = 1)]
+trait TextAddresses {
+    fn addresses(&self, texts: &[traitport::data::Utf8View<'_>]) -> [usize; 2];
+}
+
+impl TextAddresses for Store {
+    fn addresses(&self, texts: &[traitport::data::Utf8View<'_>]) -> [usize; 2] {
+        [
+            texts.as_ptr() as usize,
+            texts[1].as_bytes().as_ptr() as usize,
+        ]
+    }
+}
+
+#[test]
+fn native_text_slices_lend_the_descriptor_array_and_backing_bytes() {
+    static EXPORTS: &[traitport::__private::Export] = &[TextAddressesModule::export::<Store>()];
+    let root = Root::new(EXPORTS);
+    let object = TextAddressesModule::bind(unsafe { root.module() })
+        .unwrap()
+        .create();
+    let text = std::string::String::from("雪\0a borrowed key");
+    let views = ["", text.as_str()].map(traitport::data::Utf8View::new);
+    assert_eq!(
+        object.addresses(&views),
+        [views.as_ptr() as usize, text.as_ptr() as usize]
+    );
+}

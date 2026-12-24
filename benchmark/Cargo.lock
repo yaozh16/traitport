@@ -4352,6 +4352,7 @@ version = "0.1.0"
 dependencies = [
  "benchmark_complex_value_calls_borrowed_multiple_arguments_traitport_interface",
  "libc",
+ "traitport",
 ]
 
 [[package]]
@@ -4524,6 +4525,7 @@ version = "0.1.0"
 dependencies = [
  "benchmark_complex_value_calls_borrowed_single_argument_traitport_interface",
  "libc",
+ "traitport",
 ]
 
 [[package]]
@@ -4696,6 +4698,7 @@ version = "0.1.0"
 dependencies = [
  "benchmark_complex_value_calls_owned_result_traitport_interface",
  "libc",
+ "traitport",
 ]
 
 [[package]]
@@ -9828,7 +9831,6 @@ dependencies = [
 name = "traitport"
 version = "0.1.0"
 dependencies = [
- "libc",
  "libloading 0.8.9",
  "traitport-macros",
 ]
