@@ -10,10 +10,13 @@ pub struct Report {
     pub values: Vec<u64>,
 }
 
-#[cfg_attr(feature = "traitport-lightweight", traitport::lightweight)]
 #[traitport::interface(
     id = "org.traitport.benchmark.complex_value_calls.owned_result",
     version = 1
+)]
+#[cfg_attr(
+    feature = "traitport-lightweight",
+    traitport::binding_strategy = "lightweight"
 )]
 pub trait Producer {
     fn build(&self, request: u64) -> Report;

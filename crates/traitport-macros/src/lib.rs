@@ -20,6 +20,34 @@ enum Strategy {
 }
 
 impl Strategy {
+    // The interface macro consumes the attribute after cfg_attr expansion.
+    // Keep an omitted strategy distinct from an explicit "std".
+    fn take(item: &mut ItemTrait) -> syn::Result<Option<Self>> {
+        let Some(index) = item.attrs.iter().position(|attr| {
+            let path = &attr.path().segments;
+            path.len() == 2 && path[0].ident == "traitport" && path[1].ident == "binding_strategy"
+        }) else {
+            return Ok(None);
+        };
+        let attr = item.attrs.remove(index);
+        let value = &attr.meta.require_name_value()?.value;
+        let syn::Expr::Lit(syn::ExprLit {
+            lit: syn::Lit::Str(name),
+            ..
+        }) = value
+        else {
+            return Err(syn::Error::new_spanned(value, "expected a string literal"));
+        };
+        match name.value().as_str() {
+            "std" => Ok(Some(Self::Standard)),
+            "lightweight" => Ok(Some(Self::Lightweight)),
+            _ => Err(syn::Error::new_spanned(
+                name,
+                "expected \"std\" or \"lightweight\"",
+            )),
+        }
+    }
+
     fn storage(self) -> proc_macro2::TokenStream {
         match self {
             Self::Standard => quote::quote!(::traitport::__private::Boxed),
@@ -33,16 +61,6 @@ impl Strategy {
             Self::Lightweight => quote::quote!(::traitport::__private::ValueBinding),
         }
     }
-}
-
-fn attribute_index(item: &ItemTrait, name: &str) -> Option<usize> {
-    item.attrs.iter().position(|attr| {
-        let path = attr.path();
-        path.is_ident(name)
-            || (path.segments.len() == 2
-                && path.segments[0].ident == "traitport"
-                && path.segments[1].ident == name)
-    })
 }
 
 // Apply the same build-time policy to the runtime crate's optional destructor.
@@ -97,56 +115,24 @@ pub fn storage_destructor_layout(_args: TokenStream, item: TokenStream) -> Token
 /// version when its behavioral contract changes. The full operation group must match.
 #[proc_macro_attribute]
 pub fn interface(args: TokenStream, item: TokenStream) -> TokenStream {
-    let mut item = parse_macro_input!(item as ItemTrait);
-    // Attribute expansion is ordered. Consume a modifier written below interface
-    // here, before generating the trait and its adapters.
-    let strategy = if let Some(index) = attribute_index(&item, "lightweight") {
-        let attr = item.attrs.remove(index);
-        if let Err(error) = attr.meta.require_path_only() {
-            return error.into_compile_error().into();
-        }
-        Strategy::Lightweight
-    } else {
-        Strategy::Standard
-    };
-    expand_interface(args.into(), item, strategy)
-}
-
-// When cfg_attr places lightweight first, the interface attribute still holds
-// the contract. Use the same expansion as the reverse attribute order.
-#[proc_macro_attribute]
-pub fn lightweight(args: TokenStream, item: TokenStream) -> TokenStream {
-    parse_macro_input!(args as syn::parse::Nothing);
-    let mut item = parse_macro_input!(item as ItemTrait);
-    let Some(index) = attribute_index(&item, "interface") else {
-        return syn::Error::new_spanned(item.ident, "expected #[traitport::interface(...)]")
-            .into_compile_error()
-            .into();
-    };
-    let attribute = item.attrs.remove(index);
-    match attribute.meta.require_list() {
-        Ok(list) => expand_interface(list.tokens.clone(), item, Strategy::Lightweight),
-        Err(error) => error.into_compile_error().into(),
-    }
+    expand_interface(args.into(), parse_macro_input!(item as ItemTrait))
+        .unwrap_or_else(syn::Error::into_compile_error)
+        .into()
 }
 
 fn expand_interface(
     args: proc_macro2::TokenStream,
-    item: ItemTrait,
-    strategy: Strategy,
-) -> TokenStream {
+    mut item: ItemTrait,
+) -> syn::Result<proc_macro2::TokenStream> {
+    let strategy = Strategy::take(&mut item)?.unwrap_or(Strategy::Standard);
     let has_factory = item.items.iter().any(
         |member| matches!(member, syn::TraitItem::Fn(method) if method.sig.receiver().is_none()),
     );
-    if !has_factory {
-        return value::expand(args, item, strategy)
-            .unwrap_or_else(syn::Error::into_compile_error)
-            .into();
+    if has_factory {
+        model::Contract::parse(args, item, strategy).map(generate::interface)
+    } else {
+        value::expand(args, item, strategy)
     }
-    model::Contract::parse(args, item, strategy)
-        .map(generate::interface)
-        .unwrap_or_else(syn::Error::into_compile_error)
-        .into()
 }
 
 /// Encode a concrete record by its fields, independent of Rust memory layout.

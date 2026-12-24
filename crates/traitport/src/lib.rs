@@ -27,7 +27,7 @@ pub use index::DispatchIndex;
 pub use loader::{Library, LoadError};
 pub use origins::Origins;
 pub use storage::U64State;
-pub use traitport_macros::{interface, lightweight, AbiOwned, AbiRecord, AbiValue};
+pub use traitport_macros::{interface, AbiOwned, AbiRecord, AbiValue};
 pub use value::NativeType;
 pub use value::{AbiRecord, AbiValue, AbiValueView, PayloadCodec, PayloadKind, StringPayloadCodec};
 pub use visitor::{ByteVisitor, TextVisitor};

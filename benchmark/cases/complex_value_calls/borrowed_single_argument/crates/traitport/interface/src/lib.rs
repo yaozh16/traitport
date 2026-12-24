@@ -20,10 +20,13 @@ pub struct Record {
     pub payload: Payload,
 }
 
-#[cfg_attr(feature = "traitport-lightweight", traitport::lightweight)]
 #[traitport::interface(
     id = "org.traitport.benchmark.complex_value_calls.borrowed_single_argument",
     version = 1
+)]
+#[cfg_attr(
+    feature = "traitport-lightweight",
+    traitport::binding_strategy = "lightweight"
 )]
 pub trait Inspector {
     fn inspect(&self, record: &Record) -> u64;

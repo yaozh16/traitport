@@ -8,8 +8,11 @@ pub struct Event {
     pub id: u64,
     pub bytes: Vec<u8>,
 }
-#[cfg_attr(feature = "traitport-lightweight", traitport::lightweight)]
 #[traitport::interface(id = "org.traitport.business.event_move", version = 1)]
+#[cfg_attr(
+    feature = "traitport-lightweight",
+    traitport::binding_strategy = "lightweight"
+)]
 pub trait Operation {
     fn append(&self, event: Event) -> Result<u64, u64>;
 }

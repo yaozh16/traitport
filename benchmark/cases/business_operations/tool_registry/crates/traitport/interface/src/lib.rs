@@ -9,8 +9,11 @@ pub struct Spec {
     pub id: u64,
     pub executor: u64,
 }
-#[cfg_attr(feature = "traitport-lightweight", traitport::lightweight)]
 #[traitport::interface(id = "org.traitport.business.tool_registry", version = 1)]
+#[cfg_attr(
+    feature = "traitport-lightweight",
+    traitport::binding_strategy = "lightweight"
+)]
 pub trait Operation {
     fn describe(&self, id: u64, variant: u64) -> Spec;
 }

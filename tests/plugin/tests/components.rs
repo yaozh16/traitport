@@ -1,28 +1,29 @@
 //! One export directory with independently configured components and a standard consumer.
 use core::sync::atomic::{AtomicUsize, Ordering};
 
+#[traitport::interface(id = "components.cache", version = 1)]
 #[cfg_attr(
     all(feature = "fast-cache", target_os = "linux"),
-    traitport::lightweight
+    traitport::binding_strategy = "lightweight"
 )]
-#[traitport::interface(id = "components.cache", version = 1)]
 trait Cache {
     fn add(&mut self, step: u64) -> u64;
 }
 
 #[traitport::interface(id = "components.database", version = 1)]
+#[traitport::binding_strategy = "std"]
 trait Database {
     fn read(&self) -> u64;
 }
 
 #[traitport::interface(id = "components.logger", version = 1)]
-#[cfg_attr(feature = "fast-log", traitport::lightweight)]
+#[cfg_attr(feature = "fast-log", traitport::binding_strategy = "lightweight")]
 trait Logger {
     fn log(&self, text: &str) -> usize;
 }
 
-#[traitport::lightweight]
 #[traitport::interface(id = "components.counter", version = 1)]
+#[traitport::binding_strategy = "lightweight"]
 trait Counter {
     fn start(seed: u64) -> Self;
     fn offset(&self) -> usize;
@@ -84,8 +85,8 @@ mod consumer {
         fn add(&mut self, step: u64) -> u64;
     }
 
-    #[traitport::lightweight]
     #[traitport::interface(id = "components.database", version = 1)]
+    #[traitport::binding_strategy = "lightweight"]
     pub trait Database {
         fn read(&self) -> u64;
     }
