@@ -15,6 +15,7 @@ pub trait Documents {
     fn address(&self, value: &Document) -> usize;
     fn exchange(&mut self, value: Document) -> Document;
     fn build(&self, seed: u64) -> Document;
+    fn number(&self, value: &Document, index: Option<usize>) -> Result<u64, usize>;
 }
 
 #[derive(Default)]
@@ -26,6 +27,10 @@ impl Documents for Store {
     fn exchange(&mut self, mut value: Document) -> Document {
         value.numbers.push(99);
         value
+    }
+    fn number(&self, value: &Document, index: Option<usize>) -> Result<u64, usize> {
+        let index = index.unwrap_or_default();
+        value.numbers.get(index).copied().ok_or(index)
     }
     fn build(&self, seed: u64) -> Document {
         let mut text = String::with_capacity(128);

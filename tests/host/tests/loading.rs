@@ -312,12 +312,14 @@ fn heap_module_bindings_keep_independently_loaded_origins_separate() {
 trait BinaryScan {
     fn create() -> Self;
     fn scan(&self, rows: traitport::ByteVisitor<'_>) -> usize;
+    fn columns(&self, names: traitport::TextVisitor<'_>);
 }
 
 #[interface(id = "test.binary-scan", version = 1)]
 trait WrongVisitor {
     fn create() -> Self;
     fn scan(&self, rows: traitport::TextVisitor<'_>) -> usize;
+    fn columns(&self, names: traitport::TextVisitor<'_>);
 }
 
 #[test]
@@ -335,4 +337,15 @@ fn binary_scan_honors_early_stop_and_rejects_text_visitors() {
         assert_eq!(count, limit.min(3));
         assert_eq!(rows, expected[..count]);
     }
+}
+
+#[test]
+fn borrowed_column_names_reach_the_host_in_order() {
+    let library = fixture();
+    let scan = BinaryScanModule::bind(library.module()).unwrap().create();
+    let mut names = Vec::new();
+    scan.columns(traitport::TextVisitor::new(&mut |name| {
+        names.push(name.to_owned());
+    }));
+    assert_eq!(names, ["id", "名称", "payload"]);
 }

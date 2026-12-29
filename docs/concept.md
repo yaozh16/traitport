@@ -27,7 +27,7 @@ their call contracts and their storage.
 | Descriptor | The generated representation of an interface's identity and method signatures, compared during binding. |
 | Export | An entry pairing a descriptor with a pointer to the corresponding interface table or directory. |
 | Export directory | The collection of interface exports returned by `traitport_root_v1` as a `Root`. `Module` provides a borrowed view of that directory. |
-| Interface binding | A typed handle, such as `PriceRuleModule`, obtained by matching an exported descriptor. It provides access to that interface's factory and operations. |
+| Interface binding | A typed handle, such as `PluginTraitAModule`, obtained by matching an exported descriptor. It provides access to that interface's factory and operations. |
 | Dispatch table | A table of function pointers used to invoke the operations of an implementation through the binary interface. |
 | Adapter | A generated function that receives a binary-interface call, accesses the concrete implementation and invokes its Rust method. |
 | Factory | The interface operation that constructs a new instance of the implementation. |

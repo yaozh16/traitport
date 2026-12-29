@@ -45,6 +45,7 @@ trait Documents {
     fn address(&self, value: &Document) -> usize;
     fn exchange(&mut self, value: Document) -> Document;
     fn build(&self, seed: u64) -> Document;
+    fn number(&self, value: &Document, index: Option<usize>) -> Result<u64, usize>;
 }
 
 #[test]
@@ -94,6 +95,7 @@ trait WrongSeed {
     fn address(&self, value: &Document) -> usize;
     fn exchange(&mut self, value: Document) -> Document;
     fn build(&self, seed: u32) -> Document;
+    fn number(&self, value: &Document, index: Option<usize>) -> Result<u64, usize>;
 }
 
 #[cfg(target_has_atomic = "ptr")]
@@ -141,4 +143,60 @@ fn concurrent_first_binds_publish_one_table() {
             assert!(std::ptr::eq(&*first.binding, &*other.binding));
         }
     });
+}
+
+// Keep the interface and outer field types identical. Only the leaf type changes.
+mod different_leaf {
+    use traitport::data::Vec;
+
+    #[repr(C)]
+    #[derive(traitport::AbiOwned)]
+    struct Document {
+        text: traitport::data::String,
+        nested: Vec<Vec<u64>>,
+        numbers: Vec<u64>,
+        original: usize,
+    }
+
+    #[traitport::interface(id = "test.owned-values", version = 1)]
+    #[traitport::binding_strategy = "auto"]
+    #[allow(dead_code)]
+    trait Documents {
+        fn address(&self, value: &Document) -> usize;
+        fn exchange(&mut self, value: Document) -> Document;
+        fn build(&self, seed: u64) -> Document;
+        fn number(&self, value: &Document, index: Option<usize>) -> Result<u64, usize>;
+    }
+
+    #[test]
+    fn binding_rejects_a_different_nested_element() {
+        let image = unsafe { traitport::Library::open(super::PLUGIN) }.unwrap();
+        let module = image.module();
+        assert!(super::DocumentsModule::bind(module).is_ok());
+        assert!(DocumentsModule::bind(module).is_err());
+    }
+}
+
+#[test]
+fn one_proxy_works_with_generic_borrowed_and_boxed_callers() {
+    fn first<T: Documents>(store: &T) -> u64 {
+        store.build(10).numbers[0]
+    }
+    let image = unsafe { Library::open(PLUGIN) }.unwrap();
+    let store = DocumentsModule::bind(image.module()).unwrap().create();
+    assert_eq!(first(&store), 10);
+    let borrowed: &dyn Documents = &store;
+    assert_eq!(borrowed.build(20).numbers[0], 20);
+    let boxed: Box<dyn Documents + '_> = Box::new(store);
+    assert_eq!(boxed.build(30).numbers[0], 30);
+}
+
+#[test]
+fn optional_index_and_lookup_result_cross_the_library_boundary() {
+    let image = unsafe { Library::open(PLUGIN) }.unwrap();
+    let store = DocumentsModule::bind(image.module()).unwrap().create();
+    let doc = store.build(40);
+    assert_eq!(store.number(&doc, None), Ok(40));
+    assert_eq!(store.number(&doc, Some(1)), Ok(41));
+    assert_eq!(store.number(&doc, Some(2)), Err(2));
 }

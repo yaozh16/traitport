@@ -85,12 +85,18 @@ impl Seeded for CounterState {
 pub trait BinaryScan {
     fn create() -> Self;
     fn scan(&self, rows: traitport::ByteVisitor<'_>) -> usize;
+    fn columns(&self, names: traitport::TextVisitor<'_>);
 }
 
 struct Scan;
 impl BinaryScan for Scan {
     fn create() -> Self {
         Self
+    }
+    fn columns(&self, mut names: traitport::TextVisitor<'_>) {
+        for name in ["id", "名称", "payload"] {
+            names.visit(name);
+        }
     }
     fn scan(&self, mut rows: traitport::ByteVisitor<'_>) -> usize {
         let mut count = 0;

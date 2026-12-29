@@ -3,12 +3,11 @@ TraitPort/
 ├── README.md [x]                       # Project overview, usage examples and performance summary
 ├── LICENSE [x]                         # License terms
 ├── examples/
-│   ├── README.md [x]                   # Independent example workspaces by TraitPort feature
-│   ├── pricing/README.md [x]           # Load pricing plugins that implement the same trait
-│   ├── records/README.md [x]           # Pass sample records and reports and retain state across calls
-│   ├── samples/README.md [x]           # Let a plugin modify a slice borrowed from the host in place
-│   ├── catalog/README.md [x]           # Let a plugin call back into the host through a text visitor
-│   └── stock/README.md [x]             # Access instances by index in a plugin-owned collection
+│   ├── README.md [x]                   # Find each example's host, API and plugins
+│   ├── layout/README.md [x]            # Swap placement plugins in a graph viewer
+│   ├── layout/build-and-run.svg [x]    # Trace host and plugin builds to three layouts of one graph
+│   ├── filters/README.md [x]           # Compare two orders of in-place RGB filters
+│   └── swarm/README.md [x]             # Bind one method across four particle implementations
 ├── benchmark/
 │   └── cases/
 │       ├── business_operations/README.md [x] # Business requirements, measurement boundaries and available baselines

@@ -1,20 +1,18 @@
-<!-- Which example demonstrates the TraitPort capability I want to use? -->
-
 # TraitPort examples
 
-Each example is a separate Cargo workspace. Run `cargo build --locked` in the
-example directory to build its host and plugins in `target/debug`. Each workspace
-has its own lockfile and uses the repository's TraitPort source.
+These Linux examples build real Rust shared libraries and a host that loads
+them by path. Each directory is an independent Cargo workspace with its own
+lockfile and a path dependency on this checkout.
 
-If you copy an example outside this repository, update the `traitport` path in
-its workspace `Cargo.toml`. Use the nightly toolchain specified in
-[`rust-toolchain.toml`](../rust-toolchain.toml) for the Records example, which
-uses Cargo artifact dependencies for its plugin tests.
+[![One host loads a layered, grid or radial placement plugin at startup. Each plugin produces a different layout of the same service map.](layout/build-and-run.svg)](layout/build-and-run.svg)
 
-| Example | What it demonstrates |
-| --- | --- |
-| [Pricing](pricing/README.md) | Load different plugins at runtime and call their implementations through the same Rust trait. |
-| [Records](records/README.md) | Pass structs with strings and vectors between the host and a plugin. Keep private state across calls and use it in later reports. |
-| [Samples](samples/README.md) | Lend a mutable slice to a plugin and let it update the host's buffer in place. |
-| [Catalog](catalog/README.md) | Let a plugin call a host closure with borrowed text through `traitport::TextVisitor`. |
-| [Stock](stock/README.md) | Keep multiple instances in a plugin-owned packed collection and call their methods by index. |
+## Run an example
+
+Follow the guide in the first column with Rust, Cargo and a native linker.
+Only load plugins and native dependencies you trust.
+
+| Example | Shared interface | Host | Implementations |
+| --- | --- | --- | --- |
+| [Graph layout](layout/README.md) | [Placement](layout/api/src/lib.rs) | [Swap placement algorithms](layout/host/src/main.rs) | [Layered](layout/layered/src/lib.rs), [Grid](layout/grid/src/lib.rs), [Radial](layout/radial/src/lib.rs) |
+| [Image filters](filters/README.md) | [ImageFilter](filters/api/src/lib.rs) | [Reorder filters on one buffer](filters/host/src/main.rs) | [Negative](filters/negative/src/lib.rs), [Duotone](filters/duotone/src/lib.rs) |
+| [Particle motion](swarm/README.md) | [Motion](swarm/api/src/lib.rs) | [Bind one method across 65,536 particles](swarm/host/src/main.rs) | [Orbit](swarm/orbit/src/lib.rs), [Spiral](swarm/spiral/src/lib.rs), [Wave](swarm/wave/src/lib.rs), [Bloom](swarm/bloom/src/lib.rs) |

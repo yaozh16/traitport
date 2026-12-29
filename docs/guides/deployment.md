@@ -12,21 +12,20 @@ packaging, plugin runtime size and large-allocation policy independently.
 
 ## Install an executable and its plugins
 
-From the repository root:
+Install the [graph viewer](../../examples/layout/README.md) and a placement
+plugin from the repository root.
 
 ```sh
-cargo build --release --locked --manifest-path examples/pricing/Cargo.toml \
-  -p price-host -p price-markup -p price-cap
-mkdir -p local/pricing
-cp examples/pricing/target/release/price-host local/pricing/price-host
-cp examples/pricing/target/release/libprice_markup.so local/pricing/markup.so
-cp examples/pricing/target/release/libprice_cap.so local/pricing/cap.so
-local/pricing/price-host 100 local/pricing/markup.so 7 local/pricing/cap.so 102
+cargo build --release --locked --manifest-path examples/layout/Cargo.toml \
+  -p layout-host -p layout-layered
+mkdir -p target/viewer
+cp examples/layout/target/release/layout-host target/viewer/
+cp examples/layout/target/release/liblayout_layered.so target/viewer/placement.so
+target/viewer/layout-host target/viewer/placement.so target/viewer/map.svg
 ```
 
-The host applies the markup and cap rules in order. Install any native
-dependencies where the system loader can resolve them. The [usage guide](usage.md#replace-the-plugin) gives the plugin
-replacement procedure.
+Install native dependencies where the system loader can resolve them.
+The [usage guide](usage.md#replace-the-plugin) shows how to replace the plugin.
 
 ## Align heap method entries on AArch64 Linux
 
@@ -49,12 +48,15 @@ under `[env]` in the workspace config. [Call-site check](../../tools/dispatch/te
 ## Package the caller as a shared library
 
 Use the repository launcher when the application entry belongs in a shared image.
-With the pricing packages built, install the paired files:
+For a caller that exports `int traitport_application_v1(void)` from a
+`cdylib`, compile the launcher and install your caller image alongside it.
+Set `CALLER_IMAGE` to the path of that library.
 
 ```sh
-cc -O2 -fPIE -pie tools/launcher.c -ldl -o local/pricing/price-host
-cp examples/pricing/target/release/libprice_host.so local/pricing/price-host.so
-local/pricing/price-host 100 local/pricing/markup.so 7
+mkdir -p target/paired
+cc -O2 -fPIE -pie tools/launcher.c -ldl -o target/paired/app
+cp "$CALLER_IMAGE" target/paired/app.so
+target/paired/app
 ```
 
 The launcher loads its resolved executable path plus `.so`, then calls
@@ -64,8 +66,7 @@ loaded until process exit.
 
 This entry runs outside Rust's executable startup and cleanup wrapper. Set any
 required process signal policy in the application. Local Rust values still drop
-when their scopes end. The pricing image reads process arguments through glibc's
-initialization of its Rust runtime.
+when their scopes end.
 
 ## Build a plugin with the Linux `no_std` runtime
 

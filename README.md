@@ -9,7 +9,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange?style=flat-square)
 [![License](https://img.shields.io/badge/license-MulanPSL--2.0-blue?style=flat-square)](https://github.com/yaozh16/traitport/blob/master/LICENSE)
 
-[Performance](#performance) · [Quick start](#quick-start) · [Usage guide](https://github.com/yaozh16/traitport/blob/master/docs/guides/usage.md) · [Documentation](#documentation)
+[Performance](#performance) · [Examples](#examples) · [Quick start](#quick-start) · [Usage guide](https://github.com/yaozh16/traitport/blob/master/docs/guides/usage.md) · [Compatibility](#compatibility) · [Documentation](#documentation)
 
 </div>
 
@@ -70,6 +70,20 @@ The host and other plugins do not need to be rebuilt or redistributed.
 [storage-binary-size-total]: https://raw.githubusercontent.com/yaozh16/traitport/master/docs/performance/comparison/storage_binary_size_total.svg
 
 See the [benchmark cases, commands and results](https://github.com/yaozh16/traitport/blob/master/docs/performance/README.md).
+
+## Examples
+
+**Plugin replacement** · [PluginA code](#export-plugina)
+
+![The host stops, PluginA disconnects from PluginTraitA, and AltPluginA takes its place. The same host binary restarts and calls AltPluginA.](https://raw.githubusercontent.com/yaozh16/traitport/master/assets/plugin-swap.gif)
+
+**Graph layout** · [Rust code][layout-source] · [Build and run][layout-guide]
+
+[![The same layout-host executable loads one of three independently compiled Placement plugins to draw a layered, grid or radial service map.][layout-diagram]][layout-diagram]
+
+[layout-source]: https://github.com/yaozh16/traitport/tree/master/examples/layout
+[layout-guide]: https://github.com/yaozh16/traitport/blob/master/examples/layout/README.md#try-all-three-plugins
+[layout-diagram]: https://raw.githubusercontent.com/yaozh16/traitport/master/examples/layout/build-and-run.svg
 
 ## Quick start
 
@@ -145,6 +159,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 For a runnable example with build and replacement commands, see the
 [usage guide](https://github.com/yaozh16/traitport/blob/master/docs/guides/usage.md).
+
+## Compatibility
+
+Build the host and plugin for a compatible target ABI. To update a plugin
+independently, keep exporting the interface the host expects.
+
+| Component | Compatibility rule |
+| --- | --- |
+| Implementation | The concrete type, method bodies and private state layout can change. |
+| Interface | Keep the same ID, version and ordered list of method names. |
+| Each method | Keep the receiver, argument types and return type. Parameter names can change. |
+
+For example, changing `call(&self, …)` to `call(&mut self, …)` breaks the
+contract even if the version stays the same. If no export matches,
+`PluginTraitAModule::bind` returns an error before the host creates an object.
+
+Load only [trusted libraries and dependencies](https://github.com/yaozh16/traitport/blob/master/docs/safety/README.md#establish-trust-before-loading).
+Native initializers can run before binding.
 
 ## Documentation
 

@@ -1,0 +1,8 @@
+[package]
+name = "swarm-api"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+traitport.workspace = true

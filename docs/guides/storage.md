@@ -4,44 +4,45 @@
 
 Start with the ordinary object. Use the table to select storage and
 [bind repeated calls](#bind-repeated-calls) when reusing one method.
-The examples use `PriceRule` from the [usage guide](usage.md) and a loaded
-plugin named `image`.
+The examples use `PluginTraitA` from the [quick start](../../README.md#quick-start)
+and a library handle named `image`. In the two-plugin examples, `primary`
+adds its initial value to the input and `alternate` returns its initial value.
 
 ## Choose a storage form
 
 | Need | API | Plugin export |
 | --- | --- | --- |
-| One object with inline placement or heap fallback | `PriceRuleObject` | Ordinary |
-| One object with a direct heap pointer | `PriceRuleHeapModule` | `heap;` |
-| One object with a larger inline buffer | `PriceRuleBufferedModule<WORDS>` | `buffered;` |
-| Read-only state passed as a u64 | `PriceRuleU64Module`, with [`U64State`](../../crates/traitport/src/storage.rs) on the provider | `u64_state;` |
-| One plugin, one table for all objects | `PriceRuleCollection` | Ordinary |
-| One plugin, contiguous private states | `PriceRulePackedModule` | `packed;` |
-| Several plugins, ordinary objects | `PriceRuleMixedCollection` or `PriceRuleMixedMethod` | Ordinary |
-| Several plugins, heap objects with compact origin indices | `PriceRuleHeapCollection<Index>` | Any `traitport.heap@1` export |
-| Several plugins, caller-sized inline buffers | `PriceRuleBufferedCollection<WORDS>` or `PriceRuleTaggedCollection<WORDS, Index>` | `buffered;` |
-| Several plugins, fixed capacity and stable, provider-sized slots | `PriceRuleStridedCollection` or `PriceRuleIndexedStridedCollection` | `buffered;` |
-| Several plugins, shared blocks for larger states | `PriceRulePooledCollection` | `buffered;` |
+| One object with inline placement or heap fallback | `PluginTraitAObject` | Ordinary |
+| One object with a direct heap pointer | `PluginTraitAHeapModule` | `heap;` |
+| One object with a larger inline buffer | `PluginTraitABufferedModule<WORDS>` | `buffered;` |
+| Read-only state passed as a u64 | `PluginTraitAU64Module`, with [`U64State`](../../crates/traitport/src/storage.rs) on the provider | `u64_state;` |
+| One plugin, one table for all objects | `PluginTraitACollection` | Ordinary |
+| One plugin, contiguous private states | `PluginTraitAPackedModule` | `packed;` |
+| Several plugins, ordinary objects | `PluginTraitAMixedCollection` or `PluginTraitAMixedMethod` | Ordinary |
+| Several plugins, heap objects with compact origin indices | `PluginTraitAHeapCollection<Index>` | Any `traitport.heap@1` export |
+| Several plugins, caller-sized inline buffers | `PluginTraitABufferedCollection<WORDS>` or `PluginTraitATaggedCollection<WORDS, Index>` | `buffered;` |
+| Several plugins, fixed capacity and stable, provider-sized slots | `PluginTraitAStridedCollection` or `PluginTraitAIndexedStridedCollection` | `buffered;` |
+| Several plugins, shared blocks for larger states | `PluginTraitAPooledCollection` | `buffered;` |
 | Several plugins, related objects in one arena | `StateArena` and a scoped module | Scoped interface with `StateRegion` |
-| Reuse an ordinary object's fallback on the same thread | `PriceRuleObject` | `cached_overflow(max_bytes);` |
-| Reuse a heap allocation on the same thread | `PriceRuleHeapModule` | `cached_heap(max_bytes);` |
-| Pool state for independently owned heap objects | `PriceRuleHeapModule` | `pooled_heap;` |
-| Reuse one slot for successive objects | `PriceRuleBufferedLayout::slot()` | `buffered;` |
-| Create, call once and destroy | `PriceRuleTransient` | `transient;` |
+| Reuse an ordinary object's fallback on the same thread | `PluginTraitAObject` | `cached_overflow(max_bytes);` |
+| Reuse a heap allocation on the same thread | `PluginTraitAHeapModule` | `cached_heap(max_bytes);` |
+| Pool state for independently owned heap objects | `PluginTraitAHeapModule` | `pooled_heap;` |
+| Reuse one slot for successive objects | `PluginTraitABufferedLayout::slot()` | `buffered;` |
+| Create, call once and destroy | `PluginTraitATransient` | `transient;` |
 
 Combine optional forms in one export.
 
 ```rust
-traitport::export!(buffered, packed, heap, transient; PriceRuleModule => Markup);
+traitport::export!(buffered, packed, heap, transient; PluginTraitAModule => PluginA);
 ```
 
 ## Align a provider's heap allocations
 
 Use `aligned_heap(N)` to set the provider's minimum heap state alignment.
-`N` is a power-of-two byte count. Bind it with `PriceRuleHeapModule`.
+`N` is a power-of-two byte count. Bind it with `PluginTraitAHeapModule`.
 
 ```rust
-traitport::export!(aligned_heap(32); PriceRuleModule => Markup);
+traitport::export!(aligned_heap(32); PluginTraitAModule => PluginA);
 ```
 
 Use the target's cache line size, field offset and load width to choose
@@ -53,8 +54,8 @@ Use a thread-local cache for repeated construction and destruction.
 
 | Provider export option | Host binding | Storage eligible for reuse |
 | --- | --- | --- |
-| `cached_overflow(max_bytes)` | `PriceRuleModule` | Heap fallback for state that exceeds inline size or alignment |
-| `cached_heap(max_bytes)` | `PriceRuleHeapModule` | Heap state, including state that could fit in an ordinary inline slot |
+| `cached_overflow(max_bytes)` | `PluginTraitAModule` | Heap fallback for state that exceeds inline size or alignment |
+| `cached_heap(max_bytes)` | `PluginTraitAHeapModule` | Heap state, including state that could fit in an ordinary inline slot |
 
 Each thread retains at most one vacant allocation per export, up to
 `max_bytes`. Dropping an object runs its destructor immediately.
@@ -69,12 +70,12 @@ Thread-local destructors can keep an image resident after its objects drop.
 An ordinary collection shares one dispatch table across its instances:
 
 ```rust
-use price_rule::{PriceRuleCollection, PriceRuleModule};
+use plugin_api::{PluginTraitACollection, PluginTraitAModule};
 
-let module = PriceRuleModule::bind(image.module())?;
-let mut rules = PriceRuleCollection::from(module);
-let index = rules.create(7);
-assert_eq!(rules.apply(index, 100), 107);
+let module = PluginTraitAModule::bind(image.module())?;
+let mut objects = PluginTraitACollection::from(module);
+let index = objects.create(7);
+assert_eq!(objects.call(index, 100), 107);
 ```
 
 Each state uses one machine word when its size and alignment fit. Larger or
@@ -83,12 +84,12 @@ more aligned states use plugin-allocated heap storage.
 For a contiguous vector of concrete private states, use the packed form:
 
 ```rust
-use price_rule::PriceRulePackedModule;
+use plugin_api::PluginTraitAPackedModule;
 
-let module = PriceRulePackedModule::try_from(image.module())?;
-let mut rules = module.collection(1024);
-let index = rules.create(7);
-assert_eq!(rules.apply(index, 100), 107);
+let module = PluginTraitAPackedModule::try_from(image.module())?;
+let mut objects = module.collection(1024);
+let index = objects.create(7);
+assert_eq!(objects.call(index, 100), 107);
 ```
 
 The plugin owns the packed vector, including growth and destruction. Each
@@ -97,7 +98,7 @@ index before their original arguments. Indices stay valid as the collection
 grows. Use indices returned by the same collection. An invalid packed index
 panics inside a C entry and aborts the process.
 
-For an individual heap object, bind `PriceRuleHeapModule::try_from(image.module())`
+For an individual heap object, bind `PluginTraitAHeapModule::try_from(image.module())`
 and use its factory and methods as with an ordinary module.
 
 ## Index heap objects from several plugins
@@ -111,15 +112,15 @@ searches the registered tables and calls through an index require an extra looku
 
 ```rust
 use traitport::ObjectStore;
-use price_rule::{PriceRuleHeapCollection, PriceRuleHeapModule};
+use plugin_api::{PluginTraitAHeapCollection, PluginTraitAHeapModule};
 
-let first = PriceRuleHeapModule::try_from(first_image.module())?;
-let second = PriceRuleHeapModule::try_from(second_image.module())?;
-let mut rules = PriceRuleHeapCollection::<u8>::with_capacity(1024);
+let first = PluginTraitAHeapModule::try_from(first_image.module())?;
+let second = PluginTraitAHeapModule::try_from(second_image.module())?;
+let mut objects = PluginTraitAHeapCollection::<u8>::with_capacity(1024);
 for provider in [second, first, second] {
-    rules.try_push(provider.create(7)).ok().unwrap();
+    objects.try_push(provider.create(7)).ok().unwrap();
 }
-let price = rules.apply(1, 100);
+let result = objects.call(1, 100);
 ```
 
 The default index `u8` represents 256 distinct tables. Use `u16` or `usize` for
@@ -130,17 +131,17 @@ when the collection drops. A host can use this collection with existing heap
 plugins, including providers that pool their own allocations.
 
 If the business interface defines `try_push`, insert objects with
-`ObjectStore::try_push(&mut rules, object)`.
+`ObjectStore::try_push(&mut objects, object)`.
 
 If a phase repeatedly calls one method, bind its entry once for each provider
 already in the collection. The binding accepts the same row indices as the
 collection method.
 
 ```rust
-let apply = rules.bind_apply();
-let first_price = apply(0, 100);
-let second_price = apply(1, 200);
-drop(apply);
+let call = objects.bind_call();
+let first_result = call(0, 100);
+let second_result = call(1, 200);
+drop(call);
 ```
 
 Binding allocates one function pointer per distinct table. Calls use each
@@ -156,13 +157,13 @@ A provider built with the Rust standard library can export its ordinary and heap
 tables with a pool for private heap state.
 
 ```rust
-traitport::export!(pooled_heap; PriceRuleModule => Markup);
+traitport::export!(pooled_heap; PluginTraitAModule => PluginA);
 ```
 
 To keep other published storage forms, replace `heap` with `pooled_heap` in
 the existing export list, for example `buffered, packed, pooled_heap, transient`.
 
-An existing host using `PriceRuleHeapModule` can load this plugin after a
+An existing host using `PluginTraitAHeapModule` can load this plugin after a
 restart. Each handle still owns one object and keeps its address until drop.
 The factory packs instances of the concrete provider type into aligned slots.
 Dropping a handle runs the provider destructor immediately and returns its slot.
@@ -192,26 +193,26 @@ object, the ordinary pool's contiguous list of indices can be faster.
 
 ## Store objects from multiple plugins
 
-Collect ordinary objects into a `PriceRuleMixedCollection` when an index can
+Collect ordinary objects into a `PluginTraitAMixedCollection` when an index can
 select any provider. The collection owns each state and retains its origin's
 destructor. Binding a method prepares a column of callable addresses. This adds
 one pointer per row and removes a table lookup from each subsequent call.
 
 ```rust
-use price_rule::PriceRuleMixedCollection;
+use plugin_api::PluginTraitAMixedCollection;
 
-let rules: PriceRuleMixedCollection = [markup.create(7), cap.create(80)]
+let objects: PluginTraitAMixedCollection = [primary.create(7), alternate.create(80)]
     .into_iter()
     .collect();
-let apply = rules.bind_apply();
-assert_eq!((apply(0, 100), apply(1, 100)), (107, 80));
+let call = objects.bind_call();
+assert_eq!((call(0, 100), call(1, 100)), (107, 80));
 ```
 
-Here `markup` and `cap` are ordinary `PriceRuleModule` bindings. The same
-collection also supports direct indexed calls such as `rules.apply(1, 100)`.
+Here `primary` and `alternate` are ordinary `PluginTraitAModule` bindings. The same
+collection also supports direct indexed calls such as `objects.call(1, 100)`.
 
 For an indexed workload dedicated to one method, pass the objects directly to
-`PriceRuleMixedMethod::apply([markup.create(7), cap.create(80)])`. The returned
+`PluginTraitAMixedMethod::call([primary.create(7), alternate.create(80)])`. The returned
 callable owns the objects. It stores each state beside its method entry and
 records origin tables starting with the first row that needs a destructor.
 A collection of inline states with trivial destruction allocates only the
@@ -229,14 +230,14 @@ Each plugin constructs and destroys its own objects, including any allocations
 inside them. Both plugins in this example export the `buffered;` form.
 
 ```rust
-use price_rule::{PriceRuleBufferedLayout, PriceRulePooledCollection};
+use plugin_api::{PluginTraitABufferedLayout, PluginTraitAPooledCollection};
 
-let markup = PriceRuleBufferedLayout::try_from(markup_image.module())?;
-let cap = PriceRuleBufferedLayout::try_from(cap_image.module())?;
-let mut rules = PriceRulePooledCollection::with_capacity(2);
-let first = rules.create(markup, 7);
-let second = rules.create(cap, 80);
-assert_eq!((rules.apply(first, 100), rules.apply(second, 100)), (107, 80));
+let primary = PluginTraitABufferedLayout::try_from(primary_image.module())?;
+let alternate = PluginTraitABufferedLayout::try_from(alternate_image.module())?;
+let mut objects = PluginTraitAPooledCollection::with_capacity(2);
+let first = objects.create(primary, 7);
+let second = objects.create(alternate, 80);
+assert_eq!((objects.call(first, 100), objects.call(second, 100)), (107, 80));
 ```
 
 `with_capacity` reserves rows. State blocks are allocated as objects arrive.
@@ -255,14 +256,14 @@ array. Each access uses the insertion index to locate the state and its provider
 table. State addresses stay stable until the collection is dropped.
 
 ```rust
-use price_rule::PriceRuleBufferedLayout;
+use plugin_api::PluginTraitABufferedLayout;
 
-let markup = PriceRuleBufferedLayout::try_from(markup_image.module())?;
-let cap = PriceRuleBufferedLayout::try_from(cap_image.module())?;
-let mut rules = PriceRuleBufferedLayout::strided(2, &[markup, cap]);
-let first = rules.create(markup, 7).unwrap();
-let second = rules.create(cap, 80).unwrap();
-assert_eq!((rules.apply(first, 100), rules.apply(second, 100)), (107, 80));
+let primary = PluginTraitABufferedLayout::try_from(primary_image.module())?;
+let alternate = PluginTraitABufferedLayout::try_from(alternate_image.module())?;
+let mut objects = PluginTraitABufferedLayout::strided(2, &[primary, alternate]);
+let first = objects.create(primary, 7).unwrap();
+let second = objects.create(alternate, 80).unwrap();
+assert_eq!((objects.call(first, 100), objects.call(second, 100)), (107, 80));
 ```
 
 The factory returns `None` before constructing an object if the slots are full
@@ -272,7 +273,7 @@ destructor in insertion order. Each slot reserves the largest requested size
 rounded up to the widest alignment. A few unusually large states can therefore
 make a pooled collection more space-efficient.
 
-| `PriceRuleBufferedLayout` constructor | Metadata | Cost per call |
+| `PluginTraitABufferedLayout` constructor | Metadata | Cost per call |
 | --- | --- | --- |
 | `strided` | One table pointer per row | Direct table lookup |
 | `indexed_strided::<u8>` | One byte per row plus one pointer per origin | Extra lookup through the origin index |
@@ -330,11 +331,11 @@ fresh object there, then destroys it in the provider when the callback returns
 or unwinds. The slot retains the image borrow and can serve the next object.
 
 ```rust
-use price_rule::PriceRuleBufferedLayout;
+use plugin_api::PluginTraitABufferedLayout;
 
-let mut slot = PriceRuleBufferedLayout::try_from(image.module())?.slot();
-let price = slot.create(7, |rule| rule.apply(rule.apply(100)));
-assert_eq!(price, 114);
+let mut slot = PluginTraitABufferedLayout::try_from(image.module())?.slot();
+let result = slot.create(7, |object| object.call(object.call(100)));
+assert_eq!(result, 114);
 ```
 
 The same slot serves one active callback at a time. This saves a per-object
@@ -351,11 +352,11 @@ fallback pointer. The plugin's size and alignment select inline or heap
 placement when the module binds:
 
 ```rust
-use price_rule::PriceRuleBufferedModule;
+use plugin_api::PluginTraitABufferedModule;
 
-let module = PriceRuleBufferedModule::<8>::try_from(image.module())?;
-let rule = module.create(7);
-assert_eq!(rule.apply(100), 107);
+let module = PluginTraitABufferedModule::<8>::try_from(image.module())?;
+let object = module.create(7);
+assert_eq!(object.call(100), 107);
 ```
 
 Objects with the same interface and capacity can share one vector even when they
@@ -368,14 +369,14 @@ To choose capacity from installed plugin layouts, resolve each layout and
 supply the capacities your application supports:
 
 ```rust
-use price_rule::PriceRuleBufferedLayout;
+use plugin_api::PluginTraitABufferedLayout;
 
-let layouts = [PriceRuleBufferedLayout::try_from(image.module())?];
-let price = traitport::with_buffer_capacity!(&layouts, [1, 2, 4, 8], |WORDS| {
+let layouts = [PluginTraitABufferedLayout::try_from(image.module())?];
+let result = traitport::with_buffer_capacity!(&layouts, [1, 2, 4, 8], |WORDS| {
     let module = layouts[0].bind::<WORDS>();
-    module.create(7).apply(100)
+    module.create(7).call(100)
 });
-assert_eq!(price, 107);
+assert_eq!(result, 107);
 ```
 
 The macro selects the smallest offer that fits every state eligible for inline
@@ -386,17 +387,17 @@ must return the same Rust type.
 
 | Collection | Per-row metadata | Insertion |
 | --- | --- | --- |
-| `PriceRuleBufferedCollection<WORDS>` | Direct table reference | `push` |
-| `PriceRuleTaggedCollection<WORDS, Index>` | Compact index into a registry with one table reference per origin | `try_push` |
+| `PluginTraitABufferedCollection<WORDS>` | Direct table reference | `push` |
+| `PluginTraitATaggedCollection<WORDS, Index>` | Compact index into a registry with one table reference per origin | `try_push` |
 
 ```rust
-use price_rule::{PriceRuleBufferedModule, PriceRuleTaggedCollection};
+use plugin_api::{PluginTraitABufferedModule, PluginTraitATaggedCollection};
 
-let module = PriceRuleBufferedModule::<8>::try_from(image.module())?;
-let mut rules = PriceRuleTaggedCollection::<8>::with_capacity(1024);
-let index = rules.try_push(module.create(7))
+let module = PluginTraitABufferedModule::<8>::try_from(image.module())?;
+let mut objects = PluginTraitATaggedCollection::<8>::with_capacity(1024);
+let index = objects.try_push(module.create(7))
     .unwrap_or_else(|_| panic!("plugin table limit reached"));
-assert_eq!(rules.apply(index, 100), 107);
+assert_eq!(objects.call(index, 100), 107);
 ```
 
 Both forms own their states and keep row indices stable. Mutable methods
@@ -414,12 +415,12 @@ object in `Err` for a new origin.
 For repeated calls, retain a borrowed method:
 
 ```rust
-let rule = module.create(7);
-let apply = rule.bind_apply();
-assert_eq!(apply(100), 107);
+let object = module.create(7);
+let call = object.bind_call();
+assert_eq!(call(100), 107);
 ```
 
-`module.bind_apply(&rule)` also checks that the object belongs to that module.
+`module.bind_call(&object)` also checks that the object belongs to that module.
 It returns `None` on an origin mismatch. Mutable methods take an exclusive borrow
 and return an `FnMut` callable. Packed module binders accept their collection
 and return an indexed callable.
@@ -429,36 +430,36 @@ The host can register it in a callback, or keep it after the object handle
 goes out of scope. The supplying image must remain loaded for every call.
 
 ```rust
-let apply = u64_module.create(7).bind_apply();
-assert_eq!(apply(100), 107);
+let call = u64_module.create(7).bind_call();
+assert_eq!(call(100), 107);
 ```
 
 To give a callable ownership of a buffered object, use
-`PriceRuleBufferedMethod::apply(rule)`. Dropping that callable destroys the state
+`PluginTraitABufferedMethod::call(object)`. Dropping that callable destroys the state
 through its origin plugin.
 
 ### Bind a fixed array from one heap module
 
 When a loop or callback selects among a fixed array of heap objects from one
-module, bind its shared method once during setup. For a method named `apply`,
-the interface macro generates `bind_apply_array` on `PriceRuleHeapModule`.
+module, bind its shared method once during setup. For a method named `call`,
+the interface macro generates `bind_call_array` on `PluginTraitAHeapModule`.
 Use a provider with a heap export, for example
-`traitport::export!(heap; PriceRuleModule => Markup);`.
+`traitport::export!(heap; PluginTraitAModule => PluginA);`.
 
 ```rust
-use price_rule::PriceRuleHeapModule;
+use plugin_api::PluginTraitAHeapModule;
 
-let module = PriceRuleHeapModule::try_from(image.module())?;
-let rules = [module.create(7), module.create(12)];
-let apply = module.bind_apply_array(&rules).expect("both rules use the same module");
-assert_eq!(apply(0, 100), 107);
-assert_eq!(apply(1, 100), 112);
+let module = PluginTraitAHeapModule::try_from(image.module())?;
+let objects = [module.create(7), module.create(12)];
+let call = module.bind_call_array(&objects).expect("both objects use the same module");
+assert_eq!(call(0, 100), 107);
+assert_eq!(call(1, 100), 112);
 ```
 
 The returned callable borrows the array and takes the index before the original
 arguments. Binding checks each object's origin and returns `None` if an object
 belongs to another module. The callable stores each state pointer next to a
-copy of the method entry. A call selects both with one index in `0..rules.len()`.
+copy of the method entry. A call selects both with one index in `0..objects.len()`.
 The captured array uses two pointer-sized words per object on 64-bit Linux
 and requires no heap allocation.
 
@@ -468,7 +469,7 @@ the closure for the duration of the registration with `U64Callbacks`.
 ```rust
 use traitport::U64Callbacks;
 
-let route = move |request: u64| apply((request & 1) as usize, request >> 1);
+let route = move |request: u64| call((request & 1) as usize, request >> 1);
 U64Callbacks::scope(|callbacks| {
     let listener = relay.register(callbacks.borrow(&route));
     assert_eq!(listener.submit((100 << 1) | 1), 112);
@@ -482,26 +483,26 @@ come from several plugins.
 
 ### Bind a plugin roster
 
-A tagged collection can bind one method across its plugins. Here `markup` and
-`cap` are buffered modules with the same capacity:
+A tagged collection can bind one method across its plugins. Here `primary` and
+`alternate` are buffered modules with the same capacity:
 
 ```rust
-use price_rule::{PriceRuleTaggedCollection, PriceRuleTaggedDispatch};
+use plugin_api::{PluginTraitATaggedCollection, PluginTraitATaggedDispatch};
 
-let mut rules = PriceRuleTaggedCollection::<8>::with_capacity(2);
-let first = rules.try_push(markup.create(7)).ok().unwrap();
-let second = rules.try_push(cap.create(80)).ok().unwrap();
-let apply = PriceRuleTaggedDispatch::apply(&rules, [markup, cap])
+let mut objects = PluginTraitATaggedCollection::<8>::with_capacity(2);
+let first = objects.try_push(primary.create(7)).ok().unwrap();
+let second = objects.try_push(alternate.create(80)).ok().unwrap();
+let call = PluginTraitATaggedDispatch::call(&objects, [primary, alternate])
     .expect("all row origins are present");
-assert_eq!((apply(first, 100), apply(second, 100)), (107, 80));
+assert_eq!((call(first, 100), call(second, 100)), (107, 80));
 ```
 
-The roster can be an array, vector, slice or `traitport::origins![markup, cap]`.
+The roster can be an array, vector, slice or `traitport::origins![primary, alternate]`.
 Binding verifies that every stored origin has a matching module. A missing origin
 or an unrepresentable roster position returns `None`.
 
 For rows inserted in a known repeating plugin order, use
-`PriceRuleCyclicDispatch::apply(&rules, [markup, cap])`. Binding checks every row
+`PluginTraitACyclicDispatch::call(&objects, [primary, alternate])`. Binding checks every row
 against the declared cycle. An empty cycle or an origin mismatch returns `None`.
 Calls still take the ordinary global row index.
 
@@ -511,10 +512,10 @@ The transient form creates state, calls one method and destroys that state insid
 the plugin. Pass factory arguments and method arguments as separate tuples:
 
 ```rust
-use price_rule::PriceRuleTransient;
+use plugin_api::PluginTraitATransient;
 
-let calls = PriceRuleTransient::try_from(image.module())?;
-assert_eq!(calls.apply((7,), (100,)), 107);
+let calls = PluginTraitATransient::try_from(image.module())?;
+assert_eq!(calls.call((7,), (100,)), 107);
 ```
 
 Each invocation creates fresh state. Use an owned object when later calls must

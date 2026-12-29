@@ -62,11 +62,9 @@ TraitPort/
 │   │       └── transient.rs [x]   # Create/call/drop operation generation
 │   └── traitport-pages/ [x]         # Linux allocator for aligned large mappings
 ├── examples/*/Cargo.toml [x]      # Independent example workspaces with local API, host and plugins
-├── examples/pricing/ [x]          # Shared interface, two plugins and a loading host
-├── examples/records/ [x]          # Shared record types, two stateful plugins and a host that calls each instance twice
-├── examples/samples/ [x]          # Plugin that calibrates a host-owned slice in place
-├── examples/catalog/ [x]          # Plugin that calls a host closure with borrowed labels
-├── examples/stock/ [x]            # Plugin-owned packed collection with indexed host calls
+├── examples/layout/ [x]           # Topolayout adapter and three tree placement plugins
+├── examples/filters/ [x]          # RGB host and two in-place filter plugins
+├── examples/swarm/ [x]            # One mixed method over four particle motion plugins
 ├── tests/ [x]                     # End-to-end tests across a native shared library boundary
 │   ├── host/ [x]                  # Load the test plugin and verify bindings, arrays and independent images
 │   │   └── tests/values.rs [x]    # Native ownership survives image release and a different host global allocator

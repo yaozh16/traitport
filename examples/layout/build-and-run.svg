@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="build-and-run-title build-and-run-desc">
+  <title id="build-and-run-title">One host, three layouts</title>
+  <desc id="build-and-run-desc">The host and three independently built plugins share the Placement trait, and each run of layout-host loads one library to draw the same service map in a layered, grid or radial layout.</desc>
+  <defs>
+    <style>
+      .title, .body, .build, .label { font-family: "DejaVu Sans", Arial, sans-serif }
+      .title { font-weight: 700; font-size: 28px; fill: #eff5ff }
+      .label { font-size: 16px; font-weight: 600; fill: #b5c8df }
+      .body { font-size: 17px; fill: #bdcde3 }
+      .path, .code, .binary, .run, .result { font-family: "DejaVu Sans Mono", Consolas, monospace }
+      .path { font-size: 18px; font-weight: 600; fill: #eaf1ff }
+      .code { font-size: 16px; fill: #b6c8df }
+      .build { font-size: 15px; fill: #b6c8df }
+      .binary { font-size: 18px; font-weight: 700; fill: #77ead7 }
+      .run { font-size: 23px; font-weight: 700; fill: #edf6ff }
+      .result { font-size: 16px; font-weight: 600; fill: #ceddf1; text-anchor: middle }
+      .compile { fill: none; stroke: #a4b9d2; stroke-width: 1.8; stroke-dasharray: 5 4; marker-end: url(#down) }
+      .load { fill: none; stroke: #69cbff; stroke-width: 2.6; marker-end: url(#right) }
+      .output { fill: none; stroke: #68dac8; stroke-width: 2.4; marker-end: url(#draw) }
+    </style>
+    <marker id="down" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a4b9d2"/>
+    </marker>
+    <marker id="right" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#69cbff"/>
+    </marker>
+    <marker id="draw" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#68dac8"/>
+    </marker>
+    <g id="source" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M2 0H15L23 8V27H2Z" fill="#172537" stroke="#a8c2e1"/>
+      <path d="M15 0V8H23" fill="none" stroke="#a8c2e1"/>
+      <path d="M9 13L6 16L9 19M16 13L19 16L16 19M13.5 12L11.5 20" fill="none" stroke="#8fcfff"/>
+    </g>
+    <g id="library">
+      <path d="M-14 20H0M-14 32H0" stroke="#70dfce" stroke-width="4" stroke-linecap="round"/>
+      <rect x="0" y="0" width="300" height="52" rx="8" fill="#123432" stroke="#68dac8" stroke-width="2"/>
+      <path d="M12 1V51M18 1V51" stroke="#68dac8" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="1120" height="720" fill="#0d1421"/>
+  <text x="28" y="46" class="title">One host, three layouts</text>
+  <text x="488" y="43" class="label">Shared interface</text>
+  <use href="#source" x="664" y="23"/>
+  <text x="700" y="43" class="path">api/src/lib.rs</text>
+  <path d="M876 24V48" stroke="#445c76"/>
+  <text x="900" y="43" class="path">trait <tspan fill="#76d7ff">Placement</tspan></text>
+  <path d="M28 68H1092M352 284H1092M352 500H1092" stroke="#2b3b52"/>
+
+  <!-- A new process selects one of the three libraries at startup. -->
+  <path d="M276 402H296Q304 402 304 394V214Q304 206 312 206H332" class="load"/>
+  <path d="M276 422H332" class="load"/>
+  <path d="M276 442H296Q304 442 304 450V630Q304 638 312 638H332" class="load"/>
+
+  <!-- The host is built once. -->
+  <use href="#source" x="32" y="248"/>
+  <text x="68" y="269" class="path">host/src/main.rs</text>
+  <text x="32" y="300" class="code"><tspan fill="#76d7ff">Placement</tspan>Module::bind(…)</text>
+  <path d="M88 320V376" class="compile"/>
+  <text x="104" y="351" class="build">cargo build</text>
+  <rect x="28" y="382" width="248" height="80" rx="8" fill="#142e47" stroke="#69cbff" stroke-width="2"/>
+  <g transform="translate(48 407)" stroke="#69cbff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="36" height="30" rx="5"/>
+    <path d="M8 9L14 15L8 21M19 21H27"/>
+  </g>
+  <text x="100" y="430" class="run">layout-host</text>
+  <text x="152" y="500" class="body" text-anchor="middle">Loads one .so per run.</text>
+  <!-- Layered -->
+  <g transform="translate(0 88)">
+    <use href="#source" x="364" y="0"/>
+    <text x="400" y="21" class="path">layered/src/lib.rs</text>
+    <text x="364" y="52" class="code">impl <tspan fill="#76d7ff">Placement</tspan> for Layered</text>
+    <path d="M416 59V88" class="compile"/>
+    <text x="432" y="80" class="build">build as cdylib</text>
+    <use href="#library" x="352" y="92"/>
+    <text x="388" y="125" class="binary">liblayout_layered.so</text>
+    <path d="M652 118H690" class="output"/>
+    <text x="900" y="21" class="result">layered.svg</text>
+  </g>
+  <!-- Grid -->
+  <g transform="translate(0 304)">
+    <use href="#source" x="364" y="0"/>
+    <text x="400" y="21" class="path">grid/src/lib.rs</text>
+    <text x="364" y="52" class="code">impl <tspan fill="#76d7ff">Placement</tspan> for Grid</text>
+    <path d="M416 59V88" class="compile"/>
+    <text x="432" y="80" class="build">build as cdylib</text>
+    <use href="#library" x="352" y="92"/>
+    <text x="388" y="125" class="binary">liblayout_grid.so</text>
+    <path d="M652 118H738" class="output"/>
+    <text x="900" y="21" class="result">grid.svg</text>
+  </g>
+  <!-- Radial -->
+  <g transform="translate(0 520)">
+    <use href="#source" x="364" y="0"/>
+    <text x="400" y="21" class="path">radial/src/lib.rs</text>
+    <text x="364" y="52" class="code">impl <tspan fill="#76d7ff">Placement</tspan> for Radial</text>
+    <path d="M416 59V88" class="compile"/>
+    <text x="432" y="80" class="build">build as cdylib</text>
+    <use href="#library" x="352" y="92"/>
+    <text x="388" y="125" class="binary">liblayout_radial.so</text>
+    <path d="M652 118H770" class="output"/>
+    <text x="900" y="21" class="result">radial.svg</text>
+  </g>
+
+  <!-- The output diagrams keep their original paths and labels. -->
+  <!-- layered.svg, rendered by layout-host using liblayout_layered.so -->
+  <g id="output-layered" font-family="DejaVu Sans, Arial, sans-serif" transform="translate(689.9391 125.6244) scale(0.5025381)">
+<g transform="translate(24 24)">
+<defs><marker id="layered-arrow-67dec6" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#67dec6"/></marker></defs>
+<defs><marker id="layered-arrow-70c6fa" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#70c6fa"/></marker></defs>
+<defs><marker id="layered-arrow-c7a4ff" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#c7a4ff"/></marker></defs>
+<g fill="none" stroke="#325877" stroke-width="2.5" stroke-linejoin="round">
+<path d="M340,22 L335.33333333333337,22 A4.666666666666657 4.666666666666657 0 0 0 330.6666666666667,26.666666666666657 L330.6666666666667,116 A8 8 0 0 1 322.6666666666667,124 L176,124" stroke="#67dec6" marker-end="url(#layered-arrow-67dec6)"><title>Hub → Web</title></path>
+<path d="M104,146 L104,186.66666666666666 A8 8 0 0 1 96,194.66666666666666 L58.66666666666667,194.66666666666666 A4.666666666666671 4.666666666666671 0 0 0 54,199.33333333333331 L54,204" stroke="#67dec6" marker-end="url(#layered-arrow-67dec6)"><title>Web → Cache</title></path>
+<path d="M140,146 L140,186.66666666666666 A8 8 0 0 0 148,194.66666666666666 L185.33333333333331,194.66666666666666 A4.666666666666671 4.666666666666671 0 0 1 190,199.33333333333331 L190,204" stroke="#67dec6" marker-end="url(#layered-arrow-67dec6)"><title>Web → Pages</title></path>
+<path d="M394,44 L394,102" stroke="#70c6fa" marker-end="url(#layered-arrow-70c6fa)"><title>Hub → API</title></path>
+<path d="M376,146 L376,186.66666666666666 A8 8 0 0 1 368,194.66666666666666 L330.6666666666667,194.66666666666666 A4.666666666666671 4.666666666666671 0 0 0 326,199.33333333333331 L326,204" stroke="#70c6fa" marker-end="url(#layered-arrow-70c6fa)"><title>API → Users</title></path>
+<path d="M412,146 L412,186.66666666666666 A8 8 0 0 0 420,194.66666666666666 L457.3333333333333,194.66666666666666 A4.666666666666671 4.666666666666671 0 0 1 462,199.33333333333331 L462,204" stroke="#70c6fa" marker-end="url(#layered-arrow-70c6fa)"><title>API → Data</title></path>
+<path d="M448,22 L452.66666666666663,22 A4.666666666666657 4.666666666666657 0 0 1 457.3333333333333,26.666666666666657 L457.3333333333333,116 A8 8 0 0 0 465.3333333333333,124 L612,124" stroke="#c7a4ff" marker-end="url(#layered-arrow-c7a4ff)"><title>Hub → Jobs</title></path>
+<path d="M648,146 L648,186.66666666666666 A8 8 0 0 1 640,194.66666666666666 L602.6666666666666,194.66666666666666 A4.666666666666671 4.666666666666671 0 0 0 598,199.33333333333331 L598,204" stroke="#c7a4ff" marker-end="url(#layered-arrow-c7a4ff)"><title>Jobs → Queue</title></path>
+<path d="M684,146 L684,186.66666666666666 A8 8 0 0 0 692,194.66666666666666 L729.3333333333334,194.66666666666666 A4.666666666666671 4.666666666666671 0 0 1 734,199.33333333333331 L734,204" stroke="#c7a4ff" marker-end="url(#layered-arrow-c7a4ff)"><title>Jobs → Worker</title></path>
+</g>
+<g transform="translate(340 0)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#e5efff" fill-opacity="1" stroke="#304e75" stroke-width="1.6"/>
+<path data-icon="gateway" transform="translate(25 12) scale(1)" d="M19 10a9 9 0 1 1-18 0 9 9 0 1 1 18 0M14 10a4 9 0 1 1-8 0 4 9 0 1 1 8 0M1 10h18" stroke="#304e75" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#0e203a" xml:space="preserve">Hub</text>
+</g>
+<g transform="translate(68 102)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(23.5 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Web</text>
+</g>
+<g transform="translate(0 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="cache" transform="translate(15.7 12) scale(1)" d="M12 1L3 12h6l-1 7 9-11h-6z" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Cache</text>
+</g>
+<g transform="translate(136 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="storage" transform="translate(15.7 12) scale(1)" d="M1 6l9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Pages</text>
+</g>
+<g transform="translate(340 102)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(22.9 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">API</text>
+</g>
+<g transform="translate(272 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="user" transform="translate(15.7 12) scale(1)" d="M14 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 18a7 6 0 0 1 14 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">Users</text>
+</g>
+<g transform="translate(408 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="database" transform="translate(20.349999999999998 12) scale(1)" d="M3 5a7 3 0 1 0 14 0 7 3 0 1 0-14 0v10a7 3 0 0 0 14 0V5M3 10a7 3 0 0 0 14 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">Data</text>
+</g>
+<g transform="translate(612 102)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(20.349999999999998 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#c7a4ff" xml:space="preserve">Jobs</text>
+</g>
+<g transform="translate(544 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="queue" transform="translate(15.7 12) scale(1)" d="M2 4h16M2 10h16M2 16h16" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#c7a4ff" xml:space="preserve">Queue</text>
+</g>
+<g transform="translate(680 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="cpu" transform="translate(12 12) scale(1)" d="M3 3h14v14H3zM7 7h6v6H7zM7 0v3m6-3v3m4 4h3m-3 6h3M7 17v3m6-3v3M0 7h3m-3 6h3" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="26.689655172413794" text-anchor="middle" font-size="13.79310344827586" font-weight="600" fill="#c7a4ff" xml:space="preserve">Worker</text>
+</g>
+</g>
+  </g>
+  <!-- grid.svg, rendered by layout-host using liblayout_grid.so -->
+  <g id="output-grid" font-family="DejaVu Sans, Arial, sans-serif" transform="translate(736.2581 330.0645) scale(0.5806452)">
+<g transform="translate(24 24)">
+<defs><marker id="grid-arrow-67dec6" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#67dec6"/></marker></defs>
+<defs><marker id="grid-arrow-70c6fa" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#70c6fa"/></marker></defs>
+<defs><marker id="grid-arrow-c7a4ff" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#c7a4ff"/></marker></defs>
+<g fill="none" stroke="#325877" stroke-width="2.5" stroke-linejoin="round">
+<path d="M108,113 L112.66666666666666,113 A4.666666666666664 4.666666666666664 0 0 0 117.33333333333333,108.33333333333334 L117.33333333333333,30 A8 8 0 0 1 125.33333333333333,22 L136,22" stroke="#67dec6" marker-end="url(#grid-arrow-67dec6)"><title>Hub → Web</title></path>
+<path d="M244,14.666666666666666 L249.66666666666669,14.666666666666666 A3.666666666666667 3.666666666666667 0 0 1 253.33333333333334,18.333333333333332 L253.33333333333334,18.333333333333332 A3.666666666666667 3.666666666666667 0 0 0 257,22 L272,22" stroke="#67dec6" marker-end="url(#grid-arrow-67dec6)"><title>Web → Cache</title></path>
+<path d="M244,29.333333333333332 L248.66666666666669,29.333333333333332 A4.666666666666671 4.666666666666671 0 0 1 253.33333333333334,34 L253.33333333333334,45.333333333333336 A8 8 0 0 0 261.33333333333337,53.333333333333336 L381.33333333333337,53.333333333333336 A8 8 0 0 0 389.33333333333337,45.333333333333336 L389.33333333333337,30 A8 8 0 0 1 397.33333333333337,22 L408,22" stroke="#67dec6" marker-end="url(#grid-arrow-67dec6)"><title>Web → Pages</title></path>
+<path d="M108,124 L136,124" stroke="#70c6fa" marker-end="url(#grid-arrow-70c6fa)"><title>Hub → API</title></path>
+<path d="M244,116.66666666666667 L249.66666666666669,116.66666666666667 A3.6666666666666643 3.6666666666666643 0 0 1 253.33333333333334,120.33333333333334 L253.33333333333334,120.33333333333334 A3.6666666666666643 3.6666666666666643 0 0 0 257,124 L272,124" stroke="#70c6fa" marker-end="url(#grid-arrow-70c6fa)"><title>API → Users</title></path>
+<path d="M244,131.33333333333334 L248.66666666666669,131.33333333333334 A4.666666666666671 4.666666666666671 0 0 0 253.33333333333334,126.66666666666667 L253.33333333333334,100.66666666666667 A8 8 0 0 1 261.33333333333337,92.66666666666667 L381.33333333333337,92.66666666666667 A8 8 0 0 1 389.33333333333337,100.66666666666667 L389.33333333333337,116 A8 8 0 0 0 397.33333333333337,124 L408,124" stroke="#70c6fa" marker-end="url(#grid-arrow-70c6fa)"><title>API → Data</title></path>
+<path d="M108,135 L112.66666666666666,135 A4.666666666666664 4.666666666666664 0 0 1 117.33333333333333,139.66666666666666 L117.33333333333333,218 A8 8 0 0 0 125.33333333333333,226 L136,226" stroke="#c7a4ff" marker-end="url(#grid-arrow-c7a4ff)"><title>Hub → Jobs</title></path>
+<path d="M244,218.66666666666666 L249.66666666666669,218.66666666666666 A3.6666666666666714 3.6666666666666714 0 0 1 253.33333333333334,222.33333333333331 L253.33333333333334,222.33333333333331 A3.6666666666666714 3.6666666666666714 0 0 0 257,226 L272,226" stroke="#c7a4ff" marker-end="url(#grid-arrow-c7a4ff)"><title>Jobs → Queue</title></path>
+<path d="M244,233.33333333333334 L248.66666666666669,233.33333333333334 A4.666666666666671 4.666666666666671 0 0 0 253.33333333333334,228.66666666666669 L253.33333333333334,202.66666666666666 A8 8 0 0 1 261.33333333333337,194.66666666666666 L381.33333333333337,194.66666666666666 A8 8 0 0 1 389.33333333333337,202.66666666666666 L389.33333333333337,218 A8 8 0 0 0 397.33333333333337,226 L408,226" stroke="#c7a4ff" marker-end="url(#grid-arrow-c7a4ff)"><title>Jobs → Worker</title></path>
+</g>
+<g transform="translate(0 102)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#e5efff" fill-opacity="1" stroke="#304e75" stroke-width="1.6"/>
+<path data-icon="gateway" transform="translate(25 12) scale(1)" d="M19 10a9 9 0 1 1-18 0 9 9 0 1 1 18 0M14 10a4 9 0 1 1-8 0 4 9 0 1 1 8 0M1 10h18" stroke="#304e75" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#0e203a" xml:space="preserve">Hub</text>
+</g>
+<g transform="translate(136 0)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(23.5 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Web</text>
+</g>
+<g transform="translate(272 0)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="cache" transform="translate(15.7 12) scale(1)" d="M12 1L3 12h6l-1 7 9-11h-6z" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Cache</text>
+</g>
+<g transform="translate(408 0)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="storage" transform="translate(15.7 12) scale(1)" d="M1 6l9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Pages</text>
+</g>
+<g transform="translate(136 102)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(22.9 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">API</text>
+</g>
+<g transform="translate(272 102)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="user" transform="translate(15.7 12) scale(1)" d="M14 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 18a7 6 0 0 1 14 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">Users</text>
+</g>
+<g transform="translate(408 102)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="database" transform="translate(20.349999999999998 12) scale(1)" d="M3 5a7 3 0 1 0 14 0 7 3 0 1 0-14 0v10a7 3 0 0 0 14 0V5M3 10a7 3 0 0 0 14 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">Data</text>
+</g>
+<g transform="translate(136 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(20.349999999999998 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#c7a4ff" xml:space="preserve">Jobs</text>
+</g>
+<g transform="translate(272 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="queue" transform="translate(15.7 12) scale(1)" d="M2 4h16M2 10h16M2 16h16" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#c7a4ff" xml:space="preserve">Queue</text>
+</g>
+<g transform="translate(408 204)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="cpu" transform="translate(12 12) scale(1)" d="M3 3h14v14H3zM7 7h6v6H7zM7 0v3m6-3v3m4 4h3m-3 6h3M7 17v3m6-3v3M0 7h3m-3 6h3" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="26.689655172413794" text-anchor="middle" font-size="13.79310344827586" font-weight="600" fill="#c7a4ff" xml:space="preserve">Worker</text>
+</g>
+</g>
+  </g>
+  <!-- radial.svg, rendered by layout-host using liblayout_radial.so -->
+  <g id="output-radial" font-family="DejaVu Sans, Arial, sans-serif" transform="translate(773.3668 551.3166) scale(0.361809)">
+<g transform="translate(24 24.33081762797451)">
+<defs><marker id="radial-arrow-67dec6" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#67dec6"/></marker></defs>
+<defs><marker id="radial-arrow-70c6fa" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#70c6fa"/></marker></defs>
+<defs><marker id="radial-arrow-c7a4ff" markerWidth="8" markerHeight="8" refX="8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#c7a4ff"/></marker></defs>
+<g fill="none" stroke="#325877" stroke-width="2.5" stroke-linejoin="round">
+<path d="M380,198.6691823720255 L384.66666666666663,198.6691823720255 A4.666666666666657 4.666666666666657 0 0 0 389.3333333333333,194.00251570535883 L389.3333333333333,147.6691823720255 L389.77945491468364,147.6691823720255" stroke="#67dec6" marker-end="url(#radial-arrow-67dec6)"><title>Hub → Web</title></path>
+<path d="M443.77945491468364,125.66918237202549 L443.77945491468364,61.333333333333336 A8 8 0 0 1 451.77945491468364,53.333333333333336 L457.3333333333333,53.333333333333336 A4.666666666666668 4.666666666666668 0 0 0 462,48.66666666666667 L462,44" stroke="#67dec6" marker-end="url(#radial-arrow-67dec6)"><title>Web → Cache</title></path>
+<path d="M497.77945491468364,147.6691823720255 L502.4461215813503,147.6691823720255 A4.666666666666657 4.666666666666657 0 0 1 507.11278824801695,152.33584903869215 L507.11278824801695,190.6691823720255 A8 8 0 0 0 515.112788248017,198.6691823720255 L544,198.6691823720255" stroke="#67dec6" marker-end="url(#radial-arrow-67dec6)"><title>Web → Pages</title></path>
+<path d="M326,220.6691823720255 L326,278.6691823720255" stroke="#70c6fa" marker-end="url(#radial-arrow-70c6fa)"><title>Hub → API</title></path>
+<path d="M380,300.6691823720255 L384.66666666666663,300.6691823720255 A4.666666666666657 4.666666666666657 0 0 1 389.3333333333333,305.3358490386921 L389.3333333333333,367.338364744051 A8 8 0 0 0 397.3333333333333,375.338364744051 L408,375.338364744051" stroke="#70c6fa" marker-end="url(#radial-arrow-70c6fa)"><title>API → Users</title></path>
+<path d="M272,300.6691823720255 L267.33333333333337,300.6691823720255 A4.666666666666657 4.666666666666657 0 0 0 262.6666666666667,305.3358490386921 L262.6666666666667,367.338364744051 A8 8 0 0 1 254.66666666666669,375.338364744051 L243.99999999999994,375.338364744051" stroke="#70c6fa" marker-end="url(#radial-arrow-70c6fa)"><title>API → Data</title></path>
+<path d="M272,198.6691823720255 L267.33333333333337,198.6691823720255 A4.666666666666657 4.666666666666657 0 0 1 262.6666666666667,194.00251570535883 L262.6666666666667,147.66918237202555 L262.2205450853163,147.66918237202555" stroke="#c7a4ff" marker-end="url(#radial-arrow-c7a4ff)"><title>Hub → Jobs</title></path>
+<path d="M154.2205450853163,147.66918237202555 L149.55387841864962,147.66918237202555 A4.666666666666671 4.666666666666671 0 0 0 144.88721175198296,152.33584903869223 L144.88721175198296,190.6691823720256 A8 8 0 0 1 136.88721175198296,198.6691823720256 L108,198.6691823720256" stroke="#c7a4ff" marker-end="url(#radial-arrow-c7a4ff)"><title>Jobs → Queue</title></path>
+<path d="M208.2205450853163,125.66918237202555 L208.2205450853163,61.33333333333339 A8 8 0 0 0 200.2205450853163,53.33333333333339 L194.66666666666654,53.33333333333339 A4.666666666666668 4.666666666666668 0 0 1 189.9999999999999,48.66666666666673 L189.9999999999999,44.00000000000006" stroke="#c7a4ff" marker-end="url(#radial-arrow-c7a4ff)"><title>Jobs → Worker</title></path>
+</g>
+<g transform="translate(272 176.6691823720255)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#e5efff" fill-opacity="1" stroke="#304e75" stroke-width="1.6"/>
+<path data-icon="gateway" transform="translate(25 12) scale(1)" d="M19 10a9 9 0 1 1-18 0 9 9 0 1 1 18 0M14 10a4 9 0 1 1-8 0 4 9 0 1 1 8 0M1 10h18" stroke="#304e75" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#0e203a" xml:space="preserve">Hub</text>
+</g>
+<g transform="translate(389.77945491468364 125.66918237202549)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(23.5 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Web</text>
+</g>
+<g transform="translate(408 0)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="cache" transform="translate(15.7 12) scale(1)" d="M12 1L3 12h6l-1 7 9-11h-6z" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Cache</text>
+</g>
+<g transform="translate(544 176.6691823720255)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#163739" fill-opacity="1" stroke="#67dec6" stroke-width="1.6"/>
+<path data-icon="storage" transform="translate(15.7 12) scale(1)" d="M1 6l9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4" stroke="#67dec6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#67dec6" xml:space="preserve">Pages</text>
+</g>
+<g transform="translate(272 278.6691823720255)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(22.9 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">API</text>
+</g>
+<g transform="translate(408 353.338364744051)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="user" transform="translate(15.7 12) scale(1)" d="M14 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 18a7 6 0 0 1 14 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">Users</text>
+</g>
+<g transform="translate(135.99999999999994 353.338364744051)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#162e4c" fill-opacity="1" stroke="#70c6fa" stroke-width="1.6"/>
+<path data-icon="database" transform="translate(20.349999999999998 12) scale(1)" d="M3 5a7 3 0 1 0 14 0 7 3 0 1 0-14 0v10a7 3 0 0 0 14 0V5M3 10a7 3 0 0 0 14 0" stroke="#70c6fa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#70c6fa" xml:space="preserve">Data</text>
+</g>
+<g transform="translate(154.2205450853163 125.66918237202555)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="service" transform="translate(20.349999999999998 12) scale(1)" d="M10 1l8 4v10l-8 4-8-4V5zM14 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#c7a4ff" xml:space="preserve">Jobs</text>
+</g>
+<g transform="translate(0 176.6691823720256)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="queue" transform="translate(15.7 12) scale(1)" d="M2 4h16M2 10h16M2 16h16" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="27.1" text-anchor="middle" font-size="15" font-weight="600" fill="#c7a4ff" xml:space="preserve">Queue</text>
+</g>
+<g transform="translate(135.9999999999999 0.00000000000005684341886080802)">
+<rect width="108" height="44" rx="7" fill="white"/>
+<rect width="108" height="44" rx="7" fill="#302548" fill-opacity="1" stroke="#c7a4ff" stroke-width="1.6"/>
+<path data-icon="cpu" transform="translate(12 12) scale(1)" d="M3 3h14v14H3zM7 7h6v6H7zM7 0v3m6-3v3m4 4h3m-3 6h3M7 17v3m6-3v3M0 7h3m-3 6h3" stroke="#c7a4ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="68" y="26.689655172413794" text-anchor="middle" font-size="13.79310344827586" font-weight="600" fill="#c7a4ff" xml:space="preserve">Worker</text>
+</g>
+</g>
+  </g>
+</svg>

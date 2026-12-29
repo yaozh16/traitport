@@ -35,25 +35,19 @@ done
 ## Check the example workspaces
 
 Each [example](../examples/README.md) has its own workspace and lockfile.
-Run the following loop from the repository root to build all hosts and plugins
-and run the example tests, including the Records plugin tests.
+Follow the build and run commands in the guide for the example you changed.
 
-```sh
-for manifest in examples/*/Cargo.toml; do
-    cargo build --locked --manifest-path "$manifest" || exit 1
-    cargo test --workspace --locked --manifest-path "$manifest" || exit 1
-done
-```
+- [Graph layout](../examples/layout/README.md) loads three different libraries
+  in separate runs of the same host. Compare the node positions in the SVGs.
+- [Image filters](../examples/filters/README.md) applies two filters in both
+  orders. Swapping the library paths should swap the two output images.
+- [Particle motion](../examples/swarm/README.md) runs four plugins together.
+  Swapping two paths should exchange the corresponding motion patterns.
 
 ## Check native deployment
 
-Run the executable and shared-caller forms after changes to loading, exports or
-the launcher:
-
-```sh
-bash examples/pricing/replace.sh
-bash examples/pricing/replace.sh --shared-host
-```
+Follow the [replacement procedure](guides/usage.md#replace-the-plugin) to
+run the same graph viewer with a new library at the same path.
 
 Run the [native plugin tests](../tests) with `cargo test -p traitport-test-host`.
 

@@ -1,0 +1,10 @@
+[package]
+name = "layout-host"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+layout-api.workspace = true
+traitport = { workspace = true, features = ["loader"] }
+topolayout = { version = "0.2", features = ["render"] }

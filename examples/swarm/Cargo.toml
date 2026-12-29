@@ -1,0 +1,12 @@
+[workspace]
+members = ["api", "host", "orbit", "spiral", "wave", "bloom"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+traitport = { path = "../../crates/traitport", default-features = false }
+swarm-api = { path = "api" }

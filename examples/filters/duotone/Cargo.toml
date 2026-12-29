@@ -1,0 +1,12 @@
+[package]
+name = "filters-duotone"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+filters-api.workspace = true
+traitport.workspace = true
